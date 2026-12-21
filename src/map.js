@@ -252,9 +252,10 @@ function draw(){
  ctx.save();ctx.scale(viewport.dpr,viewport.dpr)
  ctx.lineJoin='round';ctx.lineCap='round'
  ctx.save();worldTransform()
- drawPopulation(running?frac:1)
+ const phase=running||frac>0?frac:1
+ drawPopulation(phase)
  ctx.restore()
- drawLocator();drawNames();drawIncidents();showTracker()
+ drawLocator();drawNames();drawIncidents();showTracker(phase)
  ctx.restore()
  const amount=(Math.round(camera.zoom*10)/10)+'×'
  if($('scaleValue').textContent!==amount)$('scaleValue').textContent=amount

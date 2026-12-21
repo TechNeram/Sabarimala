@@ -188,10 +188,10 @@ function drawnPerson(x,y){
  }
  return near
 }
-function showTracker(){
+function showTracker(phase){
  const p=sim.traces.get(focusTrace)
  if(!p)return
- const [x,y]=projectScreen(...personPoint(p,running?frac:1))
+ const [x,y]=projectScreen(...personPoint(p,phase))
  dot(x,y,16,'#ffad00a1');dot(x,y,11,white);dot(x,y,9,'#94394d');icon('walk',x,y,14,white,2.4)
 }
 function centreTracker(){
