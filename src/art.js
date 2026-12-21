@@ -32,4 +32,4 @@ function icon(n,x,y,s=20,c=ink,lw=1.9){ctx.save();ctx.translate(x-s/2,y-s/2);ctx
 function rect(x,y,w,h,r,c,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=c;ctx.fill();if(stroke){ctx.lineWidth=1;ctx.strokeStyle=stroke;ctx.stroke()}}
 function card(x,y,w,h,r=10,c=white){ctx.save();ctx.shadowColor='#00161033';ctx.shadowBlur=15;ctx.shadowOffsetY=3;rect(x,y,w,h,r,c);ctx.restore()}
 function font(n=16,b=500){ctx.font=(b>=600?700:b<500?400:500)+' '+n+'px "Helvetica Neue",Arial,sans-serif'}
-function textAt(t,x,y,n=16,b=500,c=ink,a='left'){font(n,b);ctx.textAlign=a;ctx.textBaseline='middle';ctx.fillStyle=c;ctx.fillText(t,x,y+.35)}
+function textAt(t,x,y,n=16,b=500,c=ink,a='left'){font(n,b);ctx.textAlign=a;ctx.textBaseline='middle';ctx.fillStyle=c;ctx.fillText(translate(t),x,y+.35)}

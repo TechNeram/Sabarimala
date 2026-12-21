@@ -1,5 +1,6 @@
 function handle(a){
  if(!a)return
+ if(/^tripResult-[0-3]$/.test(a))return journeyResults(comparedTrips[+a.slice(-1)],true)
  if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));refresh();return incidentPanel()}
  if(a.startsWith('walkway-'))return focusWalk(a.slice(8))
  if(a.startsWith('hold-'))return toggleHold(a.slice(5))
@@ -16,7 +17,19 @@ function handle(a){
  if(a in fields)return edit(a)
  if(/^add[0-9]+$/.test(a))return advance(Number(a.slice(3)))
  switch(a){
+  case 'language':return switchLanguage()
+  case 'history':return historyPanel()
+  case 'useDay':return useDay()
+  case 'queues':return queuePanel()
+  case 'pasteQueue':return pasteQueue()
+  case 'refreshQueue':return refreshQueue()
+  case 'staff':return staffPanel()
+  case 'runStaff':return runStaff()
   case 'journey':return journeyForm()
+  case 'showComparison':return arrivalResults()
+  case 'shareTrip':return shareTrip()
+  case 'copyTrip':return copyTrip()
+  case 'backToTrip':return journeyResults(lastJourney,comparedTrips.includes(lastJourney))
   case 'reviseJourney':return journeyForm(true)
   case 'expandJourney':return toggleJourneyDetails()
   case 'incidents':return incidentPanel()
@@ -55,7 +68,7 @@ function handle(a){
   case 'retrace':trace(focusTrace);break
   case 'stopTrace':focusTrace=null;refresh();break
   case 'traceNext':advance(15);trace(reportTrace);break
-  case 'sources':modal('Sources & limits',$('references').innerHTML);break
+  case 'sources':modal('Sources & limits',sourceNotes());break
   case 'clearSeeds':if(collect()){for(let k of ids)draft.places[k].initial=0;draft.demand=0;editPage('crowds')}break
   case 'clearOfficers':if(collect()){for(let k of ids)draft.places[k].police=0;editPage('police')}break
   case 'saveJson':if(collect()&&validate())saveFile('sabarimala-settings.json',JSON.stringify(draft,null,2),'application/json');break
@@ -227,18 +240,21 @@ $('logo').innerHTML=ic('temple',31);$('x').innerHTML=ic('cross',22)
 $('journeyOpen').innerHTML=ic('walk',21)+'Simulate my pilgrimage'+ic('arrow',18)
 $('quick').innerHTML=but('ages','Age & pace','','walk')+but('police','Police','','shield')+but('facilities','Facilities','','meal')+but('transport','Transport','','bus')+but('inject','Add people','','plus')+but('trace','Follow','','route')+but('timing','Timings','','clock')+but('alerts','Forecast','','chart')+
  '<button data-do="incidents">'+ic('warning')+'<span id="incidentBadge">Incidents</span></button>'+but('segments','Path queues','','layers')
+$('extras').innerHTML=but('history','History','','chart')+but('queues','Queue updates','','clock')+but('staff','Staffing','','shield')
 $('reset').innerHTML=ic('refresh')
 $('zoom').innerHTML=iconButton('minus','minus','Zoom out').replace('<button','<button id="zoomOut"')+
  '<span id="scaleValue" aria-label="Map zoom">1×</span>'+
  iconButton('plus','plus','Zoom in').replace('<button','<button id="zoomIn"')+iconButton('recenter','zoom','Fit full route')
 $('scenario').innerHTML=selectHTML(cases,cfg.mode)
 $('scenario').onchange=e=>{
+ if(e.target.value==='historic'){e.target.value=cfg.mode;historyPanel();return}
  if(e.target.value==='custom'){e.target.value=cfg.mode;edit('crowds');return}
  const mode=e.target.value
  restart(preset(mode));selectView(mode==='midday'?'temple':'all')
  if(mode==='blockage'){advance(15);focusWalk('mar');showToast('Path blocked for another 20 min · select a walker or open Path queues')}
  if(mode==='midday')showToast('Temple gate closes at 13:00 IST · advance 15 min to see the hold')
 }
+startLanguage()
 activeButtons();sideDraw();resize();draw()
 new ResizeObserver(resize).observe($('board'))
 setRun(true)

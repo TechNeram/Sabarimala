@@ -1,18 +1,49 @@
 # Sabarimala pilgrimage simulator
 
-A standalone browser-based research prototype. No build, account, database, map key or internet connection is needed to run the included HTML. The external references open only when selected.
+Open `dist/index.html` in the repository, `index.html` in the extracted ZIP or the standalone HTML file in a browser. No build, account, database, map key or internet connection is needed to run the included HTML. The external references open only when selected.
 
-The simulation starts automatically at 06:00 IST with **Peak rush · 110,000** and advances one simulated minute per second. Choose **Pause** to inspect the route. **Restart** and scenario changes leave playback paused so you can adjust the settings before pressing **Start**.
+The simulation starts automatically at 06:00 IST with **Peak rush · 110,000** and advances one simulated minute per second. Choose **Pause** to inspect the route. **Restart** and ordinary preset changes leave playback paused so you can adjust the settings before pressing **Start**.
 
 ## Simulate my pilgrimage
 
 Open **Simulate my pilgrimage** above the scenario selector. Pick an inbound stop, arrival time in IST, age and walking speed, then choose **Run my journey**. A time earlier than the simulator clock means the next day. At 100% speed, the walker uses the configured pace for their age band. The speed control replaces the random variation applied to other pilgrims. Weather, walking conditions, rest and crowding still affect progress.
 
-The trial copies the current run, including existing queues, holds, active incidents and future arrivals. One pilgrim with admission already arranged joins the selected stop, waits for space if needed and requests darshan. The journey excludes earlier travel, booking and parking. The original clock and population stay unchanged while the dialog is open. No form data is sent to a server.
+The trial copies the current run, including existing queues, holds, active incidents and future arrivals. One pilgrim with admission already arranged joins the selected stop, waits for space if needed and requests darshan. The journey excludes earlier travel, booking and parking. The original clock and population stay unchanged while the dialog is open. The simulation runs on the device. Age and walking speed stay local.
 
 Results separate arrival at Sannidhanam from the start of darshan service. The return durations to Pamba and Nilakkal start at the end of that service. Expand a stop for each queue wait, time in service, any overlapping scheduled closure and the outgoing walk or ride. Peak load compares observed occupancy to the stop's configured capacity. Path occupancy is sampled in the walker's own section. Delays while stationary on paths or in vehicles are separate from queue waits.
 
 The arrival wave runs once for 24 hours from the scenario start. The model stops at seven simulated days. A closed route or missing service can produce a partial journey with no time for later stops. Results are illustrative and have no live data or independent validation.
+
+## Language, comparisons and sharing
+
+Use **മലയാളം** or **English** in the header. Changing language preserves the running simulation, map position and queues. The browser remembers the choice when local storage is available. Search accepts either language. The detailed technical references, CSV headers and configuration keys remain in English.
+
+In **Simulate my pilgrimage**, choose a 30, 60 or 120 minute interval and press **Compare times**. The simulator tests up to four arrivals, beginning at the selected time and filling earlier slots when the demand window ends. Each trial starts with a separate copy of the paused model. The shortest wait includes queue time and stopped time in transit. Ties are highlighted. Incomplete trips remain inspectable and are excluded from the ranking. Late journeys may encounter less demand after the initial 24 hours.
+
+Open any journey result and use **Share via WhatsApp** to review or copy a summary. Opening WhatsApp passes that summary to the service. It includes the scenario, starting place, times, wait estimate and public simulator link. It omits age and pace. Choose a recipient and send the message in WhatsApp.
+
+## Historical days and reported waits
+
+**History** includes four daily totals from [Kerala’s media centre](https://sabarimala.kerala.gov.in/uploads/press/pdf_6b0ff742759419.33861893.pdf#page=3) and its [11 December report](https://www.sabarimala.kerala.gov.in/uploads/press/pdf_6b1f895c7bd609.33015362.pdf#page=1).
+
+| Date in 2026 | Reported pilgrims |
+| --- | ---: |
+| 16 November | 23,381 |
+| 30 November | 88,531 |
+| 1 December | 83,579 |
+| 11 December | 101,540 |
+
+**Start day** replaces the run and begins at midnight IST on an empty network. The total sets the scale of the modelled arrivals. For 30 November, the reported 2,910 pilgrims via Pulmedu give a rounded 3% share for the Sathram route. Other route splits and the hourly distribution are assumptions. Reopen History to compare arrivals generated with the people who have reached Sannidhanam so far. Starting with no one in transit means some simulated arrivals will reach the shrine the next day. These scenarios cannot reconstruct observed queue lengths or establish prediction accuracy.
+
+**Queue updates** displays reported waits from the [Pathanamthitta district portal](https://sabariportaldcpta.in/) separately from the simulated crowd. The public site requests the latest snapshot when you open this panel. A local copy connects only when you select **Check for updates**. Both versions can read a pasted **Pilgrim Queue & Darshan Wait** card on the device. Include the line beginning “Queue movement at Sannidhanam”, the update time and both waits. Pasted values are labelled unverified.
+
+The panel shows the portal clock and the time of retrieval in IST. The portal card provides no date. The Nilakkal spot-booking value comes from a separate summary with no confirmed update time. The panel warns on an older source clock, hides waits after 45 minutes without a fresh check and links directly to the district if collection fails. Only the open panel checks for new snapshots, every five minutes. No waits are converted to headcounts, used to direct crowds or fed into personal estimates.
+
+## Staffing and crowd regulation
+
+**Staffing** compares 30 to 180 simulated minutes. An unchanged trial ranks stops by accumulated queue person-minutes. A second trial adds available reserve officers at queued stops where assistance is below its modelled ceiling. An optional budget caps the additions and no existing posts are removed. The standard peak scenario already has full assistance. To test a shortage, reduce one or more assignments under **Police**, apply the change, then open **Staffing**.
+
+The model also tests metering and, where possible, metering with additional staff. Metering halves releases towards a stop at 85% of its assumed capacity or a path with five consecutive minutes of stopped walkers. The model sums occupancy above 85% of each stop’s capacity in person-minutes. It favours lower excess occupancy, then less waiting. A candidate that worsens either measure, peak stopped walkers, peak density, completed darshans or departures is excluded. Ties favour the original setup. Each trial includes the same scheduled events. These comparisons are experimental, leave the current run unchanged and cannot establish real staffing needs or safe capacity.
 
 ## Try the queue model
 
@@ -82,6 +113,8 @@ node tests/route.cjs
 node tests/flow.cjs
 node tests/journey.cjs
 node tests/analytics.cjs
+node tests/planning.cjs
+node tests/queue-data.cjs
 ```
 
 The tests exercise population balance, all 30 starting locations, a complete 5,000-person trip, admission schedules, police assistance, mixed speeds, parking, facility queues, route choice, full stops, no buses, quota rollover and high demand. Route checks cover the camera, each stop and path, entry windows, phased release, legacy settings, alerts and forecast agreement with an independent simulation. Flow checks verify ID uniqueness, line spacing, full queues and recovery on each path, breakdowns on each road, incident expiry, area counts, forecast agreement and isolated strategy trials. A test pass checks program behaviour only. It does not establish predictive accuracy.
@@ -101,7 +134,15 @@ git push origin main
 git subtree push --prefix dist origin gh-pages
 ```
 
+### Publishing the optional queue snapshot
+
+Push the workflow in `.github/workflows/queue-readings.yml` to the default `main` branch along with `tools/queue-readings.cjs`, `src/queue-data.js` and `tests/queue-data.cjs`. GitHub Actions needs permission to write repository contents. **Refresh public queue readings** runs on these source changes, on manual dispatch and on a 20-minute schedule. Check its first run in [Actions](https://github.com/TechNeram/Sabarimala/actions). Scheduling and caching can add delay.
+
+The collector retrieves only the public portal HTML, validates both waits and a queue clock, and writes `waits.json` to the separate `queue-readings` branch using the Actions bot. It never commits to the source or Pages branch. A failed extraction keeps the last snapshot, which expires in the UI. If the portal changes its markup or requires client-side rendering, check its public card and update the parser tests before resuming automated collection. The simulator itself remains usable offline.
+
 ## Model records
+
+Version 0.5, 20 December 2026. Added Malayalam controls and place search, arrival comparisons, WhatsApp previews, four historical days, separate district queue readings, experimental staffing trials and a compact mobile layout.
 
 Version 0.4, 20 December 2026. Added personal journeys with individual age and walking pace, timed queues, local crowding and separate arrival, darshan and return estimates. The simulation disclaimer remains visible on small screens.
 

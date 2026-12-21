@@ -4,7 +4,7 @@ const num=(v,d=1)=>v.toFixed(d),ratioNum=(a,b)=>b?Math.round(a/b):0
 const ic=(k,s=18)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
 const but=(cmd,title,cls='',symbol='')=>'<button data-do="'+cmd+'" class="'+cls+'" aria-label="'+title+'">'+(symbol?ic(symbol):'')+title+'</button>'
 const iconButton=(a,n,t)=>'<button data-do="'+a+'" title="'+t+'" aria-label="'+t+'">'+ic(n)+'</button>'
-const cases={mandala:'Mandala · 80,000 arrivals',blockage:'Blocked trail · Marakkoottam',midday:'Midday closure · 12:45',cohort:'Only 5,000 at Nilakkal',quiet:'Quiet day · 36,000',surge:'Peak rush · 110,000',rain:'Rain · slower ascent',empty:'Empty network',custom:'Custom scenario'}
+const cases={mandala:'Mandala · 80,000 arrivals',blockage:'Blocked trail · Marakkoottam',midday:'Midday closure · 12:45',cohort:'Only 5,000 at Nilakkal',quiet:'Quiet day · 36,000',surge:'Peak rush · 110,000',rain:'Rain · slower ascent',empty:'Empty network',historic:'Historical day…',custom:'Custom scenario'}
 const views={all:'Full route',nil:'Nilakkal',pamba:'Pamba',temple:'Sannidhanam'}
 const selectHTML=(opts,v)=>Object.entries(opts).map(([k,t])=>'<option value="'+k+'" '+(String(v)===k?'selected':'')+'>'+t+'</option>').join('')
 const grid=body=>'<div class="grid">'+body+'</div>'
@@ -36,7 +36,7 @@ function sideList(){
   for(const node of $('side').querySelectorAll('.section'))node.hidden=!!needle
   for(const node of $('side').querySelectorAll('.place')){
    const id=node.dataset.do.slice(6)
-   node.hidden=!(names(id)+' '+lab[id][0]).toLowerCase().includes(needle)
+   node.hidden=!(names(id)+' '+lab[id][0]+' '+malayalam[names(id)]+' '+(malayalam[lab[id][0]]||'')).toLowerCase().includes(needle)
   }
  }
  search.onkeydown=e=>{
@@ -90,6 +90,8 @@ function refresh(){
  $('progress').title='Arrival window · '+Math.min(1440,M.t)+' of 1440 minutes'
  $('go').innerHTML=ic(running?'pause':sim.ended?'refresh':'play')+(running?'Pause':M.ended?'Replay':'Start')
  $('scenario').value=cfg.mode
+ const option=$('scenario').querySelector('option[value="historic"]')
+ if(option)option.textContent=cfg.mode==='historic'?scenarioName(cfg):cases.historic
  bufferDirty=true
 }
 function setRun(v){

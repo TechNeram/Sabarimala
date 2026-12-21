@@ -137,7 +137,8 @@ function labelSpace(x,y,w,h){
  return !boxes.some(crosses)&&!reserved.some(crosses)
 }
 function placeTag(item){
- const {k,px,py,title,value,dx,dy,symbol}=item
+ const {k,px,py,title:caption,value,dx,dy,symbol}=item
+ const title=translate(caption)
  const selected=detail&&k===current&&!symbol
  const big=!!sites[k]&&!symbol,primary=big||selected
  const compact=viewport.width<600

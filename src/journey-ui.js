@@ -3,6 +3,7 @@
 let journeyInput=null
 const tripDay=(base,t)=>1+Math.floor((base+t)/1440)
 const tripStamp=(base,t)=>'Day '+tripDay(base,t)+' · '+clockFmt(base+t)
+let arrivalGap=60
 const tripNotice='<p class="tripNotice">Simulation only · No live data. These estimates depend on the scenario and have not been validated for real travel.</p>'
 
 function journeyForm(revise=false){
@@ -16,7 +17,7 @@ function journeyForm(revise=false){
  const groups=[['Common starting places',entries],['Uphill trail and temple',trail.filter(k=>!forest(k))],
   ['Forest checkpoints',trail.filter(forest)]]
  const form='<form id="tripForm" class="trip">'+
-  '<div class="tripIntro"><strong>'+cases[sim.cfg.mode]+'</strong><span>Clock · '+tripStamp(sim.cfg.start,sim.t)+' IST</span></div>'+
+  '<div class="tripIntro"><strong>'+scenarioName(sim.cfg)+'</strong><span>Clock · '+tripStamp(sim.cfg.start,sim.t)+' IST</span></div>'+
   '<div class="tripCard tripLine"><span id="tripFrom"></span><i></i><span>'+ic('temple',23)+'Sannidhanam</span><i></i><span>'+ic('bus',23)+'Nilakkal return</span></div>'+
   '<div class="tripFields">'+
   '<label for="tripOrigin">Starting location<select id="tripOrigin" required>'+groups.map(([name,keys])=>'<optgroup label="'+name+'">'+options(keys)+'</optgroup>').join('')+'</select></label>'+
@@ -27,6 +28,8 @@ function journeyForm(revise=false){
   '<div class="tripPace"><small>Slower</small><small>Typical</small><small>Faster</small></div></div></div>'+
   '<p id="tripPaceGuide" class="small"></p>'+
   '<p class="small">You join as one booked pilgrim. All routes return through Pamba to Nilakkal. The main simulation stays paused. New crowds enter only during the scenario’s first 24 hours.</p>'+
+  '<div class="gapPicker"><label for="tripGap">Compare up to four arrivals<select id="tripGap">'+selectHTML({30:'30 min apart',60:'1 hour apart',120:'2 hours apart'},arrivalGap)+'</select></label>'+
+  '<button id="compareArrivals" type="button">'+ic('chart')+'Compare times</button></div>'+
   tripNotice+'</form>'
  modal('Simulate my pilgrimage',form,but('close','Cancel')+'<button class="primary" type="submit" form="tripForm">'+ic('play')+'Run my journey</button>')
  const read=()=>({origin:$('tripOrigin').value,minute:$('tripArrival').valueAsNumber/60000,age:$('tripAge').valueAsNumber,pace:Number($('tripPace').value)})
@@ -44,6 +47,11 @@ function journeyForm(revise=false){
   const minutes=leg==='alt'?c.altMinutes:c.places[first].minutes
   const speed=c.paths[leg].metres*.06/minutes*(c.speeds[group]/100)*(pace/100)*(c.walking/100)
   $('tripPaceGuide').textContent='100% uses your age group’s typical pace.'+(valid?' On the '+names(first)+' to '+names(pathEnd(leg))+' path, this setting gives about '+num(speed)+' km/h before crowding, incidents or fatigue.':'')
+ }
+ $('compareArrivals').onclick=()=>{
+  if(!$('tripForm').reportValidity())return
+  arrivalGap=Number($('tripGap').value)
+  compareArrivals(read(),arrivalGap)
  }
  $('tripForm').oninput=explain
  $('tripForm').onsubmit=e=>{e.preventDefault();runJourney(read())}
@@ -142,15 +150,16 @@ function journeyRoute(a){
 function toggleJourneyDetails(){
  const list=$('content').querySelectorAll('.tripRoute details')
  const button=$('content').querySelector('[data-do="expandJourney"]')
- const expand=button.textContent==='Expand all'
+ const expand=Array.from(list).some(d=>!d.open)
  for(const el of list)el.open=expand
  button.textContent=expand?'Collapse all':'Expand all'
  button.setAttribute('aria-label',button.textContent)
 }
-function journeyResults(a){
+function journeyResults(a,fromComparison=false){
+ lastJourney=a
  const {origin,age,pace}=a.input
  const wait=a.queues+a.delays
- let body='<div class="trip"><div class="tripIntro"><strong>'+names(origin)+' · '+tripStamp(a.base,a.start)+' IST</strong><span>'+cases[sim.cfg.mode]+' · Age '+age+' · '+pace+'% pace</span></div>'
+ let body='<div class="trip"><div class="tripIntro"><strong>'+names(origin)+' · '+tripStamp(a.base,a.start)+' IST</strong><span>'+scenarioName(sim.cfg)+' · Age '+age+' · '+pace+'% pace</span></div>'
  if(a.reason)body+=note('<strong>Journey incomplete</strong> · '+a.reason+' Times and waits cover only the part simulated.','caution')
  body+=journeyTotals(a)+journeyMilestones(a)
  const delays=a.visits.flatMap(v=>v.queues.map(q=>({name:journeyQueueName(v.k,q)+' at '+names(v.k),wait:q.wait})))
@@ -165,6 +174,7 @@ function journeyResults(a){
  }
  if(a.end>1440)body+='<p class="small">This trip extends beyond the scenario’s first 24 hours. No new arrivals are generated after that point.</p>'
  body+=tripNotice+journeyRoute(a)+'</div>'
- modal('Your simulated journey',body,but('reviseJourney','Change details','','settings')+but('close','Done','primary'))
+ modal('Your simulated journey',body,(fromComparison?but('showComparison','Compare times','','chart'):but('reviseJourney','Change details','','settings'))+
+  but('shareTrip',tr('Share via WhatsApp','വാട്‌സ്ആപ്പിൽ പങ്കിടുക'))+but('close','Done','primary'))
  if(a.exit!==null)countCompletedJourney?.()
 }

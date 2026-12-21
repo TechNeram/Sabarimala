@@ -147,7 +147,7 @@ function drawIncidents(){
   const u=x+13,v=y-19
   dot(u,v,13,white);dot(u,v,11,e.type==='rain'?'#205b83':'#ac3314');icon('warning',u,v,15,white,2.3)
   if(labelsOn&&camera.zoom>5){
-   const title=incidentTypes[e.type]+' · '+durationText(e.end-sim.t)+' left'
+   const title=translate(incidentTypes[e.type]+' · '+durationText(e.end-sim.t)+' left')
    font(12,650)
    const w=ctx.measureText(title).width+18
    for(const a of [u+14,u-w-14]){
@@ -253,7 +253,7 @@ function historicalFit(c){
 function benchmarkPanel(){
  modal('Calibration checks',note('Running the 60-minute stair tests…'))
  setTimeout(()=>{
-  if(!dialog.open||$('dt').innerText!=='Calibration checks')return
+  if(!dialog.open||$('dt').dataset.title!=='Calibration checks')return
   const {initial,unassisted,best}=historicalFit(sim.cfg)
   const row=(label,v,a,b,scale=1)=>{
    const value=v/scale,diff=value<a?value-a:value>b?value-b:0

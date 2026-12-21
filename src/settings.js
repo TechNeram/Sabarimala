@@ -29,12 +29,12 @@ function gatherHours(e){
 const fields={crowds:'Starting crowds',setup:'Arrivals',timing:'Timings',pathsEdit:'Walking paths',ages:'Age & pace',police:'Police',transport:'Transport',facilities:'Facilities',zone:'Place settings'}
 let activeTab='crowds',modalMode='',activeZone='nil',serviceTab='wc',wasRunning=false
 function modal(title,html,buttons=''){
- $('dt').innerText=title;$('content').innerHTML=html;$('problem').innerText='';$('accept').innerHTML=buttons||but('close','Close')
+ $('dt').dataset.title=title;$('dt').innerText=title;$('content').innerHTML=html;$('problem').innerText='';$('accept').innerHTML=buttons||but('close','Close')
  if(!dialog.open){wasRunning=running;setRun(false);dialog.showModal()}
  dialog.scrollTop=0
 }
 function issue(txt){$('problem').innerText=txt;return false}
-function closeModal(){dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
+function closeModal(){stopQueueUpdates();dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
 function address(c,path){const a=path.split('.'),key=a.pop();return [a.reduce((s,n)=>s[n],c),key]}
 function inp(path,name,min=0,max=200000,step=1){
  const [p,k]=address(draft,path)

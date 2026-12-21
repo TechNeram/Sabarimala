@@ -1,0 +1,44 @@
+name: Refresh public queue readings
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/queue-readings.yml'
+      - 'tools/queue-readings.cjs'
+      - 'src/queue-data.js'
+  schedule:
+    - cron: '7,27,47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: public-queue-readings
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'TechNeram/Sabarimala' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - name: Extract the district queue card
+        run: |
+          node tests/queue-data.cjs
+          node tools/queue-readings.cjs > "$RUNNER_TEMP/waits.json"
+      - name: Publish only the validated snapshot on its own branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          ref=refs/heads/queue-readings
+          previous=$(git ls-remote --heads origin "$ref")
+          set --
+          if [[ -n "$previous" ]]; then
+            git fetch --depth=1 origin "$ref"
+            set -- -p FETCH_HEAD
+          fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/waits.json")
+          tree=$(printf '100644 blob %s\twaits.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "$@" -m 'Update public queue readings')
+          git push origin "$commit:$ref"

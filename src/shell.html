@@ -240,11 +240,13 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
  .tripTotals{font-size:13px}
  .tripTotals b{font-size:21px}
 }
+/*features*/
 </style>
 <header>
-<div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small>Simulation · No live data</small></div></div>
+<div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small>Simulation · Estimates only</small></div></div>
 <nav id="pages" aria-label="Map shortcuts"></nav>
 <div class="actions">
+<button data-do="language" id="language" lang="ml" translate="no">മലയാളം</button>
 <button data-do="compare">Compare</button>
 <button data-do="sources">Sources &amp; limits</button>
 <a class="sourceLink" href="https://github.com/TechNeram/Sabarimala/tree/main/src" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub (opens in a new tab)">
@@ -254,12 +256,12 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 </div>
 </header>
 <main>
-<div class="pilgrimLaunch"><button id="journeyOpen" data-do="journey" aria-haspopup="dialog">Simulate my pilgrimage</button></div>
+<div class="pilgrimLaunch"><button id="journeyOpen" data-do="journey" aria-haspopup="dialog">Simulate my pilgrimage</button><div id="extras"></div></div>
 <aside>
 <div class="pad">
 <select id="scenario" aria-label="Simulation preset" autocomplete="off"></select>
 <div class="buttons"><button data-do="crowds">Set starting crowds</button><button data-do="setup">Settings</button></div>
-<div id="quick"></div>
+<div id="quick"></div><div id="mobileLinks"></div>
 </div>
 <button id="alerts" data-do="alerts"><span class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 19 11 4Q12 2.5 13 4L22 19Q23 21 21 21H3Q1 21 2 19ZM12 9V13M12 17v.1"/></svg>Crowd alerts <span id="alertCount"></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></span><span id="alertLead"></span></button>
 <div id="side"></div>
