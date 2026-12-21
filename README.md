@@ -2,6 +2,8 @@
 
 A standalone browser-based research prototype. No build, account, database, map key or internet connection is needed to run the included HTML. The external references open only when selected.
 
+The simulation starts automatically at 06:00 IST with **Peak rush · 110,000** and advances one simulated minute per second. Choose **Pause** to inspect the route. **Restart** and scenario changes leave playback paused so you can adjust the settings before pressing **Start**.
+
 ## Simulate my pilgrimage
 
 Open **Simulate my pilgrimage** above the scenario selector. Pick an inbound stop, arrival time in IST, age and walking speed, then choose **Run my journey**. A time earlier than the simulator clock means the next day. At 100% speed, the walker uses the configured pace for their age band. The speed control replaces the random variation applied to other pilgrims. Weather, walking conditions, rest and crowding still affect progress.

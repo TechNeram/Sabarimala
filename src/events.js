@@ -241,4 +241,5 @@ $('scenario').onchange=e=>{
 }
 activeButtons();sideDraw();resize();draw()
 new ResizeObserver(resize).observe($('board'))
+setRun(true)
 requestAnimationFrame(loop)
