@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sabarimala · Pilgrimage simulator</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAK7SURBVFiF7ZdNSFRRFMd/5zpOPWc01EYtgoqiJosMDbNwUYtSN20nwb6IgsAW0SI3LVoV5CKIWvRBH4tKWrXpcxVFhVBNQRNEhqtKyoQme6bjOy2qsd6MznvptPIPD+5799x7/u+c/z3cI7hgxVoaRHSnwDKFaqDcbeMT/QIJVRKKXLC7bj7+c1LSox3rZ1q2dVhEDwAFk3Q6HkYV7bRLPh3i9JORNIFQrKnGMdIlytI8OXbjuahuH+y6/dwAOELrf3QOUOMIrQBibdm0TjD3AeNnByPCo/Z6Uo7SeKobVd8kHFGtDYiabYg/5wAV4SArqsLpcV9y2O8WRpG9BtFVflcChIJjnMPBf9OsCFEDEvW7MBIKcm1rTfq9q62GSCjom4AiUQPM8rOovKiQu3vqWBoJpb8tqwhxZ3cts32T0Eop2tKcUz5GhA2LS4mtrGLz8gjFMwK8/jjIxjNPAbi7u5YlkRDJ7ymuv/zI1fgH7r0dwPGgzJwECozQvW8N0YrQRGYZePE+ybqTuU9HTvULUFnsP7/fRhyMSE47TykAmFMygzcHGwFYdPQBH5Lffc2Ph4AnK/grlD0djRPb4r0qjUug1CpkQdlMFpZazC+z2F431/Omt3bVcunpe3o/2/QO2PT023wZSmW1zUhBwAgP2+tZXhn27NAL4u+SWUt2hgj9l3TvyCbKCUXoFpYIWYXm1S4rqcn+1WQxTWCaQNZT8Pu69fvGM1mMVwP4GQHpy2AlP5+pgpHsNQCkT4pizbcQmqbOnQ8otwMqGhekiTyE3g13KlQ0bhzjnAOGyUPo3XCl4qszytlfnVFzhwpH8uc6Eyqy375y87gBGHSKjwHP/p93jdup8AnSTWgioSOr510MpAoKBVmbx/owqiqdtjXUxuUbY83pn7BiLQ2C7hChekrbc3ilKufd7fkPlgH4mq+HjKQAAAAASUVORK5CYII=">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'32'%20height%3D'32'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'8'%20fill%3D'%230a5848'%2F%3E%3Cpath%20transform%3D'translate(4%204)'%20d%3D'M12%201v2M6%207Q10%206%2012%203Q14%206%2018%207L6%207M8%208v2m8-2v2M2%2012Q7%2012%209%2010H15Q17%2012%2022%2012L2%2012M5%2013v7m4-7v7m6-7v7m4-7v7M3%2020h18M1%2023h22'%20fill%3D'none'%20stroke%3D'%23ffdd8b'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
 :root{font:15px/1.43 "Helvetica Neue",Arial,sans-serif;color:#182e29;--g:#06634f;--line:#dce5e1;--sub:#546862}
@@ -166,7 +168,7 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 <main>
 <aside>
 <div class="pad">
-<select id="scenario" aria-label="Simulation preset"></select>
+<select id="scenario" aria-label="Simulation preset" autocomplete="off"></select>
 <div class="buttons"><button class="primary" data-do="crowds">Set starting crowds</button><button data-do="setup">Settings</button></div>
 <div id="quick"></div>
 </div>
@@ -187,8 +189,8 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 <button class="primary" id="go" data-do="play"></button><button data-do="reset" id="reset" title="Restart" aria-label="Restart"></button>
 <select id="speed" aria-label="Simulation playback speed" autocomplete="off">
 <option value="15">15 sec/s</option>
-<option value="20" selected>20 sec/s</option>
-<option value="60">1 min/s</option>
+<option value="20">20 sec/s</option>
+<option value="60" selected>1 min/s</option>
 <option value="240">4 min/s</option>
 <option value="900">15 min/s</option>
 <option value="3600">1 h/s</option>
