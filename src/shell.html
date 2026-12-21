@@ -185,8 +185,14 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 <div class="bottom">
 <div class="clock"><span id="clock"></span><small id="day"></small></div>
 <button class="primary" id="go" data-do="play"></button><button data-do="reset" id="reset" title="Restart" aria-label="Restart"></button>
-<select id="speed" aria-label="Simulated minutes per second">
-<option value="0.25">15 sec/s</option><option value="1">1 min/s</option><option selected value="4">4 min/s</option><option value="15">15 min/s</option><option value="60">1 h/s</option></select>
+<select id="speed" aria-label="Simulation playback speed" autocomplete="off">
+<option value="15">15 sec/s</option>
+<option value="20" selected>20 sec/s</option>
+<option value="60">1 min/s</option>
+<option value="240">4 min/s</option>
+<option value="900">15 min/s</option>
+<option value="3600">1 h/s</option>
+</select>
 <button data-do="add1">+1 min</button><button data-do="add15">+15 min</button><button data-do="add60">+1 hour</button>
 <div class="spacer"></div>
 <button data-do="fast">Run 24 h</button><button data-do="report">Results</button>

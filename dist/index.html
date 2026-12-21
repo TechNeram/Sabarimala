@@ -185,8 +185,14 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 <div class="bottom">
 <div class="clock"><span id="clock"></span><small id="day"></small></div>
 <button class="primary" id="go" data-do="play"></button><button data-do="reset" id="reset" title="Restart" aria-label="Restart"></button>
-<select id="speed" aria-label="Simulated minutes per second">
-<option value="0.25">15 sec/s</option><option value="1">1 min/s</option><option selected value="4">4 min/s</option><option value="15">15 min/s</option><option value="60">1 h/s</option></select>
+<select id="speed" aria-label="Simulation playback speed" autocomplete="off">
+<option value="15">15 sec/s</option>
+<option value="20" selected>20 sec/s</option>
+<option value="60">1 min/s</option>
+<option value="240">4 min/s</option>
+<option value="900">15 min/s</option>
+<option value="3600">1 h/s</option>
+</select>
 <button data-do="add1">+1 min</button><button data-do="add15">+15 min</button><button data-do="add60">+1 hour</button>
 <div class="spacer"></div>
 <button data-do="fast">Run 24 h</button><button data-do="report">Results</button>
@@ -2102,10 +2108,10 @@ function drawnPerson(x,y){
  }
  return near
 }
-function showTracker(){
+function showTracker(phase){
  const p=sim.traces.get(focusTrace)
  if(!p)return
- const [x,y]=projectScreen(...personPoint(p,running?frac:1))
+ const [x,y]=projectScreen(...personPoint(p,phase))
  dot(x,y,16,'#ffad00a1');dot(x,y,11,white);dot(x,y,9,'#94394d');icon('walk',x,y,14,white,2.4)
 }
 function centreTracker(){
@@ -2377,9 +2383,10 @@ function draw(){
  ctx.save();ctx.scale(viewport.dpr,viewport.dpr)
  ctx.lineJoin='round';ctx.lineCap='round'
  ctx.save();worldTransform()
- drawPopulation(running?frac:1)
+ const phase=running||frac>0?frac:1
+ drawPopulation(phase)
  ctx.restore()
- drawLocator();drawNames();drawIncidents();showTracker()
+ drawLocator();drawNames();drawIncidents();showTracker(phase)
  ctx.restore()
  const amount=(Math.round(camera.zoom*10)/10)+'×'
  if($('scaleValue').textContent!==amount)$('scaleValue').textContent=amount
@@ -2454,6 +2461,13 @@ function sideDraw(){
  }else sideList()
  refresh()
 }
+// Playback speeds are simulated seconds per real second. The model ticks in minutes.
+function playbackClock(){
+ const seconds=Math.floor((frac+1e-9)*60)
+ const time=clockFmt(sim.minute)+(Number($('speed').value)<60?':'+pd(seconds):'')
+ if($('clock').textContent!==time)$('clock').textContent=time
+}
+$('speed').onchange=playbackClock
 function refresh(){
  const M=sim
  const followed=sim.traces.get(focusTrace)
@@ -2468,7 +2482,7 @@ function refresh(){
  $('meters').title='Waiting includes '+fmt(M.waiting)+' at stops, '+fmt(M.pathWait)+' stopped on paths and '+fmt(M.vehicleWait)+' delayed in vehicles. In transit includes those path and vehicle delays.'
  refreshAlerts()
  if(detail)$('status').innerHTML=statsTable(current)
- $('clock').innerText=clockFmt(M.minute);$('day').innerText='Day '+M.day+' · IST'
+ playbackClock();$('day').innerText='Day '+M.day+' · IST'
  $('progress').firstElementChild.style.width=Math.min(100,M.t/14.4)+'%'
  $('progress').title='Arrival window · '+Math.min(1440,M.t)+' of 1440 minutes'
  $('go').innerHTML=ic(running?'pause':sim.ended?'refresh':'play')+(running?'Pause':M.ended?'Replay':'Start')
@@ -2476,12 +2490,13 @@ function refresh(){
  bufferDirty=true
 }
 function setRun(v){
- running=v&&!sim.ended;frac=0;baseTime=performance.now()
+ running=v&&!sim.ended;baseTime=performance.now()
+ if(sim.ended)frac=0
  if(v&&sim.ended)showToast(sim.complete?'All entered pilgrims have departed.':'Seven-day horizon reached. Check the remaining queues.')
  refresh()
 }
 function restart(c){
- cfg=clone(c);sim=new Simulation(cfg);detail=false;recording=[];focusTrace=null;current='nil'
+ cfg=clone(c);sim=new Simulation(cfg);frac=0;detail=false;recording=[];focusTrace=null;current='nil'
  invalidate();sideDraw();$('side').scrollTop=0;setRun(false)
 }
 function advance(n){
@@ -2507,9 +2522,15 @@ function invalidate(){backdropKey='';bufferDirty=true}
 function loop(t){
  animateCamera(t)
  if(running){
-  const advanceBy=Math.min(250,t-baseTime)/1000*Number($('speed').value);baseTime=t
-  frac+=Math.max(0,advanceBy)
-  if(frac>=1){const n=Math.floor(frac);frac-=n;sim.run(n);refresh();if(sim.ended){running=false;setRun(true)}}
+  const elapsed=clamp(t-baseTime,0,250);baseTime=t
+  frac+=elapsed*Number($('speed').value)/60000
+  const minutes=Math.floor(frac+1e-9)
+  if(minutes){
+   frac=Math.max(0,frac-minutes)
+   sim.run(minutes)
+   if(sim.ended)setRun(true)
+   else refresh()
+  }else playbackClock()
  }
  if(bufferDirty||(sharpen&&t-lastMove>110)||(running&&t-lastReport>43)){draw();bufferDirty=false;lastReport=t}
  requestAnimationFrame(loop)
