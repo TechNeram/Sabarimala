@@ -8,7 +8,7 @@ function studyLegend(){
  const levels=[tr('Below 70%','70% താഴെ'),'70–84%','85–99%','100%+']
  return '<div class="studyKey">'+tr('Holding limit','പരിധി')+levels.map((t,i)=>'<span><i style="background:'+studyColours[i]+'"></i>'+t+'</span>').join('')+'</div>'
 }
-function studyRoute(node,frame,focus,zoom){
+function studyRoute(node,frame,focus,zoom,layout=null){
  const box=node.getBoundingClientRect()
  if(!box.width||!box.height)return
  const w=box.width,h=box.height,dpr=Math.min(2,window.devicePixelRatio||1)
@@ -53,6 +53,7 @@ function studyRoute(node,frame,focus,zoom){
    g.setLineDash([]);g.lineDashOffset=0
   }
  }
+ if(layout)paintDesign(g,u,v,layout,frame.design)
  const order=new Set([focus,'temple','nil','pamba','mar','neeli','sara','erum','sath','swamy','kari','check','road',...ids])
  for(const k of order){
   if(k==='up'&&k!==focus&&!value(k,0)&&!value(k,5)&&!value(k,2))continue

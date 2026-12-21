@@ -23,6 +23,41 @@ For a single series, the model trains on earlier sample pairs, leaves a gap to a
 
 Each tool offers a CSV export. Computation runs locally in a worker when available. District history is requested only when selected for a forecast or while using Live.
 
+## Experiments and reports
+
+Choose **Analysis → Experiments**. Queue causes, Sensors, Regulation and Map editor start from the selected replay minute. The original crowd stays paused. The new experiments run locally and leave it unchanged. Choose **All rows CSV** for individual measurements.
+
+| Tool | What the experiment measures |
+| --- | --- |
+| Queue causes | Counts waiting person-minutes at the selected stop, its services and outgoing connections. Follows evidence of blocked downstream capacity. Reruns the same population with one test change and compares delay locally and across the route. Attribution is a model explanation. Other causes can coexist. |
+| Sensors | Samples the simulated population and counts entries and exits per interval. Sets timing, bounded independent percentage errors, latency, packet loss and a repeatable seed. Compares camera error at capture with the error from using the latest available reading. Missing values stay blank. |
+| Regulation | Compares original limits with adaptive limits at one or all gates. Each minute the controller projects occupancy by extending the last observed net entry rate through the reading age and look-ahead. It restricts release when any receiving stop reaches the trigger and relaxes it ten percentage points below. Readings older than the latency plus two sample periods expire. Without current data the gate uses the original rules. This never overrides closures. |
+| Map editor | Proposes extra walking paths, intermediate gates and changes to holding limits, floor areas and stop release rates. **Test proposal** runs a synchronized comparison against the original. |
+| Safety checks | Monitors user-defined queue and density limits in a finite set of runs and replays individual violations. A clean search gives no guarantee outside the tested inputs or the selected observation window. |
+| Validation | Aligns reported waits with the corresponding minute of a simulation replay. Shows error by checkpoint, overall mean absolute error, root mean square error and signed bias. |
+
+### Draw and test a route proposal
+
+1. Choose **New path**, a starting stop and a downstream destination. Tap the map to add bends. Set the fraction of departing people who use this path, walking time, distance and number of lanes. The drawing is schematic. Only the explicit dimensions, walking time and connectivity affect the model. Choose **Add / update**.
+2. Choose **Path gate**, select an existing or proposed link and tap along it. Set the maximum number of crossings per simulated minute. Zero blocks new crossings. Walkers already beyond the gate continue. One proposed path per origin and one intermediate gate per path are supported. Forward-only connections preserve the temple visit and prevent cycles.
+3. Choose **Holding area** and tap a stop or select it from the list. Capacity changes future admissions. Floor area changes the density calculation. Save changes before testing. Choose **Undo**, **Clear**, **Save JSON** or **Load JSON** to manage proposals. Saved designs use version 1 of the layout format. They are separate from the main scenario settings.
+
+### Check a proposed layout and controller
+
+Safety checks begin at minute zero. The first run uses the current scenario configuration. Subsequent runs vary arrival totals, rain and random disruptions. When enabled, the controller also receives different sensor errors. The experiment uses the last sensor and regulation settings tested in this tab. Select the edited layout and adaptive rules together to exercise both. Ad hoc changes made during the original timeline are excluded.
+
+A violation requires a value strictly above its limit for the chosen number of consecutive samples at the same location. The initial state is sampled at minute zero. Queue checks count waiting people per stop and stopped travellers per connection separately. Density checks use each station zone and the highest segment density on each walking link. The replay identifies the first confirmed violation in each run. The checker compares the reproduced statistics with the saved result before showing the timeline. Cancelling retains completed runs. Example limits are arbitrary demonstration values.
+
+### Compare historical waits
+
+Choose **District · 24 hours** to request dated observations on demand, or import an existing CSV exported from **Live → All readings**. Leave the start date blank to use the 24-hour IST window with the most records, measured from the original scenario start time. Each checkpoint contributes at most one reading per minute. The replay starts from the original settings and seed and repeats logged changes. The observations only score the output.
+
+The simulated proxy measures how long it takes to serve everyone already waiting in the selected queue at the reported minute. It uses the spot queue at Nilakkal, darshan at Sannidhanam and departure queues elsewhere. An empty line scores zero. A queue that fails to clear within the follow-up or a report after the simulation ends remains unpaired. Reported wait definitions can cover different parts of the journey. Meaningful field validation also requires representative arrivals, interventions and comparable wait definitions.
+
+### Export an experiment report
+
+Choose **Analysis → Reports**. Select any combination of the current snapshot and the latest 20 completed analyses. **Download report** creates a portable HTML document with charts, measurements, settings, findings and up to 30 detail rows per experiment. Open it offline or use the browser's print dialog to save a PDF. Use CSV for the full data. Reloading clears the in-memory results and proposed layout.
+
 ## Weather and congestion
 
 Choose **Weather** on the map. Select a rainfall preset or enter 0–150 mm/h. Choose the whole route, Pamba and the lower slopes, the upper approach and temple, Erumeli or Sathram. Set a duration, then use **Compare 1 hour** to run a dry reference and the selected weather from identical copies of the current crowd. Total waiting includes people still in queues at the end of the hour. Slower arrivals can shorten queues farther ahead even as journeys take longer. Check completed darshans and departures alongside waiting.
@@ -164,13 +199,15 @@ node tests/analytics.cjs
 node tests/analysis.cjs
 node tests/analysis-interface.cjs
 node tests/analysis-worker.cjs
+node tests/experiments.cjs
+node tests/experiment-package.cjs
 node tests/planning.cjs
 node tests/queue-data.cjs
 node tests/live-data.cjs
 node tests/live-mode.cjs
 ```
 
-The analysis tests check reconstruction across midnight, branch isolation, staffing and fleet budgets, refuge balance, forecast cutoffs and worker messages. Set ANALYSIS_TRIALS=200 for a larger worker test.
+The analysis tests check reconstruction across midnight, branch isolation, staffing and fleet budgets, refuge balance, forecast cutoffs and worker messages. Set ANALYSIS_TRIALS=200 for a larger worker test. Set VERIFY_TRIALS=200 for a combined bounded search using the edited network, sensors and controller. The package checks run the shipped worker and validate the report output.
 
 The tests exercise population balance, all 30 starting locations, a complete 5,000-person trip, admission schedules, police assistance, mixed speeds, parking, facility queues, route choice, full stops, no buses, quota rollover and high demand. Route checks cover the camera, each stop and path, entry windows, phased release, legacy settings, alerts and forecast agreement with an independent simulation. Flow checks verify ID uniqueness, line spacing, full queues and recovery on each path, breakdowns on each road, incident expiry, area counts, forecast agreement and isolated strategy trials. A test pass checks program behaviour only. It does not establish predictive accuracy.
 
@@ -208,6 +245,8 @@ node tools/live-server.cjs
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The server shares one collection across tabs and checks the district page at most once every two minutes on demand. History stays in memory until you stop the server with Control-C. This option uses no GitHub credentials and does not publish anything.
 
 ## Model records
+
+Version 0.9, 21 December 2026. Added queue diagnosis, virtual sensors, adaptive regulation, an editable route proposal, bounded checks with replay, historical wait comparisons and printable experiment reports.
 
 Version 0.8, 21 December 2026. Added one-minute replay, synchronized scenario maps, constrained plan comparisons, seeded stress tests, emergency exercises and local forecasts with held-out errors. Live remains optional.
 

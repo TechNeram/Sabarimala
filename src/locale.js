@@ -3,6 +3,14 @@
 let language='en'
 const tr=(english,ml)=>language==='ml'?ml:english
 const malayalam={
+ 'Experiments':'പരീക്ഷണങ്ങൾ','Queue causes':'ക്യൂവിന്റെ കാരണം','Sensors':'സെൻസറുകൾ',
+ 'Regulation':'നിയന്ത്രണം','Map editor':'ഭൂപടം മാറ്റുക','Safety checks':'പരിധി പരിശോധിക്കുക',
+ 'Validation':'താരതമ്യ പരിശോധന','Reports':'റിപ്പോർട്ടുകൾ','Selected gate':'തിരഞ്ഞെടുത്ത ഗേറ്റ്',
+ 'All gates':'എല്ലാ ഗേറ്റുകളും','New path':'പുതിയ വഴി','Path gate':'പാതയിലെ ഗേറ്റ്','Holding area':'കാത്തിരിപ്പ് സ്ഥലം',
+ 'Selected area':'തിരഞ്ഞെടുത്ത ഭാഗം','All checkpoints':'എല്ലാ സ്ഥലങ്ങളും','Adaptive rules':'മാറുന്ന നിയന്ത്രണം',
+ 'Original rules':'ആദ്യ ക്രമീകരണം','Edited route':'മാറ്റിയ വഴി','Original route':'ആദ്യ വഴി','District · 24 hours':'ജില്ല · 24 മണിക്കൂർ',
+ 'Sampling':'വിവരങ്ങൾ ശേഖരിക്കുന്നു','Checking limits':'പരിധി പരിശോധിക്കുന്നു','Matching reports':'റിപ്പോർട്ടുകൾ പരിശോധിക്കുന്നു',
+ 'Regulating':'ഗേറ്റുകൾ നിയന്ത്രിക്കുന്നു','Tracing queues':'കാരണം അന്വേഷിക്കുന്നു','Testing cause':'കാരണം പരിശോധിക്കുന്നു',
  'Analysis':'വിശകലനം','Side by side':'താരതമ്യം','Optimize':'മെച്ചപ്പെടുത്തുക',
  'Stress test':'സമ്മർദ്ദപരീക്ഷണം','Emergencies':'അടിയന്തര സാഹചര്യങ്ങൾ','AI forecast':'എഐ പ്രവചനം',
  'Dispatch interval':'ബസ് ഇടവേള','Every minute':'ഓരോ മിനിറ്റിലും','Every 2 minutes':'2 മിനിറ്റിൽ ഒരിക്കൽ',

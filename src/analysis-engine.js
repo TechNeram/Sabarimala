@@ -15,7 +15,8 @@ function routeFrameAt(r){
   values[i+6]=s.sent
  }
  return {t:r.t,queue:r.waiting+r.pathWait+r.vehicleWait,delay:r.delayMinutes,seen:r.seen,
-  done:r.done,active:r.active,transit:r.inFlight,sheltered:r.sheltered,values}
+  done:r.done,active:r.active,transit:r.inFlight,sheltered:r.sheltered,values,
+  ...(r.detours?{design:layoutCounts(r)}:{})}
 }
 function sameFrame(a,b){
  return ['t','queue','delay','seen','done','active','transit','sheltered'].every(k=>a[k]===b[k])&&
@@ -221,6 +222,9 @@ function* stressTest(job){
  return results
 }
 function* analysisJob(job){
+ if(job.kind==='validation')return yield* validateHistory(job)
+ if(job.kind==='verify')return yield* verifyLimits(job)
+ if(job.kind==='witness')return yield* verifyOne(job,job.index,true)
  if(job.kind==='stress')return yield* stressTest(job)
  if(job.kind==='forecast')return yield* trainForecast(job)
  const run=yield* rebuildRun(job)
@@ -234,6 +238,10 @@ function* analysisJob(job){
   return frames
  }
  if(run.ended)throw Error('Move the starting minute back to an active part of the run.')
+ if(job.kind==='causes')return yield* diagnoseRun(run,job)
+ if(job.kind==='sensors')return yield* inspectSensors(run,job)
+ if(job.kind==='control')return yield* compareControl(run,job)
+ if(job.kind==='editor')return yield* compareLayout(run,job)
  if(job.kind==='optimize')return yield* optimizeTrial(run,job)
  if(job.kind==='compare'||job.kind==='drill')return yield* compareBranches(run,job)
  throw Error('Unknown analysis.')

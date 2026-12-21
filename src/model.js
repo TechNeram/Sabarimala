@@ -54,9 +54,9 @@ const pathEnd=k=>k==='alt'?'up':loc[k][2]
 const incidentTypes={
  rain:'Heavy rain',medical:'Medical emergency',block:'Blocked path',breakdown:'Vehicle breakdown',closure:'Gate closure'
 }
-function makeLeg(id,d){
+function makeLeg(id,d,from=pathStart(id),dest=pathEnd(id)){
  const cells=Math.max(4,Math.ceil(d.metres/30))
- return {id,from:pathStart(id),dest:pathEnd(id),length:d.metres,lanes:Array.from({length:d.lanes},()=>({a:[],i:0})),
+ return {id,from,dest,length:d.metres,lanes:Array.from({length:d.lanes},()=>({a:[],i:0})),
   bins:new Uint32Array(cells),stops:new Uint32Array(cells),area:d.metres*d.lanes*laneWidth/cells,
   count:0,stopped:0,queueM:0,streak:0,peakStopped:0,peakDensity:0,maxBin:0,peakBin:0,
   density:0,delay:0,rotation:0,blocked:false,entries:0,exits:0}
@@ -485,7 +485,8 @@ class Simulation{
    // Alternate priority at the two-way merges when receiving space is scarce.
    const link=legs[order[this.t%2?order.length-1-index:index]]
    link.bins.fill(0);link.stops.fill(0);link.maxBin=0;link.stopped=0;link.queueM=0
-   const air=walkwayWeather(this,link.id)
+   const air=walkwayWeather(this,link.custom?link.from:link.id)
+   if(link.gate)link.gate.left=link.gate.rate
    link.wet=air.factor<1;link.factor=air.factor*(districtMotion(this,link.from)==='slow'?.75:1);link.spacing=air.spacing;link.mm=air.rate
    link.blocked=incidentAt(this,'block',link.id)
    if(!link.count)continue
@@ -500,6 +501,13 @@ class Simulation{
      const p=lane.a[i],start=p.pos,speed=p.mpm*weather
      let next=start+speed
      if(start<barrier&&next>=barrier&&barrier<end)next=barrier-.001
+     // A trial gate is crossed once. Space behind a preceding walker
+     // takes priority, so a blocked walker never uses a permit.
+     const gate=link.gate
+     if(gate&&start<gate.at&&Math.min(next,bound)>=gate.at){
+      if(gate.left){gate.left--;gate.passed++}
+      else{next=gate.at-.001;gate.held++}
+     }
      if(next>=end&&i===lane.i&&dest.here<capacity){
       lane.a[lane.i++]=null;link.count--;st.onLink--;dest.incoming--;this.inFlight--;link.exits++
       p.walked+=(end-start)/speed
@@ -525,9 +533,9 @@ class Simulation{
  // Prefer a lane with a similar pace. If the rear reaches the start, the gate
  // must retain the next person. Preserve queue order at the gate itself.
  joinPath(p,link){
-  const minutes=link.id==='alt'?this.cfg.altMinutes:this.cfg.places[link.from].minutes
+  const minutes=link.custom?link.minutes:link.id==='alt'?this.cfg.altMinutes:this.cfg.places[link.from].minutes
   const speed=link.length/((100/this.cfg.walking)*minutes*p.walk*(1+Math.min(.22,p.walked/1600)))
-  const first=Math.min(link.length*(link.blocked?.5:1)-.001,speed*link.factor*.88)
+  const first=Math.min(link.length*(link.blocked?.5:1)-.001,speed*link.factor*.88,(link.gate?.at??Infinity)-.001)
   const lanes=link.lanes
   let best=-1,score=-Infinity,pos=0
   for(let i=0;i<lanes.length;i++){
@@ -563,6 +571,7 @@ class Simulation{
   const k=st.id,c=this.cfg,def=c.places[k],motor=roadKeys.includes(k)
   let next=loc[k][2],target=this.places[next]
   let limit=effectiveRate(c,k)
+  if(this.releaseCaps?.[k]!==undefined)limit=Math.min(limit,this.releaseCaps[k])
   if(this.metered&&next){
    const busy=id=>this.places[id].here>=.85*c.places[id].cap
    const queued=st.backlog?.streak>=5
@@ -591,6 +600,7 @@ class Simulation{
   let trip=null
   while(limit>0&&st.ready.n){
     const p=st.ready.first
+    if(this.detours?.[k]){next=loc[k][2];target=this.places[next]}
     if(k==='ghat'){
      next=luck(p.id,c.seed+302)*100<c.alt?'up':'neeli'
      target=this.places[next]
@@ -606,7 +616,10 @@ class Simulation{
      effort-=cost
     }
     if(next&&!motor){
-     const leg=this.paths[k==='ghat'&&next==='up'?'alt':k]
+     const option=this.detours?.[k]
+     const divert=option&&100*luck(p.id,c.seed+9102)<option.share
+     if(divert){next=option.dest;target=this.places[next]}
+     const leg=divert?option:this.paths[k==='ghat'&&next==='up'?'alt':k]
      if(!this.joinPath(p,leg)){st.blocked='Path full toward '+names(next);break}
     }
     if(k==='steps')this.ageStats[p.age].step++

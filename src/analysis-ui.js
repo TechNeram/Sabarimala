@@ -46,6 +46,7 @@ function cancelStudyWork(){
 }
 function stopAnalysis(){
  if(!study)return
+ study.editorResize?.disconnect()
  cancelStudyWork()
  study=null
  dialog.classList.remove('labOpen')
@@ -58,13 +59,20 @@ function openAnalysis(){
  showStudy('replay')
 }
 function showStudy(tab){
+ study.editorResize?.disconnect()
  cancelStudyWork()
  const s=study
  s.tab=tab;s.result=null;s.exportRows=null;s.maps=null;s.override=null;s.partial=[]
- const bar=Object.entries(labTabs).map(([k,t])=>'<button class="'+(k===tab?'chosen':'')+'" data-do="lab-tab-'+k+'" aria-pressed="'+(tab===k)+'">'+t+'</button>').join('')
- const header='<div class="labTabs" role="group" aria-label="Analysis tools">'+bar+'</div>'
+ const advanced=Object.hasOwn(experimentTabs,tab)
+ const tools=advanced?experimentTabs:labTabs
+ const bar=Object.entries(tools).filter(([k])=>k!=='reports').map(([k,t])=>'<button class="'+(k===tab?'chosen':'')+'" data-do="lab-tab-'+k+'" aria-pressed="'+(tab===k)+'">'+t+'</button>').join('')
+ const header='<div class="labGroups">'+
+  but('lab-tab-replay',tr('Simulation','സിമുലേഷൻ'),advanced?'':'chosen')+
+  but('lab-tab-causes',tr('Experiments','പരീക്ഷണങ്ങൾ'),advanced&&tab!=='reports'?'chosen':'')+
+  but('lab-tab-reports',tr('Reports','റിപ്പോർട്ടുകൾ'),tab==='reports'?'chosen labReports':'labReports','chart')+'</div>'+
+  '<div class="labTabs" role="group" aria-label="Analysis tools">'+bar+'</div>'
  const footer=but('lab-classic',tr('Custom A/B','മറ്റൊരു താരതമ്യം'),'smallbtn')+but('lab-strategies',tr('Five strategies','അഞ്ച് തന്ത്രങ്ങൾ'),'smallbtn')+but('close','Close')
- const intro={
+ const intro={...experimentIntros(),
   replay:tr('Review any recorded minute. Choose where to start a comparison or continue the simulation.','രേഖപ്പെടുത്തിയ ഏത് മിനിറ്റും പരിശോധിക്കാം. അവിടെ നിന്ന് താരതമ്യമോ സിമുലേഷനോ തുടങ്ങാം.'),
   compare:tr('A keeps the starting rules. B changes the selected gate and shuttle service. Both start with the same people.','ഒരേ ജനക്കൂട്ടത്തിൽ രണ്ട് ക്രമീകരണങ്ങൾ താരതമ്യം ചെയ്യുന്നു.'),
   optimize:tr('Search a limited set of gate, shuttle and reserve staffing plans. Existing posts stay assigned.','ഗേറ്റ്, ബസ്, അധിക പോലീസ് വിന്യാസങ്ങൾ പരിശോധിക്കുന്നു. നിലവിലെ ജീവനക്കാരെ മാറ്റില്ല.'),
@@ -72,10 +80,11 @@ function showStudy(tab){
   drill:tr('Compare a simulated disruption with an unchanged route. This exercise cannot establish safe routes or capacities.','ഒരു തടസ്സത്തിന്റെ ഫലം മാതൃകയിൽ മാത്രം പരിശോധിക്കുക. ഇത് സുരക്ഷാ നിർദ്ദേശമല്ല.'),
   forecast:tr('Predict a stop’s occupancy or a reported queue wait. Check model error against keeping the latest value unchanged.','തിരക്കോ കാത്തിരിപ്പോ പ്രവചിച്ച് നിലവിലെ മൂല്യവുമായി പിശക് താരതമ്യം ചെയ്യുക.')
  }
- const pivot=['compare','optimize','drill'].includes(tab)?but('lab-tab-replay',labClock(s.cut)+' · '+tr('Change','മാറ്റുക'),'smallbtn','clock'):''
+ const pivot=['compare','optimize','drill','causes','sensors','control','editor'].includes(tab)?but('lab-tab-replay',labClock(s.cut)+' · '+tr('Change','മാറ്റുക'),'smallbtn','clock'):''
  modal(tr('Analysis','വിശകലനം'),header+'<div class="labIntro"><p>'+intro[tab]+'</p>'+pivot+'</div>'+
   '<section class="lab" id="labWorkspace"></section><div id="labStatus" role="status"></div><section class="lab" id="labOutput"></section>',footer)
- if(tab==='replay')replayView()
+ if(advanced)experimentForm(tab)
+ else if(tab==='replay')replayView()
  else if(tab==='forecast')forecastForm()
  else trialForm(tab)
 }
@@ -109,7 +118,14 @@ function performStudy(job,done){
  },result=>{
   if(study!==s)return
   studyReady()
-  done(result)
+  try{
+   done(result)
+   if(study===s&&typeof collectExperiment==='function')collectExperiment(s,job,result)
+  }catch(error){
+   console.error(error)
+   if(study===s)issue(tr('Could not display these results. Try a shorter trial or reopen Analysis.','ഫലങ്ങൾ ലഭ്യമല്ല. വീണ്ടും പരീക്ഷിക്കുക.'))
+   else throw error
+  }
  },msg=>{if(study===s){studyReady();issue(msg)}})
 }
 function continueStudy(plan,undo=false){
@@ -251,7 +267,7 @@ function paintStudyFrame(){
   const row=frames[Math.min(index,frames.length-1)]
   const base=frameIndex[s.focus],here=row.values[base],waiting=row.values[base+1],cap=row.values[base+4]
   $('labTime'+i).textContent=labClock(row.t)+(index>=frames.length?' · '+tr('Ended','അവസാനിച്ചു'):'')
-  studyRoute($('labCanvas'+i),row,s.focus,s.zoom)
+  studyRoute($('labCanvas'+i),row,s.focus,s.zoom,i&&s.tab==='editor'?s.job.layout:null)
   $('labStats'+i).innerHTML=labMetrics([
    [tr('Waiting','കാത്തിരിപ്പ്'),fmt(row.queue),tr('Whole route','എല്ലായിടത്തും')],
    [names(s.focus),fmt(waiting),tr('Waiting here','ഇവിടെ കാത്തിരിപ്പ്')],
@@ -283,7 +299,8 @@ function exportStudy(replay=false){
 function analysisAction(action){
  if(!study)return
  const s=study
- if(action.startsWith('tab-')&&Object.hasOwn(labTabs,action.slice(4)))return showStudy(action.slice(4))
+ if(action.startsWith('exp-'))return experimentAction(action.slice(4))
+ if(action.startsWith('tab-')&&(Object.hasOwn(labTabs,action.slice(4))||Object.hasOwn(experimentTabs,action.slice(4))))return showStudy(action.slice(4))
  if(action.startsWith('jump-'))return seekStudy(+action.slice(5))
  if(action.startsWith('inspect-')&&ids.includes(action.slice(8))){
   pauseStudy()
@@ -313,7 +330,10 @@ function analysisAction(action){
   case 'classic':stopAnalysis();return compare()
   case 'cancel':
    s.abort?.();studyReady()
-   if(s.tab==='stress'&&s.partial.length&&!s.result)stressResults(s.partial)
+   if(s.tab==='verify'&&s.partial.length&&!s.result){
+    experimentResults(s.partial)
+    collectExperiment(s,s.job,s.partial)
+   }else if(s.tab==='stress'&&s.partial.length&&!s.result)stressResults(s.partial)
    else issue(tr('Cancelled. The simulation is unchanged.','റദ്ദാക്കി. സിമുലേഷൻ മാറ്റിയിട്ടില്ല.'))
  }
 }

@@ -706,6 +706,80 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
  .labSummary h3{font-size:15px}
 }
 
+/* Experiment navigation and outputs are contained in the Analysis dialog. */
+.labGroups{display:flex;gap:12px;align-items:center;margin:-4px 0 11px;border-bottom:1px solid #dce6df}
+.labGroups button{border:0;border-radius:0;box-shadow:none;font-size:14px;color:#4a645d;padding:9px 8px;flex-wrap:wrap;background:none;border-bottom:3px solid transparent}
+.labGroups button.chosen,.labGroups button:hover{color:#0b624f;border-color:#0b715e}
+.labGroups .labReports{margin-left:auto}
+.labOpen .labTabs button{white-space:normal;line-height:1.25}
+.lab .labFields:empty{display:none}
+.labOpen .expDetails{margin-top:12px;border-top:1px solid #d4e3db;padding-top:10px}
+.expDetails summary,.expPlan summary{color:#135e51;font-weight:650;font-size:14px;cursor:pointer}
+.expDetails[open] summary{margin-bottom:10px}
+.expEditor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(319px,1fr);gap:12px}
+.expBoard{border:1px solid #d2dfd7;display:flex;flex-direction:column;overflow:hidden;border-radius:12px}
+.expBoard canvas{display:block;width:100%;height:320px;flex:1 0 auto;cursor:crosshair;touch-action:manipulation}
+.expLegend,.expPlan,.expTry,.expScrub,.expReview{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.expLegend{font-size:12px;min-height:35px;padding:8px 12px;gap:14px;color:#226753}
+.expLegend span:nth-child(2){color:#6d429b}.expLegend span:nth-child(3){color:#9e5014}.expLegend span:last-child{color:#205c99}
+.expTools{padding:13px;border-radius:12px;border:1px solid #d4e3db;background:#f6f9f7}
+.lab .expTools .labFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#expProperties{margin-top:11px}
+#expProperties label:has(#expLink),#expProperties label:has(#expStop){grid-column:1/-1}
+#expProperties small,.expTry small,.expBlock small,.expChoice small{display:block;font-size:12px;color:#476259;line-height:1.45}
+#expProperties small{margin:10px 0}
+.expPlan{justify-content:space-between;padding:10px 0;gap:10px}
+.expPlan details div{font-size:13px;margin-top:3px}
+.expPlan .expLoad{position:relative;font-size:13px;border:1px solid #d2dad6;padding:8px;border-radius:8px;overflow:hidden;cursor:pointer}
+.expLoad input{cursor:pointer;position:absolute;inset:0;opacity:0}
+.expLoad:focus-within{outline:3px solid #daa345}
+.expTry small{flex:1;min-width:155px}
+.expReview{margin:14px 0;align-items:flex-end}
+.expReview label{flex:1;max-width:510px;min-width:155px}
+.expScrub{margin-top:9px}
+.expScrub input{flex:1;padding:0;min-width:120px;accent-color:#087560}
+.expScrub span{font-size:13px;font-variant-numeric:tabular-nums}
+.expBlock{margin-bottom:12px}
+.expBlock .expFinding{font-size:14px;background:#ebf5ef;border-left:3px solid #0f775d;padding:10px 13px;color:#164f40;margin:12px 0;border-radius:0 8px 8px 0}
+.expBlock .labMetrics{border:1px solid #d8e6df;border-radius:10px}
+.expPlot{background:#f6f9f7;border:1px solid #e0ebe4;border-radius:12px;padding:11px 15px}
+.expPlot span{display:inline-block;font-size:13px;font-weight:600;margin-right:18px}
+.expCurve{position:relative;padding-left:58px;margin:7px 0}
+.expCurve span{position:absolute;left:0;top:0;font-weight:500;font-size:11px}
+.expCurve span+span{top:auto;bottom:0}
+.expCurve svg{display:block;width:100%;height:120px}
+.expSelection{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:7px;max-height:235px;overflow:auto;padding:4px}
+.lab .expChoice{flex-direction:row;align-items:center;gap:9px;background:#fafbf9;cursor:pointer;padding:9px 12px;border-radius:10px;border:1px solid #d9e4dd}
+.lab .expChoice:has(:checked){background:#edf6f1;border-color:#a2c6b9;color:#0c5848}
+.lab .expChoice input[type=checkbox]{min-height:18px;width:18px;height:18px;accent-color:#0b6855;flex-shrink:0}
+.expChoice b{font-size:13px}
+.expBlock .small{margin:9px 0}
+.expBlock+div{margin-bottom:10px}
+@media(max-width:850px){
+ .expEditor{grid-template-columns:minmax(0,1fr)}
+ .expBoard canvas{height:260px}
+ .expTools .labActions{gap:5px}
+}
+@media(max-width:580px){
+ .labGroups{gap:5px}
+ .labGroups button{flex:1;font-size:13px;white-space:normal;padding:7px 2px}
+ .labGroups svg{display:none}
+ .expTools{padding:9px}
+ .expBoard canvas{height:224px}
+ .expLegend{gap:5px 11px;font-size:11px}
+ .expTry{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .expTry small{grid-column:1/-1;grid-row:2}
+ .expTry button{white-space:normal}
+ .expCurve{padding-left:44px}
+ .expPlot{padding:9px}
+ .expCurve svg{height:100px}
+ .lab .expSelection{max-height:185px}
+ .expPlan .labActions{gap:4px}
+ .expPlan .expLoad{font-size:12px}
+ .lab .labRun button{white-space:normal}
+ .expScrub{font-size:12px;gap:6px}
+}
+
 </style>
 <header>
 <div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small id="brandNote">Simulation · Estimates only</small></div></div>
@@ -785,6 +859,11 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 <p>Use Replay to choose a minute for Side by side, Optimize or Emergencies. Both scenarios start with the same crowd. Continue from here or Continue with B starts a new branch. Restore previous run keeps one earlier timeline available until you restart or reload.</p>
 <p>Optimize compares a limited set of options. A person waiting for five minutes contributes five person-minutes of delay. The 85% threshold is a modelling choice. Stress tests restart from minute zero with varied arrivals, rainfall and incidents. An evacuation drill sends ready pilgrims to an abstract refuge and counts them separately. It cannot identify a safe exit.</p>
 <p>AI forecast uses earlier values, recent changes and time of day. Short runs use four synthetic trajectories driven by published arrival totals. District reports and locally imported histories provide a separate forecast of waiting time. The error comparison uses samples withheld from training. Every forecast is experimental.</p>
+<h3>Experiments and reports</h3>
+<p>Queue causes tests one possible explanation on the same crowd. A local improvement can shift delays elsewhere. Sensors simulate counting errors, missing packets and latency. Regulation uses the last available camera count and observed net entry rate. Restrictions lift ten percentage points below the chosen trigger or when observations expire. Existing closures still apply.</p>
+<p>In Map editor, tap to add bends, place a gate or choose a stop. Enter physical dimensions separately. Use Add / update before testing. Safety checks monitor queues and density at each minute. They can find violations within the sampled runs. The limits are illustrative, and the results cannot certify real-world safety.</p>
+<p>Validation replays the scenario and compares the time to clear the current line with dated reports. It uses spot booking at Nilakkal, darshan at Sannidhanam and departure queues elsewhere. Report definitions can differ. Unresolved waits stay unpaired. District history is fetched on request. CSV files stay on your device.</p>
+<p>Reports includes the current timeline and up to 20 recent experiments. Download the report or save a layout before reloading. Experiments run on copies and do not affect the main simulator.</p>
 <h3>Live route and Sabarimala time</h3>
 <p>Choose Live in the top-right corner to see the route at normal speed. Its clock follows your device time in IST (UTC+05:30). Choose Simulator in the same corner to return to your run. Both 2D and 3D show simulated movement. The live illustration begins with the peak-rush scenario and 15 minutes of prior movement.</p>
 <p>The <a href="https://sabariportaldcpta.in/#routes" target="_blank" rel="noopener noreferrer">district map</a> supplies up to nine checkpoint cards. Times use each card’s age relative to the map timestamp. Estimates are marked Est. Waits expire after 45 minutes. They can overlap and should never be added. Forest trails and return paths have no checkpoint reports. The history lists past reports, including ones that have expired.</p>
@@ -912,9 +991,9 @@ const pathEnd=k=>k==='alt'?'up':loc[k][2]
 const incidentTypes={
  rain:'Heavy rain',medical:'Medical emergency',block:'Blocked path',breakdown:'Vehicle breakdown',closure:'Gate closure'
 }
-function makeLeg(id,d){
+function makeLeg(id,d,from=pathStart(id),dest=pathEnd(id)){
  const cells=Math.max(4,Math.ceil(d.metres/30))
- return {id,from:pathStart(id),dest:pathEnd(id),length:d.metres,lanes:Array.from({length:d.lanes},()=>({a:[],i:0})),
+ return {id,from,dest,length:d.metres,lanes:Array.from({length:d.lanes},()=>({a:[],i:0})),
   bins:new Uint32Array(cells),stops:new Uint32Array(cells),area:d.metres*d.lanes*laneWidth/cells,
   count:0,stopped:0,queueM:0,streak:0,peakStopped:0,peakDensity:0,maxBin:0,peakBin:0,
   density:0,delay:0,rotation:0,blocked:false,entries:0,exits:0}
@@ -1343,7 +1422,8 @@ class Simulation{
    // Alternate priority at the two-way merges when receiving space is scarce.
    const link=legs[order[this.t%2?order.length-1-index:index]]
    link.bins.fill(0);link.stops.fill(0);link.maxBin=0;link.stopped=0;link.queueM=0
-   const air=walkwayWeather(this,link.id)
+   const air=walkwayWeather(this,link.custom?link.from:link.id)
+   if(link.gate)link.gate.left=link.gate.rate
    link.wet=air.factor<1;link.factor=air.factor*(districtMotion(this,link.from)==='slow'?.75:1);link.spacing=air.spacing;link.mm=air.rate
    link.blocked=incidentAt(this,'block',link.id)
    if(!link.count)continue
@@ -1358,6 +1438,13 @@ class Simulation{
      const p=lane.a[i],start=p.pos,speed=p.mpm*weather
      let next=start+speed
      if(start<barrier&&next>=barrier&&barrier<end)next=barrier-.001
+     // A trial gate is crossed once. Space behind a preceding walker
+     // takes priority, so a blocked walker never uses a permit.
+     const gate=link.gate
+     if(gate&&start<gate.at&&Math.min(next,bound)>=gate.at){
+      if(gate.left){gate.left--;gate.passed++}
+      else{next=gate.at-.001;gate.held++}
+     }
      if(next>=end&&i===lane.i&&dest.here<capacity){
       lane.a[lane.i++]=null;link.count--;st.onLink--;dest.incoming--;this.inFlight--;link.exits++
       p.walked+=(end-start)/speed
@@ -1383,9 +1470,9 @@ class Simulation{
  // Prefer a lane with a similar pace. If the rear reaches the start, the gate
  // must retain the next person. Preserve queue order at the gate itself.
  joinPath(p,link){
-  const minutes=link.id==='alt'?this.cfg.altMinutes:this.cfg.places[link.from].minutes
+  const minutes=link.custom?link.minutes:link.id==='alt'?this.cfg.altMinutes:this.cfg.places[link.from].minutes
   const speed=link.length/((100/this.cfg.walking)*minutes*p.walk*(1+Math.min(.22,p.walked/1600)))
-  const first=Math.min(link.length*(link.blocked?.5:1)-.001,speed*link.factor*.88)
+  const first=Math.min(link.length*(link.blocked?.5:1)-.001,speed*link.factor*.88,(link.gate?.at??Infinity)-.001)
   const lanes=link.lanes
   let best=-1,score=-Infinity,pos=0
   for(let i=0;i<lanes.length;i++){
@@ -1421,6 +1508,7 @@ class Simulation{
   const k=st.id,c=this.cfg,def=c.places[k],motor=roadKeys.includes(k)
   let next=loc[k][2],target=this.places[next]
   let limit=effectiveRate(c,k)
+  if(this.releaseCaps?.[k]!==undefined)limit=Math.min(limit,this.releaseCaps[k])
   if(this.metered&&next){
    const busy=id=>this.places[id].here>=.85*c.places[id].cap
    const queued=st.backlog?.streak>=5
@@ -1449,6 +1537,7 @@ class Simulation{
   let trip=null
   while(limit>0&&st.ready.n){
     const p=st.ready.first
+    if(this.detours?.[k]){next=loc[k][2];target=this.places[next]}
     if(k==='ghat'){
      next=luck(p.id,c.seed+302)*100<c.alt?'up':'neeli'
      target=this.places[next]
@@ -1464,7 +1553,10 @@ class Simulation{
      effort-=cost
     }
     if(next&&!motor){
-     const leg=this.paths[k==='ghat'&&next==='up'?'alt':k]
+     const option=this.detours?.[k]
+     const divert=option&&100*luck(p.id,c.seed+9102)<option.share
+     if(divert){next=option.dest;target=this.places[next]}
+     const leg=divert?option:this.paths[k==='ghat'&&next==='up'?'alt':k]
      if(!this.joinPath(p,leg)){st.blocked='Path full toward '+names(next);break}
     }
     if(k==='steps')this.ageStats[p.age].step++
@@ -1730,7 +1822,8 @@ function routeFrameAt(r){
   values[i+6]=s.sent
  }
  return {t:r.t,queue:r.waiting+r.pathWait+r.vehicleWait,delay:r.delayMinutes,seen:r.seen,
-  done:r.done,active:r.active,transit:r.inFlight,sheltered:r.sheltered,values}
+  done:r.done,active:r.active,transit:r.inFlight,sheltered:r.sheltered,values,
+  ...(r.detours?{design:layoutCounts(r)}:{})}
 }
 function sameFrame(a,b){
  return ['t','queue','delay','seen','done','active','transit','sheltered'].every(k=>a[k]===b[k])&&
@@ -1936,6 +2029,9 @@ function* stressTest(job){
  return results
 }
 function* analysisJob(job){
+ if(job.kind==='validation')return yield* validateHistory(job)
+ if(job.kind==='verify')return yield* verifyLimits(job)
+ if(job.kind==='witness')return yield* verifyOne(job,job.index,true)
  if(job.kind==='stress')return yield* stressTest(job)
  if(job.kind==='forecast')return yield* trainForecast(job)
  const run=yield* rebuildRun(job)
@@ -1949,6 +2045,10 @@ function* analysisJob(job){
   return frames
  }
  if(run.ended)throw Error('Move the starting minute back to an active part of the run.')
+ if(job.kind==='causes')return yield* diagnoseRun(run,job)
+ if(job.kind==='sensors')return yield* inspectSensors(run,job)
+ if(job.kind==='control')return yield* compareControl(run,job)
+ if(job.kind==='editor')return yield* compareLayout(run,job)
  if(job.kind==='optimize')return yield* optimizeTrial(run,job)
  if(job.kind==='compare'||job.kind==='drill')return yield* compareBranches(run,job)
  throw Error('Unknown analysis.')
@@ -2059,6 +2159,420 @@ function* trainForecast(job){
  const estimate=fitNeighbours(train.concat(test))(f)
  return {estimate,error:quantile(errors,.90),mae:avg(errors),baseline:avg(test.map(s=>Math.abs(s.change))),
   training:train.length,validation:test.length,latest:points.at(-1),horizon,points:points.slice(-180),basis:'reference'}
+}
+
+
+// Allow only forward walking links. A shortcut cannot skip the steps,
+// darshan service or the transition into the return flow.
+function walkDestinations(k){
+ const out=[]
+ while(pathKeys.includes(k)&&!['alt','steps','temple'].includes(k)){
+  k=pathEnd(k)
+  out.push(k)
+  if(k==='hall'||k==='ghat')break
+ }
+ return out
+}
+const layoutStarts=ids.filter(k=>walkDestinations(k).length)
+function emptyLayout(){return {version:1,stops:{},paths:{},gates:{}}}
+function checkedLayout(input){
+ const result=emptyLayout()
+ function integer(n,min,max){
+  if(!Number.isInteger(n)||n<min||n>max)throw Error('A layout value is outside its allowed range.')
+  return n
+ }
+ function entries(section){
+  if(!section||typeof section!=='object'||Array.isArray(section))throw Error('Missing layout section.')
+  return Object.entries(section)
+ }
+ if(input?.version!==1)throw Error('Choose version 1 of an exported route design.')
+ for(const [k,stop] of entries(input.stops)){
+  if(!ids.includes(k))throw Error('Unknown holding area.')
+  result.stops[k]={cap:integer(stop.cap,1,200000),area:integer(stop.area,1,500000),limit:integer(stop.limit,0,1000)}
+ }
+ for(const [k,p] of entries(input.paths)){
+  if(!layoutStarts.includes(k)||!walkDestinations(k).includes(p.dest))throw Error('Choose a downstream walking stop on the same route.')
+  if(!Array.isArray(p.bends)||p.bends.length>48)throw Error('Each path accepts up to 48 bends.')
+  const bends=p.bends.map(pair=>{
+   if(!Array.isArray(pair)||pair.length!==2)throw Error('Invalid bend.')
+   return [integer(pair[0],0,2000),integer(pair[1],0,1200)]
+  })
+  result.paths[k]={dest:p.dest,share:integer(p.share,1,100),metres:integer(p.metres,5,50000),
+   minutes:integer(p.minutes,1,600),lanes:integer(p.lanes,1,20),bends}
+ }
+ for(const [k,g] of entries(input.gates)){
+  if(!pathKeys.includes(k)&&!(k.startsWith('new_')&&Object.hasOwn(result.paths,k.slice(4))))throw Error('Select an existing path for this gate.')
+  result.gates[k]={position:integer(g.position,1,99),rate:integer(g.rate,0,1000)}
+ }
+ return result
+}
+function applyLayout(r,input){
+ const layout=checkedLayout(input)
+ r.detours={}
+ for(const [k,stop] of Object.entries(layout.stops))Object.assign(r.cfg.places[k],stop)
+ for(const [k,p] of Object.entries(layout.paths)){
+  const id='new_'+k
+  const leg=makeLeg(id,p,k,p.dest)
+  Object.assign(leg,{custom:true,share:p.share,minutes:p.minutes})
+  r.paths[id]=leg;r.detours[k]=leg;r.pathOrder.push(id)
+  r.places[k].link.push(leg)
+ }
+ for(const [id,g] of Object.entries(layout.gates)){
+  const leg=r.paths[id]
+  leg.gate={at:leg.length*g.position/100,rate:g.rate,passed:0,held:0}
+ }
+ for(const k of ids)updateZone(r,r.places[k])
+}
+function layoutCounts(r){
+ return Object.values(r.paths).filter(p=>p.custom||p.gate).map(p=>({
+  id:p.id,from:p.from,dest:p.dest,entered:p.entries-(p.originalEntries||0),crossings:p.gate?.passed??null,
+  held:p.gate?.held??null,walking:p.count,stopped:p.stopped
+ }))
+}
+function* compareLayout(a,job){
+ const b=copyRun(a)
+ applyLayout(b,job.layout)
+ for(const p of Object.values(b.paths))p.originalEntries=p.entries
+ const left=[],right=[]
+ const statsA=yield* measureTrial(a,job.minutes,left,'Original route')
+ const statsB=yield* measureTrial(b,job.minutes,right,'Proposed route')
+ return {left,right,statsA,statsB,counts:layoutCounts(b)}
+}
+
+
+// Virtual cameras and entry/exit counters sample independently of playback.
+// The controller only sees delivered packets. Ground truth is used for scoring.
+const sensorDefaults={interval:2,delay:2,error:8,loss:5,seed:42}
+const policyDefaults={target:80,lead:10,reduce:50,gate:'all'}
+function physicalTargets(r,k){
+ const list=[]
+ if(k==='ghat'&&r.cfg.alt)list.push('up')
+ if(r.detours?.[k])list.push(r.detours[k].dest)
+ if((!r.detours?.[k]||r.detours[k].share<100)&&loc[k][2]&&(k!=='ghat'||r.cfg.alt<100))list.push(loc[k][2])
+ return [...new Set(list)]
+}
+class SensorTrial{
+ constructor(run,options,policy=null){
+  this.opts=options;this.policy=policy;this.start=run.t
+  this.due=[];this.last={};this.limited=new Set()
+  this.time={};this.switches=0
+  this.keys=ids.map((k,i)=>({k,id:i,n:run.places[k].here,out:run.places[k].passed}))
+  this.targets=Object.fromEntries(ids.map(k=>[k,physicalTargets(run,k)]))
+  this.stale=Math.max(2,options.interval*2)+options.delay
+ }
+ read(r,k){
+  const p=this.last[k]
+  return p&&r.t-p.minute<=this.stale?p:null
+ }
+ tick(r,watch=null){
+  const t=r.t-this.start,opt=this.opts
+  let capture=null,delivered=null
+  if(t%opt.interval===0){
+   for(const ref of this.keys){
+    const k=ref.k,s=r.places[k]
+    const exits=s.passed-ref.out,entries=s.here+exits-ref.n
+    ref.n=s.here;ref.out=s.passed
+    const random=n=>luck(t+1,opt.seed+ref.id*109+n)
+    const noisy=(v,i)=>Math.max(0,Math.round(v*(1+(random(i)*2-1)*opt.error/100)))
+    const lost=random(3)*100<opt.loss
+    const packet={k,minute:r.t,due:r.t+opt.delay,actual:s.here,entries,exits,lost,
+     camera:lost?null:noisy(s.here,0),inCount:lost?null:noisy(entries,1),outCount:lost?null:noisy(exits,2)}
+    if(!lost)this.due.push(packet)
+    if(k===watch)capture=packet
+   }
+  }
+  while(this.due.length&&this.due[0].due<=r.t){
+   const packet=this.due.shift()
+   this.last[packet.k]=packet
+   if(packet.k===watch)delivered=packet
+  }
+  const rule=this.policy
+  if(!rule)return {capture,delivered}
+  const caps={},predicted={}
+  for(const k of ids){
+   const p=this.read(r,k)
+   if(!p)continue
+   const growth=(p.inCount-p.outCount)/opt.interval
+   predicted[k]=Math.max(0,p.camera+growth*(rule.lead+r.t-p.minute))
+  }
+  let selected
+  for(const k of ids){
+   const dests=this.targets[k]
+   if(!dests.length||rule.gate!=='all'&&rule.gate!==k)continue
+   const before=this.limited.has(k)
+   let worst=null,ratio=-1
+   for(const dest of dests){
+    if(predicted[dest]===undefined)continue
+    const load=100*predicted[dest]/r.cfg.places[dest].cap
+    if(load>ratio){ratio=load;worst=dest}
+   }
+   // A ten percentage point gap prevents rapid toggling. During outages
+   // the trial reverts to the configured limits, including any closures.
+   const limit=worst!==null&&ratio>=(before?rule.target-10:rule.target)
+   if(limit){
+    caps[k]=Math.floor(effectiveRate(r.cfg,k)*(100-rule.reduce)/100)
+    this.limited.add(k)
+    this.time[k]=(this.time[k]||0)+1
+   }else this.limited.delete(k)
+   if(limit!==before)this.switches++
+   if(k===watch){
+    const dest=worst||dests[0],p=this.read(r,dest)
+    selected={gate:k,dest,actual:r.places[dest].here,received:p?.camera??null,
+     age:p?r.t-p.minute:null,estimate:predicted[dest]??null,ratio:worst===null?null:ratio,
+     restricted:limit,cap:limit?caps[k]:effectiveRate(r.cfg,k)}
+   }
+  }
+  r.releaseCaps=caps
+  return selected
+ }
+}
+function average(list){return list.length?list.reduce((a,b)=>a+b,0)/list.length:null}
+function* inspectSensors(r,job){
+ const monitor=new SensorTrial(r,job.sensors)
+ const samples=[],trace=[],k=job.k
+ for(let m=0;m<=job.minutes;m++){
+  const {capture,delivered}=monitor.tick(r,k)
+  if(capture)samples.push(capture)
+  const reading=monitor.read(r,k)
+  trace.push({minute:r.t,actual:r.places[k].here,value:reading?.camera??null,age:reading?r.t-reading.minute:null,delivered:!!delivered})
+  if(m===job.minutes||!r.step())break
+  if(m%30===29)yield {stage:'Sampling',count:m+1,total:job.minutes}
+ }
+ const valid=samples.filter(p=>!p.lost&&p.due<=r.t)
+ return {samples,trace,lost:samples.filter(p=>p.lost).length,received:valid.length,
+  cameraError:average(valid.map(p=>Math.abs(p.actual-p.camera))),
+  counterError:average(valid.filter(p=>p.minute>monitor.start).map(p=>Math.abs(p.entries-p.inCount))),
+  currentError:average(trace.filter(p=>p.value!==null).map(p=>Math.abs(p.actual-p.value)))}
+}
+function* compareControl(original,job){
+ const b=copyRun(original),monitor=new SensorTrial(b,job.sensors,job.policy)
+ const left=[],right=[routeFrameAt(b)],trace=[]
+ const statsA=yield* measureTrial(original,job.minutes,left,'Original limits')
+ const statsB=newTrialStats(b),delay=b.delayMinutes,done=b.done,seen=b.seen
+ for(let i=0;i<job.minutes&&!b.ended;i++){
+  const action=monitor.tick(b,job.k)
+  const minute=b.t
+  b.step()
+  trace.push({minute,...action,sent:b.places[job.k].sent,restrictedCount:monitor.limited.size})
+  sampleTrial(statsB,b);right.push(routeFrameAt(b))
+  if(i%15===14)yield {stage:'Regulating',count:i+1,total:job.minutes}
+ }
+ Object.assign(statsB,{delay:b.delayMinutes-delay,done:b.done-done,seen:b.seen-seen,minutes:trace.length})
+ return {left,right,statsA,statsB,trace,switches:monitor.switches,limited:monitor.time}
+}
+
+
+// Bounded simulation monitor. A streak belongs to a single queue, zone or
+// walking link. Streaks at different locations cannot be combined.
+class LimitMonitor{
+ constructor(r,rule){
+  this.rule=rule;this.streak={};this.first=null;this.peakQueue=0;this.peakDensity=0
+  this.stops=rule.scope==='all'?ids:[rule.scope]
+  this.links=Object.values(r.paths).filter(p=>rule.scope==='all'||p.from===rule.scope)
+ }
+ inspect(t,type,id,label,k,value){
+  const limit=this.rule[type],key=type+'-'+id
+  if(type==='queue')this.peakQueue=Math.max(this.peakQueue,value)
+  else this.peakDensity=Math.max(this.peakDensity,value)
+  if(value<=limit){this.streak[key]=0;return}
+  const n=this.streak[key]=(this.streak[key]||0)+1
+  if(n>=this.rule.duration&&!this.first){
+   this.first={type,label,k,value,limit,start:t-n+1,t}
+  }
+ }
+ sample(r){
+  for(const k of this.stops){
+   const s=r.places[k],name=names(k)
+   this.inspect(r.t,'queue',k,name,k,r.waiters(s))
+   for(const zone of s.zones){
+    if(zone.share)this.inspect(r.t,'density',k+zone.title,name+' · '+zone.title,k,zone.density)
+   }
+   if(roadKeys.includes(k)){
+    const held=s.link.reduce((n,v)=>n+(v.held?v.count:0),0)
+    this.inspect(r.t,'queue',k+'-road',name+' · vehicles',k,held)
+   }
+  }
+  for(const l of this.links){
+   const label=names(l.from)+' → '+names(l.dest)+(l.custom?' · proposed':'')
+   this.inspect(r.t,'queue',l.id+'-path',label,l.from,l.stopped)
+   this.inspect(r.t,'density',l.id+'-path',label,l.from,l.density)
+  }
+ }
+}
+function verificationInput(job,index){
+ if(!index)return {trial:1,seed:job.config.seed,demand:job.config.demand,rain:null,type:'base',where:'',after:0,duration:0}
+ const inputs=stressInputs(job.config,job,index-1)
+ return {...inputs,trial:index+1}
+}
+function* verifyOne(job,index,review=false){
+ const x=verificationInput(job,index)
+ const run=index?stressRun(job.config,x):new Simulation(job.config)
+ if(job.layout)applyLayout(run,job.layout)
+ const sensorSeed=job.policy?job.sensors.seed+index:null
+ const meter=job.policy?new SensorTrial(run,{...job.sensors,seed:sensorSeed},job.policy):null
+ const checker=new LimitMonitor(run,job.limits)
+ const frames=review?[]:null
+ while(true){
+  checker.sample(run)
+  if(review)frames.push(routeFrameAt(run))
+  if(run.t>=job.minutes||run.ended)break
+  meter?.tick(run)
+  run.step()
+  if(run.t%60===0)yield {stage:'Checking limits',count:index+1,total:job.count}
+ }
+ const row={...x,sensorSeed,minutes:run.t,peakQueue:checker.peakQueue,peakDensity:checker.peakDensity,
+  first:checker.first,delay:run.delayMinutes,switches:meter?.switches||0}
+ return review?{row,frames}:row
+}
+function* verifyLimits(job){
+ const results=[]
+ for(let i=0;i<job.count;i++){
+  const row=yield* verifyOne(job,i)
+  results.push(row)
+  yield {stage:'Checking limits',count:i+1,total:job.count,row}
+ }
+ return results
+}
+
+
+// Replay a fixed scenario against dated observations. At each timestamp,
+// remember the FIFO tail. Observe its actual departure without injecting
+// a person, changing the run or treating an unresolved queue as zero.
+function validationQueue(r,k){
+ if(k==='nil')return r.spotQ
+ if(k==='temple')return r.places.temple.stops.darshan.q
+ return r.places[k].ready
+}
+function validationScore(rows){
+ const paired=rows.filter(x=>x.model!==null)
+ const errors=paired.map(x=>x.model-x.observed)
+ return {pairs:paired.length,missing:rows.length-paired.length,bias:average(errors),
+  mae:average(errors.map(Math.abs)),rmse:errors.length?Math.sqrt(average(errors.map(n=>n*n))):null}
+}
+function* validateHistory(job){
+ const r=new Simulation(job.origin)
+ const rows=job.rows.map(x=>({...x,model:null})).sort((a,b)=>a.minute-b.minute)
+ if(!rows.length||rows[0].minute<0||rows.at(-1).minute>=1440)throw Error('No matching reports for the selected simulation day.')
+ const pending=[]
+ let idx=0,edit=0
+ const end=rows.at(-1).minute+job.maxWait
+ for(;;){
+  while(job.events[edit]?.t===r.t)replayChange(r,job.events[edit++])
+  for(let i=pending.length-1;i>=0;i--){
+   const {q,tail,row}=pending[i]
+   if(q.out>=tail)row.model=r.t-row.minute
+   if(row.model!==null||r.t>=row.minute+job.maxWait)pending.splice(i,1)
+  }
+  while(rows[idx]?.minute===r.t){
+   const row=rows[idx++],q=validationQueue(r,row.k)
+   if(!q.n)row.model=0
+   else pending.push({row,q,tail:q.out+q.n})
+  }
+  if(idx===rows.length&&!pending.length||r.t>=end||!r.step())break
+  if(r.t%20===0)yield {stage:'Matching reports',count:r.t,total:end}
+ }
+ return {rows,...validationScore(rows),byStop:[...new Set(rows.map(x=>x.k))].map(k=>({k,...validationScore(rows.filter(x=>x.k===k))}))}
+}
+
+
+// Attribute each waiting person to a single queue or blocked link at
+// the end of a tick. Follow a downstream stop only with evidence that
+// it is out of space. The intervention is a separate simulation.
+function queueCause(r,k,link=null,chain=[]){
+ const trail=[...chain,k],s=r.places[k]
+ const cause=(type,label,where=k)=>({type,label,where,trail})
+ if(!link){
+  const block=s.blocked
+  if(block==='Incident closure'||block==='Manual hold'||block==='Phased hold'||block==='Closed by schedule')
+   return cause('hold',block)
+  if(block==='Waiting for parking')return cause('parking',block)
+  if(block==='Waiting for a bus')return cause('bus',block)
+  if(block.startsWith('Path full toward'))link=s.link.find(p=>block.endsWith(names(p.dest)))
+  if(block.startsWith('Holding for ')&&loc[k][2]){
+   const dest=loc[k][2]
+   if(r.places[dest].here+r.places[dest].incoming>=r.cfg.places[dest].cap)return downstreamCause(r,dest,trail)
+  }
+  if(!link){
+   if(r.currentEvents.some(e=>e.where===k&&e.type==='medical'))return cause('medical','Medical slowdown')
+   if(effectiveRate(r.cfg,k)<r.cfg.places[k].limit)return cause('staff','Staffing limits release')
+   return cause('gate','Gate throughput')
+  }
+ }
+ if(link.blocked)return cause('block','Path obstruction',link.id)
+ if(r.places[link.dest].here>=r.cfg.places[link.dest].cap)return downstreamCause(r,link.dest,trail)
+ return cause('path',link.wet?'Wet path with stalled flow':'Walking lane congestion',link.id)
+}
+function downstreamCause(r,k,trail){
+ const s=r.places[k]
+ if(s.ready.n&&s.blocked&&!trail.includes(k))return queueCause(r,k,null,trail)
+ return {type:'capacity',label:'Downstream holding area full',where:k,trail:[...trail,k]}
+}
+function attributeDelay(r,k,causes){
+ const s=r.places[k]
+ let total=0
+ function add(n,c){
+  if(!n)return
+  total+=n
+  const id=[c.type,c.where,c.label,c.service,...c.trail].join('-')
+  const a=causes[id]??={...c,delay:0,minutes:0,first:r.t,peak:0}
+  a.delay+=n;a.minutes++
+  if(n>a.peak){a.peak=n;a.peakAt=r.t}
+ }
+ const local=(type,label)=>({type,label,where:k,trail:[k]})
+ if(s.ready.n)add(s.ready.n,queueCause(r,k))
+ if(k==='road')add(r.bookQ.n,local('quota','Virtual booking quota'))
+ if(k==='nil')add(r.spotQ.n,local('spot','Spot booking'))
+ for(const f of s.order)add(s.stops[f].q.n,{...local('service',facilityTitle(f)+' queue'),service:f})
+ if(roadKeys.includes(k))add(s.link.reduce((n,v)=>n+(v.held?v.count:0),0),local('breakdown','Delayed vehicle'))
+ else for(const path of s.link)if(path.stopped)add(path.stopped,queueCause(r,k,path))
+ return total
+}
+function testCause(b,cause){
+ const k=cause.where,c=b.cfg,d=c.places[k]
+ const boost=n=>Math.max(1,Math.ceil(n*1.25))
+ function omit(type){b.incidents=b.incidents.filter(e=>e.where!==k||e.type!==type)}
+ switch(cause.type){
+  case 'service':
+   d.units[cause.service]=boost(d.units[cause.service])
+   return 'The trial increased '+facilityTitle(cause.service)+' units to '+d.units[cause.service]
+  case 'hold':
+   if(cause.label==='Manual hold')b.places[k].holdUntil=0
+   if(cause.label==='Incident closure')omit('closure')
+   if(cause.label==='Phased hold')d.hold=0
+   if(cause.label==='Closed by schedule')c.hours[k]='00:00-24:00'
+   return 'The trial removed the selected hold'
+  case 'quota':c.booking=boost(c.booking);return 'The trial increased booking quota to '+c.booking
+  case 'spot':c.spotRate=boost(c.spotRate);return 'The trial increased spot service to '+c.spotRate+' / min'
+  case 'bus':c.buses=boost(c.buses);c.busInterval=1;return 'The trial used '+c.buses+' buses with dispatch every minute'
+  case 'parking':c.parking=boost(c.parking);return 'The trial increased parking to '+c.parking
+  case 'medical':case 'breakdown':case 'block':omit(cause.type);return 'The trial omitted this disruption'
+  case 'capacity':d.cap=boost(d.cap);return 'The trial raised the holding limit to '+d.cap
+  case 'path':{
+   const leg=b.paths[k]
+   leg.lanes.push({a:[],i:0});leg.area=leg.length*leg.lanes.length*laneWidth/leg.bins.length
+   return 'The trial added one walking lane'
+  }
+  case 'staff':d.police=k==='steps'?c.team:stationPosts[k];return 'The trial used a fully staffed gate without a reserve constraint'
+  default:d.limit=boost(d.limit);return 'The trial raised the release limit to '+d.limit+' / min'
+ }
+}
+function* diagnoseRun(r,job){
+ const b=copyRun(r),causes={},left=[],right=[]
+ const before=r.delayMinutes,other=b.delayMinutes
+ for(let i=0;i<job.minutes&&r.step();i++){
+  left.push(attributeDelay(r,job.k,causes))
+  if(i%30===29)yield {stage:'Tracing queues',count:i+1,total:job.minutes}
+ }
+ const ranked=Object.values(causes).sort((a,b)=>b.delay-a.delay)
+ const primary=ranked[0]
+ const change=primary?testCause(b,primary):null
+ if(change)for(let i=0;i<job.minutes&&b.step();i++){
+  right.push(attributeDelay(b,job.k,{}))
+  if(i%30===29)yield {stage:'Testing cause',count:i+1,total:job.minutes}
+ }
+ const sum=xs=>xs.reduce((a,v)=>a+v,0)
+ return {ranked,left,right,change,local:sum(left),delta:change?sum(right)-sum(left):null,
+  route:change?(b.delayMinutes-other)-(r.delayMinutes-before):null}
 }
 
 
@@ -2473,6 +2987,14 @@ if(typeof module!=='undefined'&&module.exports)Object.assign(module.exports,{rea
 let language='en'
 const tr=(english,ml)=>language==='ml'?ml:english
 const malayalam={
+ 'Experiments':'പരീക്ഷണങ്ങൾ','Queue causes':'ക്യൂവിന്റെ കാരണം','Sensors':'സെൻസറുകൾ',
+ 'Regulation':'നിയന്ത്രണം','Map editor':'ഭൂപടം മാറ്റുക','Safety checks':'പരിധി പരിശോധിക്കുക',
+ 'Validation':'താരതമ്യ പരിശോധന','Reports':'റിപ്പോർട്ടുകൾ','Selected gate':'തിരഞ്ഞെടുത്ത ഗേറ്റ്',
+ 'All gates':'എല്ലാ ഗേറ്റുകളും','New path':'പുതിയ വഴി','Path gate':'പാതയിലെ ഗേറ്റ്','Holding area':'കാത്തിരിപ്പ് സ്ഥലം',
+ 'Selected area':'തിരഞ്ഞെടുത്ത ഭാഗം','All checkpoints':'എല്ലാ സ്ഥലങ്ങളും','Adaptive rules':'മാറുന്ന നിയന്ത്രണം',
+ 'Original rules':'ആദ്യ ക്രമീകരണം','Edited route':'മാറ്റിയ വഴി','Original route':'ആദ്യ വഴി','District · 24 hours':'ജില്ല · 24 മണിക്കൂർ',
+ 'Sampling':'വിവരങ്ങൾ ശേഖരിക്കുന്നു','Checking limits':'പരിധി പരിശോധിക്കുന്നു','Matching reports':'റിപ്പോർട്ടുകൾ പരിശോധിക്കുന്നു',
+ 'Regulating':'ഗേറ്റുകൾ നിയന്ത്രിക്കുന്നു','Tracing queues':'കാരണം അന്വേഷിക്കുന്നു','Testing cause':'കാരണം പരിശോധിക്കുന്നു',
  'Analysis':'വിശകലനം','Side by side':'താരതമ്യം','Optimize':'മെച്ചപ്പെടുത്തുക',
  'Stress test':'സമ്മർദ്ദപരീക്ഷണം','Emergencies':'അടിയന്തര സാഹചര്യങ്ങൾ','AI forecast':'എഐ പ്രവചനം',
  'Dispatch interval':'ബസ് ഇടവേള','Every minute':'ഓരോ മിനിറ്റിലും','Every 2 minutes':'2 മിനിറ്റിൽ ഒരിക്കൽ',
@@ -7372,7 +7894,7 @@ function studyLegend(){
  const levels=[tr('Below 70%','70% താഴെ'),'70–84%','85–99%','100%+']
  return '<div class="studyKey">'+tr('Holding limit','പരിധി')+levels.map((t,i)=>'<span><i style="background:'+studyColours[i]+'"></i>'+t+'</span>').join('')+'</div>'
 }
-function studyRoute(node,frame,focus,zoom){
+function studyRoute(node,frame,focus,zoom,layout=null){
  const box=node.getBoundingClientRect()
  if(!box.width||!box.height)return
  const w=box.width,h=box.height,dpr=Math.min(2,window.devicePixelRatio||1)
@@ -7417,6 +7939,7 @@ function studyRoute(node,frame,focus,zoom){
    g.setLineDash([]);g.lineDashOffset=0
   }
  }
+ if(layout)paintDesign(g,u,v,layout,frame.design)
  const order=new Set([focus,'temple','nil','pamba','mar','neeli','sara','erum','sath','swamy','kari','check','road',...ids])
  for(const k of order){
   if(k==='up'&&k!==focus&&!value(k,0)&&!value(k,5)&&!value(k,2))continue
@@ -7524,6 +8047,7 @@ function cancelStudyWork(){
 }
 function stopAnalysis(){
  if(!study)return
+ study.editorResize?.disconnect()
  cancelStudyWork()
  study=null
  dialog.classList.remove('labOpen')
@@ -7536,13 +8060,20 @@ function openAnalysis(){
  showStudy('replay')
 }
 function showStudy(tab){
+ study.editorResize?.disconnect()
  cancelStudyWork()
  const s=study
  s.tab=tab;s.result=null;s.exportRows=null;s.maps=null;s.override=null;s.partial=[]
- const bar=Object.entries(labTabs).map(([k,t])=>'<button class="'+(k===tab?'chosen':'')+'" data-do="lab-tab-'+k+'" aria-pressed="'+(tab===k)+'">'+t+'</button>').join('')
- const header='<div class="labTabs" role="group" aria-label="Analysis tools">'+bar+'</div>'
+ const advanced=Object.hasOwn(experimentTabs,tab)
+ const tools=advanced?experimentTabs:labTabs
+ const bar=Object.entries(tools).filter(([k])=>k!=='reports').map(([k,t])=>'<button class="'+(k===tab?'chosen':'')+'" data-do="lab-tab-'+k+'" aria-pressed="'+(tab===k)+'">'+t+'</button>').join('')
+ const header='<div class="labGroups">'+
+  but('lab-tab-replay',tr('Simulation','സിമുലേഷൻ'),advanced?'':'chosen')+
+  but('lab-tab-causes',tr('Experiments','പരീക്ഷണങ്ങൾ'),advanced&&tab!=='reports'?'chosen':'')+
+  but('lab-tab-reports',tr('Reports','റിപ്പോർട്ടുകൾ'),tab==='reports'?'chosen labReports':'labReports','chart')+'</div>'+
+  '<div class="labTabs" role="group" aria-label="Analysis tools">'+bar+'</div>'
  const footer=but('lab-classic',tr('Custom A/B','മറ്റൊരു താരതമ്യം'),'smallbtn')+but('lab-strategies',tr('Five strategies','അഞ്ച് തന്ത്രങ്ങൾ'),'smallbtn')+but('close','Close')
- const intro={
+ const intro={...experimentIntros(),
   replay:tr('Review any recorded minute. Choose where to start a comparison or continue the simulation.','രേഖപ്പെടുത്തിയ ഏത് മിനിറ്റും പരിശോധിക്കാം. അവിടെ നിന്ന് താരതമ്യമോ സിമുലേഷനോ തുടങ്ങാം.'),
   compare:tr('A keeps the starting rules. B changes the selected gate and shuttle service. Both start with the same people.','ഒരേ ജനക്കൂട്ടത്തിൽ രണ്ട് ക്രമീകരണങ്ങൾ താരതമ്യം ചെയ്യുന്നു.'),
   optimize:tr('Search a limited set of gate, shuttle and reserve staffing plans. Existing posts stay assigned.','ഗേറ്റ്, ബസ്, അധിക പോലീസ് വിന്യാസങ്ങൾ പരിശോധിക്കുന്നു. നിലവിലെ ജീവനക്കാരെ മാറ്റില്ല.'),
@@ -7550,10 +8081,11 @@ function showStudy(tab){
   drill:tr('Compare a simulated disruption with an unchanged route. This exercise cannot establish safe routes or capacities.','ഒരു തടസ്സത്തിന്റെ ഫലം മാതൃകയിൽ മാത്രം പരിശോധിക്കുക. ഇത് സുരക്ഷാ നിർദ്ദേശമല്ല.'),
   forecast:tr('Predict a stop’s occupancy or a reported queue wait. Check model error against keeping the latest value unchanged.','തിരക്കോ കാത്തിരിപ്പോ പ്രവചിച്ച് നിലവിലെ മൂല്യവുമായി പിശക് താരതമ്യം ചെയ്യുക.')
  }
- const pivot=['compare','optimize','drill'].includes(tab)?but('lab-tab-replay',labClock(s.cut)+' · '+tr('Change','മാറ്റുക'),'smallbtn','clock'):''
+ const pivot=['compare','optimize','drill','causes','sensors','control','editor'].includes(tab)?but('lab-tab-replay',labClock(s.cut)+' · '+tr('Change','മാറ്റുക'),'smallbtn','clock'):''
  modal(tr('Analysis','വിശകലനം'),header+'<div class="labIntro"><p>'+intro[tab]+'</p>'+pivot+'</div>'+
   '<section class="lab" id="labWorkspace"></section><div id="labStatus" role="status"></div><section class="lab" id="labOutput"></section>',footer)
- if(tab==='replay')replayView()
+ if(advanced)experimentForm(tab)
+ else if(tab==='replay')replayView()
  else if(tab==='forecast')forecastForm()
  else trialForm(tab)
 }
@@ -7587,7 +8119,14 @@ function performStudy(job,done){
  },result=>{
   if(study!==s)return
   studyReady()
-  done(result)
+  try{
+   done(result)
+   if(study===s&&typeof collectExperiment==='function')collectExperiment(s,job,result)
+  }catch(error){
+   console.error(error)
+   if(study===s)issue(tr('Could not display these results. Try a shorter trial or reopen Analysis.','ഫലങ്ങൾ ലഭ്യമല്ല. വീണ്ടും പരീക്ഷിക്കുക.'))
+   else throw error
+  }
  },msg=>{if(study===s){studyReady();issue(msg)}})
 }
 function continueStudy(plan,undo=false){
@@ -7729,7 +8268,7 @@ function paintStudyFrame(){
   const row=frames[Math.min(index,frames.length-1)]
   const base=frameIndex[s.focus],here=row.values[base],waiting=row.values[base+1],cap=row.values[base+4]
   $('labTime'+i).textContent=labClock(row.t)+(index>=frames.length?' · '+tr('Ended','അവസാനിച്ചു'):'')
-  studyRoute($('labCanvas'+i),row,s.focus,s.zoom)
+  studyRoute($('labCanvas'+i),row,s.focus,s.zoom,i&&s.tab==='editor'?s.job.layout:null)
   $('labStats'+i).innerHTML=labMetrics([
    [tr('Waiting','കാത്തിരിപ്പ്'),fmt(row.queue),tr('Whole route','എല്ലായിടത്തും')],
    [names(s.focus),fmt(waiting),tr('Waiting here','ഇവിടെ കാത്തിരിപ്പ്')],
@@ -7761,7 +8300,8 @@ function exportStudy(replay=false){
 function analysisAction(action){
  if(!study)return
  const s=study
- if(action.startsWith('tab-')&&Object.hasOwn(labTabs,action.slice(4)))return showStudy(action.slice(4))
+ if(action.startsWith('exp-'))return experimentAction(action.slice(4))
+ if(action.startsWith('tab-')&&(Object.hasOwn(labTabs,action.slice(4))||Object.hasOwn(experimentTabs,action.slice(4))))return showStudy(action.slice(4))
  if(action.startsWith('jump-'))return seekStudy(+action.slice(5))
  if(action.startsWith('inspect-')&&ids.includes(action.slice(8))){
   pauseStudy()
@@ -7791,7 +8331,10 @@ function analysisAction(action){
   case 'classic':stopAnalysis();return compare()
   case 'cancel':
    s.abort?.();studyReady()
-   if(s.tab==='stress'&&s.partial.length&&!s.result)stressResults(s.partial)
+   if(s.tab==='verify'&&s.partial.length&&!s.result){
+    experimentResults(s.partial)
+    collectExperiment(s,s.job,s.partial)
+   }else if(s.tab==='stress'&&s.partial.length&&!s.result)stressResults(s.partial)
    else issue(tr('Cancelled. The simulation is unchanged.','റദ്ദാക്കി. സിമുലേഷൻ മാറ്റിയിട്ടില്ല.'))
  }
 }
@@ -7943,7 +8486,7 @@ function comparisonResults(result){
  if(e&&e.after+e.duration>s.job.minutes)notice+=tr(' · Exercise continues beyond the displayed window.',' · പരിശീലനം തുടരും.')
  const summary='<div class="labSummary"><h3>'+notice+'</h3>'+table+
   '<div class="labActions">'+but('lab-export',tr('Comparison CSV','താരതമ്യം CSV'),'smallbtn')+
-  (e?'':but('lab-branch',tr('Continue with B from ','B ഉപയോഗിച്ച് തുടരുക ')+labClock(s.cut),'primary'))+'</div></div>'
+  (e||s.tab!=='compare'?'':but('lab-branch',tr('Continue with B from ','B ഉപയോഗിച്ച് തുടരുക ')+labClock(s.cut),'primary'))+'</div></div>'
  displayMaps([left,right],end,summary)
 }
 function planStaff(plan){
@@ -8125,6 +8668,735 @@ function forecastResults(model){
   but('lab-export',tr('Forecast CSV','പ്രവചനം CSV'),'smallbtn')+'</div>'
  s.exportRows=[['stop','source','last_time','last_value','forecast_time','estimate','unit','mean_absolute_error','unchanged_error','p90_error','training_pairs','test_pairs'],
   [title,model.basis,date(time),value,date(end),num(model.estimate),unit,num(model.mae),num(model.baseline),num(model.error),model.training,model.validation]]
+}
+
+
+// Experiment settings, designs and summaries stay in this browser tab.
+// No network request is made on entering Analysis.
+const experimentTabs={causes:'Queue causes',sensors:'Sensors',control:'Regulation',editor:'Map editor',verify:'Safety checks',validation:'Validation',reports:'Reports'}
+const trialSettings={sensors:{...sensorDefaults},policy:{...policyDefaults},layout:emptyLayout(),undo:[],reports:[]}
+function experimentIntros(){
+ return {
+  causes:tr('Trace waiting back to its cause. Repeat the same run with one change to see where the delay goes.','ക്യൂവിന്റെ കാരണവും ഒരു മാറ്റത്തിന്റെ ഫലവും പരിശോധിക്കുക.'),
+  sensors:tr('Compare virtual CCTV occupancy and entry counters with the simulated crowd. Introduce counting errors, delay and lost readings.','ക്യാമറയുടെയും കൗണ്ടറിന്റെയും പിശകും കാലതാമസവും മാതൃകയിൽ പരീക്ഷിക്കുക.'),
+  control:tr('Compare normal releases with gates that respond to projected downstream occupancy. Only delivered sensor readings inform the controller.','സെൻസർ വിവരങ്ങൾ ഉപയോഗിച്ച് ഗേറ്റ് നിയന്ത്രണം പരീക്ഷിക്കുക.'),
+  editor:tr('Draw walking paths, place gates and change holding areas. Compare the proposal with the existing route.','പുതിയ പാതകളും ഗേറ്റുകളും കാത്തിരിപ്പ് സ്ഥലങ്ങളും പരീക്ഷിക്കുക.'),
+  verify:tr('Look for sustained queue or density violations in a bounded set of simulations. The limits are experimental inputs.','തിരഞ്ഞെടുത്ത സാഹചര്യങ്ങളിൽ ക്യൂവും ജനസാന്ദ്രതയും പരിധി കടക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക.'),
+  validation:tr('Compare dated district waits with a replay from minute zero. Reports are used only for scoring.','ജില്ലാ റിപ്പോർട്ടിലെ കാത്തിരിപ്പ് സിമുലേഷനുമായി താരതമ്യം ചെയ്യുക.'),
+  reports:tr('Select completed experiments for a printable report with charts, comparisons and findings.','ഗ്രാഫുകളും താരതമ്യവും ഉള്ള റിപ്പോർട്ടിന് പരീക്ഷണങ്ങൾ തിരഞ്ഞെടുക്കുക.')
+ }
+}
+const expField=id=>$('exp'+id)
+const expNumber=id=>Number(expField(id).value)
+const expValue=id=>expField(id).value
+const expSmall=(action,label)=>but('lab-exp-'+action,label,'smallbtn')
+const expStop=(k=study.focus)=>labPick('expStop',tr('Stop','സ്ഥലം'),labPlaces(),k)
+function expSensorFields(){
+ const d=trialSettings.sensors
+ return labNumber('expInterval',tr('Sample every · min','ഇടവേള · മിനിറ്റ്'),d.interval,1,30)+
+  labNumber('expDelay',tr('Latency · min','താമസം · മിനിറ്റ്'),d.delay,0,60)+
+  labNumber('expError',tr('Count error ± %','പിശക് ± %'),d.error,0,100)+
+  labNumber('expLoss',tr('Packet loss %','നഷ്ടം %'),d.loss,0,100)+
+  labNumber('expSeed',tr('Sensor seed','സീഡ്'),d.seed,1,99999)
+}
+function runButton(title,hint){
+ return '<div class="labRun"><small>'+hint+'</small><button type="submit" class="primary">'+ic('play',16)+title+'</button></div>'
+}
+function experimentForm(tab){
+ const s=study
+ if(tab==='editor')return editorForm()
+ if(tab==='reports')return reportForm()
+ let fields='',hint='',title='',extras=''
+ if(tab==='causes'){
+  fields=expStop()+labHorizon(60)
+  hint=tr('Includes service queues and stopped travellers leaving the selected stop.','ഇവിടെ കാത്തിരിക്കുന്നവരെയും വഴിയിൽ നിൽക്കുന്നവരെയും ഉൾപ്പെടുത്തുന്നു.')
+  title=tr('Find causes','കാരണം കണ്ടെത്തുക')
+ }else if(tab==='sensors'){
+  fields=expStop()+labHorizon(60)+expSensorFields()
+  hint=tr('A sample contains occupancy and counts since the preceding sample. Camera and counter values have independent bounded errors.','ക്യാമറയുടെയും കൗണ്ടറിന്റെയും കണക്കുകളിൽ വ്യത്യസ്ത പിശകുകൾ പരീക്ഷിക്കുന്നു.')
+  title=tr('Test sensors','സെൻസർ പരീക്ഷിക്കുക')
+ }else if(tab==='control'){
+  const p=trialSettings.policy
+  const eligible=ids.filter(k=>loc[k][2])
+  const gate=eligible.includes(s.focus)?s.focus:'hall'
+  fields=labPick('expScope',tr('Control','നിയന്ത്രണം'),{all:'All gates',one:'Selected gate'},p.gate==='all'?'all':'one')+
+   labPick('expStop',tr('Inspect gate','ഗേറ്റ്'),labPlaces(eligible),gate)+labHorizon(60)+
+   labNumber('expTarget',tr('Trigger at %','പരിധി %'),p.target,15,150)+
+   labNumber('expLead',tr('Look ahead · min','മുന്നിൽ · മിനിറ്റ്'),p.lead,0,60)+
+   labNumber('expCut',tr('Reduce flow %','കുറയ്ക്കുക %'),p.reduce,1,100)
+  extras='<details class="expDetails"><summary>'+tr('Virtual sensor settings','സെൻസർ ക്രമീകരണം')+'</summary><div class="labFields">'+expSensorFields()+'</div></details>'
+  hint=tr('Projects occupancy from the last camera count and net entry rate. Restrictions lift below the trigger minus 10 percentage points or when data expires. Existing closures remain in force.',
+   'അവസാന കണക്കും വരവിലെ മാറ്റവും ഉപയോഗിക്കുന്നു. ഡാറ്റ പഴകിയാൽ ആദ്യ ക്രമീകരണം തിരിച്ചു വരും.')
+  title=tr('Compare controls','താരതമ്യം ചെയ്യുക')
+ }else if(tab==='verify'){
+  const canEdit=hasDesign(),from=s.verifyFrom
+  s.verifyFrom=null
+  fields=labPick('expWhere',tr('Check','പരിശോധന'),{all:'Full route',...labPlaces()},'all')+
+   labNumber('expQueue',tr('Queue · people','ക്യൂ · ആളുകൾ'),3000,0,500000)+
+   '<label>'+tr('Density · people/m²','സാന്ദ്രത · ആളുകൾ/m²')+'<input id="expDensity" type="number" required min="0" max="500000" step="0.01" value="2"></label>'+
+   labNumber('expDuration',tr('In a row · min','തുടർച്ച · മിനിറ്റ്'),5,1,360)+labHorizon(60)+
+   labPick('expCount',tr('Runs','റണ്ണുകൾ'),{1:'1 · Base only',20:20,50:50,100:100,200:200,500:500},20)+
+   labPick('expPolicy',tr('Gates','ഗേറ്റുകൾ'),{base:'Original rules',control:'Adaptive rules'},from==='control'?'control':'base')+
+   labPick('expDesign',tr('Layout','ഭൂപടം'),canEdit?{base:'Original route',edited:'Edited route'}:{base:'Original route'},from==='editor'&&canEdit?'edited':'base')+
+   labNumber('expVariation',tr('Arrivals ± %','വരവ് ± %'),25,0,100)+labNumber('expRain',tr('Max rain · mm/h','മഴ · mm/h'),24,0,150)+
+   labNumber('expChance',tr('Incident chance %','തടസ്സ സാധ്യത %'),40,0,100)+labNumber('expSeed',tr('Trial seed','സീഡ്'),sim.cfg.seed,1,99999)
+  const p=trialSettings.policy,o=trialSettings.sensors
+  hint=tr('Run 1 starts from the current settings at minute zero. Further trials vary arrivals, rain, disruption and sensor noise. Adaptive settings',
+   'ആദ്യ റണ്ണിൽ നിലവിലെ ക്രമീകരണം. തുടർന്ന് തിരക്കും മഴയും മാറും. ഗേറ്റ് ക്രമീകരണം')+
+   ' · '+(p.gate==='all'?tr('All gates','എല്ലാ ഗേറ്റുകളും'):names(p.gate))+' · '+p.target+'% / −'+p.reduce+'% · ±'+o.error+'% · '+o.delay+' min.'
+  title=tr('Check limits','പരിശോധിക്കുക')
+ }else if(tab==='validation'){
+  fields=labPick('expSource',tr('Readings','വിവരങ്ങൾ'),{district:'District · 24 hours',file:'Queue history CSV'},'district')+
+   labPick('expWhere',tr('Checkpoint','സ്ഥലം'),{all:'All checkpoints',...liveStops},'all')+
+   '<label>'+tr('Start date · IST','തീയതി · IST')+'<input id="expDate" type="date" aria-label="Start date in IST, blank for automatic selection"></label>'+
+   labPick('expMaxWait',tr('Follow queue for','പരിശോധനാ സമയം'),{60:'1 hour',180:'3 hours',360:'6 hours',720:'12 hours'},180)+
+   '<label id="expUpload" hidden>'+tr('History CSV','ചരിത്രം CSV')+'<input id="expFile" type="file" accept=".csv,text/csv"></label>'
+  hint=tr('The 24-hour window begins at ','24 മണിക്കൂർ ആരംഭം ')+clockFmt(runTimeline.origin.start)+' IST. '+
+   tr('Leave the date blank to use the window with the most reports. Files from Live → All readings stay on this device.',
+    'തീയതി ഒഴിവാക്കിയാൽ ഏറ്റവും കൂടുതൽ റിപ്പോർട്ടുകളുള്ള ദിവസം തിരഞ്ഞെടുക്കും. ലൈവ് വിഭാഗത്തിലെ CSV ഉപയോഗിക്കാം.')
+  title=tr('Compare waits','കാത്തിരിപ്പ് താരതമ്യം')
+ }
+ $('labWorkspace').innerHTML='<form id="labForm"><div class="labFields">'+fields+'</div>'+extras+runButton(title,hint)+'</form>'
+ if(tab==='validation')expField('Source').onchange=()=>{
+  const useFile=expValue('Source')==='file'
+  expField('Upload').hidden=!useFile;expField('File').required=useFile
+ }
+ if(tab==='control')$('labForm').addEventListener('invalid',e=>{
+  const box=e.target.closest('details')
+  if(box)box.open=true
+ },true)
+ $('labForm').oninput=()=>{if(s.result)clearStudyOutput()}
+ $('labForm').onsubmit=e=>{e.preventDefault();startExperiment()}
+}
+function sensorInputs(){
+ return {interval:expNumber('Interval'),delay:expNumber('Delay'),error:expNumber('Error'),loss:expNumber('Loss'),seed:expNumber('Seed')}
+}
+function startExperiment(){
+ const s=study,tab=s.tab
+ if(s.abort||!$('labForm').reportValidity())return
+ clearStudyOutput()
+ if(tab==='validation')return startValidation()
+ const minutes=labInteger('labMinutes')
+ if(tab!=='verify'&&s.cut+minutes>10080)return issue('Choose an earlier replay minute for this duration.')
+ if(tab==='verify'){
+  if(expNumber('Duration')>minutes)return issue('The consecutive minutes cannot exceed the run length.')
+  s.job={kind:'verify',config:clone(sim.cfg),minutes,seed:expNumber('Seed'),variation:expNumber('Variation'),
+   count:expNumber('Count'),chance:expNumber('Chance'),rain:expNumber('Rain'),
+   limits:{scope:expValue('Where'),queue:expNumber('Queue'),density:expNumber('Density'),duration:expNumber('Duration')},
+   policy:expValue('Policy')==='control'?clone(trialSettings.policy):null,sensors:clone(trialSettings.sensors),
+   layout:expValue('Design')==='edited'?clone(trialSettings.layout):null}
+ }else{
+  const k=tab==='editor'?s.focus:expValue('Stop')
+  s.focus=k
+  const args={k,minutes}
+  if(tab==='sensors'||tab==='control')args.sensors=trialSettings.sensors=sensorInputs()
+  if(tab==='control')args.policy=trialSettings.policy={gate:expValue('Scope')==='one'?k:'all',target:expNumber('Target'),lead:expNumber('Lead'),reduce:expNumber('Cut')}
+  if(tab==='editor'){
+   if(!hasDesign())return issue(tr('Add a path, gate or holding area first.','ആദ്യം മാറ്റങ്ങൾ ചേർക്കുക.'))
+   args.layout=clone(trialSettings.layout)
+  }
+  s.job=labJob(tab,args)
+ }
+ performStudy(s.job,experimentResults)
+}
+function matchReports(series,scope,date,start){
+ const groups=new Map()
+ for(const k of routeKeys){
+  if(scope!=='all'&&scope!==k)continue
+  for(const [time,observed] of series[k]||[]){
+   const day=Math.floor((time-start)/1440)
+   const key=new Date(day*86400000).toISOString().slice(0,10)
+   if(date&&key!==date)continue
+   if(!groups.has(key))groups.set(key,[])
+   groups.get(key).push({k,time,observed,minute:time-day*1440-start})
+  }
+ }
+ const best=[...groups].sort((a,b)=>b[1].length-a[1].length||b[0].localeCompare(a[0]))[0]
+ if(!best)throw Error('No dated waits match this selection. Try another day, all checkpoints or an exported CSV.')
+ return {date:best[0],rows:best[1]}
+}
+async function startValidation(){
+ const s=study,source=expValue('Source'),scope=expValue('Where'),date=expValue('Date')
+ const req=new AbortController(),cancel=()=>req.abort()
+ s.abort=cancel
+ studyBusy(tr('Reading wait history…','വിവരങ്ങൾ വായിക്കുന്നു…'))
+ const timeout=setTimeout(cancel,localDistrict?45000:13000)
+ try{
+  let series
+  if(source==='file'){
+   const file=expField('File').files[0]
+   if(!file||file.size>3000000)throw Error('Choose a CSV from All readings up to 3 MB.')
+   series=readWaitCSV(await file.text())
+  }else{
+   const history=readObservations(await districtJSON('history.json',req))
+   series=Object.fromEntries(routeKeys.map(k=>{
+    const times=new Map()
+    for(const [value,time] of seriesFor(history,k))if(Date.parse(time)<=Date.now())times.set(Math.floor((Date.parse(time)+istOffset)/minuteMs),value)
+    return [k,[...times]]
+   }))
+  }
+  if(study!==s||s.abort!==cancel)return
+  if(req.signal.aborted)throw Error('The request timed out.')
+  const matches=matchReports(series,scope,date,runTimeline.origin.start)
+  studyReady()
+  s.job={kind:'validation',origin:runTimeline.origin,events:recording,source,...matches,maxWait:expNumber('MaxWait')}
+  performStudy(s.job,experimentResults)
+ }catch(error){
+  if(study!==s||s.abort!==cancel)return
+  studyReady()
+  issue(source==='file'||error.message.startsWith('No dated')?error.message:'District history is unavailable. Import an exported queue history CSV.')
+ }finally{clearTimeout(timeout)}
+}
+function experimentAction(action){
+ if(action==='verify'){study.verifyFrom=study.tab;return showStudy('verify')}
+ if(action==='csv')return exportExperimentRows()
+ if(action.startsWith('witness-'))return reviewViolation(expNumber('Review'))
+ if(action.startsWith('map-'))return editorAction(action.slice(4))
+ if(action.startsWith('report-'))return reportAction(action.slice(7))
+}
+
+
+// Coordinates describe the schematic drawing only. Walking time, length,
+// width, route choice and throughput are explicit model inputs.
+function hasDesign(d=trialSettings.layout){
+ return [d.stops,d.paths,d.gates].some(x=>Object.keys(x).length)
+}
+function plannedPoints(layout,id){
+ if(!id.startsWith('new_'))return edges[id].p
+ const k=id.slice(4),path=layout.paths[k]
+ return [xy[k],...path.bends,xy[path.dest]]
+}
+function designPoint(points,fraction){
+ const distances=points.slice(1).map(([x,y],i)=>Math.hypot(x-points[i][0],y-points[i][1]))
+ let rest=fraction*distances.reduce((a,b)=>a+b,0)
+ for(let i=0;i<distances.length;i++){
+  if(rest<=distances[i])return points[i].map((a,n)=>a+(points[i+1][n]-a)*rest/(distances[i]||1))
+  rest-=distances[i]
+ }
+ return points.at(-1)
+}
+function designStroke(ctx,u,v,points,color,width){
+ ctx.beginPath()
+ for(const [x,y] of points)ctx.lineTo(u(x),v(y))
+ ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
+}
+function paintDesign(g,u,v,d,counts){
+ g.save();g.lineCap='round';g.lineJoin='round'
+ for(const k of Object.keys(d.paths)){
+  const points=plannedPoints(d,'new_'+k)
+  designStroke(g,u,v,points,'#ffffff',7)
+  designStroke(g,u,v,points,'#7751b6',4)
+ }
+ for(const k of Object.keys(d.stops)){
+  const [x,y]=xy[k]
+  g.beginPath();g.arc(u(x),v(y),13,0,Math.PI*2)
+  g.fillStyle='#3181b92c';g.fill();g.strokeStyle='#27669f';g.lineWidth=2;g.stroke()
+ }
+ for(const [id,gate] of Object.entries(d.gates)){
+  const [x,y]=designPoint(plannedPoints(d,id),gate.position/100)
+  const busy=counts?.find(row=>row.id===id)?.stopped
+  g.fillStyle=busy?'#a62d45':'#c06313';g.strokeStyle='#fff';g.lineWidth=2
+  g.fillRect(u(x)-6,v(y)-6,12,12);g.strokeRect(u(x)-6,v(y)-6,12,12)
+ }
+ g.restore()
+}
+function designEdges(){
+ const d=trialSettings.layout
+ const all=Object.fromEntries(pathKeys.map(id=>[id,names(pathStart(id))+' → '+names(pathEnd(id))]))
+ for(const [k,p] of Object.entries(d.paths))all['new_'+k]=tr('New · ','പുതിയത് · ')+names(k)+' → '+names(p.dest)
+ return all
+}
+function editorFields(){
+ const e=study.editor,d=trialSettings.layout
+ let fields='',hint=''
+ if(e.mode==='path'){
+  const k=e.start,p=d.paths[k],def=labConfigAt(study.cut),leg=def.paths[k]
+  e.bends=clone(p?.bends||[])
+  const choices=walkDestinations(k)
+  fields=labPick('expFrom',tr('From','തുടക്കം'),labPlaces(layoutStarts),k)+
+   labPick('expTo',tr('To','അവസാനം'),labPlaces(choices),p?.dest||choices[0])+
+   labNumber('expShare',tr('Divert %','വഴിമാറ്റം %'),p?.share??30,1,100)+
+   labNumber('expLanes',tr('Lanes','നിരകൾ'),p?.lanes??2,1,20)+
+   labNumber('expLength',tr('Length · m','ദൂരം · മീ'),p?.metres??leg.metres,5,50000)+
+   labNumber('expTime',tr('Walk · min','നടക്കാൻ · മിനിറ്റ്'),p?.minutes??def.places[k].minutes,1,600)
+  hint=tr('Choose endpoints and tap the map to draw bends. Enter distance and time separately. One new path per origin.','സ്ഥലങ്ങൾ തിരഞ്ഞെടുത്ത് വളവുകൾ ചേർക്കാൻ ഭൂപടത്തിൽ തൊടുക. ദൂരവും സമയവും നൽകുക.')
+ }else if(e.mode==='gate'){
+  if(!designEdges()[e.link])e.link='mar'
+  const gate=d.gates[e.link]
+  fields=labPick('expLink',tr('Walking path','നടപ്പാത'),designEdges(),e.link)+
+   labNumber('expPosition',tr('Distance along path %','ദൂരം %'),gate?.position??50,1,99)+
+   labNumber('expRate',tr('Passes / minute','മിനിറ്റിൽ'),gate?.rate??40,0,1000)
+  hint=tr('Tap the highlighted path to position its gate. Enter zero to close it. People already past it continue.','ഗേറ്റിന്റെ സ്ഥാനം തിരഞ്ഞെടുക്കാൻ വഴിയിൽ തൊടുക. പൂജ്യം നൽകിയാൽ അടയ്ക്കും.')
+ }else{
+  const k=e.stop,place=d.stops[k]||labConfigAt(study.cut).places[k]
+  fields=expStop(k)+labNumber('expCap',tr('Holding limit','കാത്തിരിപ്പ് പരിധി'),place.cap,1,200000)+
+   labNumber('expArea',tr('Area · m²','വിസ്തീർണ്ണം · m²'),place.area,1,500000)+
+   labNumber('expLimit',tr('Release / min','വിടുന്നത് / മിനിറ്റ്'),place.limit,0,1000)
+  hint=tr('Tap a stop. Capacity controls new admissions. Area changes density. Existing people stay in place.','ഭൂപടത്തിൽ സ്ഥലം തിരഞ്ഞെടുക്കുക. വിസ്തീർണ്ണം സാന്ദ്രതയെ ബാധിക്കുന്നു.')
+ }
+ $('expProperties').innerHTML='<div id="expSpecs" class="labFields">'+fields+'</div><small>'+hint+'</small>'+
+  '<div class="labActions">'+(e.mode==='path'?expSmall('map-bend',tr('Undo bend','വളവ് മാറ്റുക')):'')+
+  but('lab-exp-map-apply',tr('Add / update','ചേർക്കുക'),'primary')+expSmall('map-delete',tr('Remove','നീക്കുക'))+'</div>'
+ if(e.mode==='path'){
+  expField('From').onchange=()=>{e.start=expValue('From');editorFields()}
+  expField('To').onchange=drawEditor
+ }else if(e.mode==='gate'){
+  expField('Link').onchange=()=>{e.link=expValue('Link');editorFields()}
+  expField('Position').oninput=drawEditor
+ }else expField('Stop').onchange=()=>{e.stop=expValue('Stop');editorFields()}
+ drawEditor()
+}
+function editorForm(){
+ const s=study,d=trialSettings.layout
+ const k=layoutStarts.includes(s.focus)?s.focus:'mar'
+ s.editor??={mode:'path',start:k,stop:s.focus,link:k,bends:[],view:'fit'}
+ const e=s.editor
+ const counts=[Object.keys(d.paths).length+' '+tr('paths','പാതകൾ'),Object.keys(d.gates).length+' '+tr('gates','ഗേറ്റുകൾ'),Object.keys(d.stops).length+' '+tr('stops','സ്ഥലങ്ങൾ')]
+ const items=[...Object.entries(d.paths).map(([id,p])=>names(id)+' → '+names(p.dest)+' · '+p.share+'%'),
+  ...Object.entries(d.gates).map(([id,g])=>designEdges()[id]+' · '+g.rate+'/min'),
+  ...Object.entries(d.stops).map(([id,m])=>names(id)+' · '+fmt(m.cap)+' / '+fmt(m.area)+' m²')]
+ $('labWorkspace').innerHTML='<div class="expEditor"><div class="expBoard"><canvas id="expCanvas" aria-label="Edit schematic walking routes"></canvas>'+
+  '<div class="expLegend"><span>● '+tr('Stop','സ്ഥലം')+'</span><span>━ '+tr('Proposed path','പുതിയ പാത')+'</span><span>■ '+tr('Gate','ഗേറ്റ്')+'</span><span>◎ '+tr('Holding area','കാത്തിരിപ്പ്')+'</span></div></div>'+
+  '<div class="expTools"><div class="labFields">'+labPick('expMode',tr('Edit','മാറ്റുക'),{path:'New path',gate:'Path gate',area:'Holding area'},e.mode)+
+  labPick('expView',tr('View','കാഴ്ച'),{fit:'Selected area',all:'Full route'},e.view)+'</div><div id="expProperties"></div></div></div>'+
+  '<div class="expPlan"><details><summary>'+tr('Proposal','നിർദ്ദേശം')+' · '+counts.join(' · ')+'</summary>'+items.map(x=>'<div>'+x+'</div>').join('')+'</details>'+
+  '<div class="labActions">'+expSmall('map-undo',tr('Undo','പിന്നോട്ട്'))+expSmall('map-reset',tr('Clear','ഒഴിവാക്കുക'))+expSmall('map-save',tr('Save JSON','സേവ് ചെയ്യുക'))+
+  '<label class="expLoad">'+tr('Load JSON','തുറക്കുക')+'<input type="file" id="expLoad" accept=".json,application/json"></label></div></div>'+
+  '<form id="labForm" class="expTry">'+labHorizon(s.minutes)+'<small>'+tr('Press Add / update to include an edit. Only the proposal is tested.','മാറ്റങ്ങൾ ചേർത്ത ശേഷം പരീക്ഷിക്കുക.')+'</small>'+
+  '<button type="submit" class="primary">'+ic('play',16)+tr('Test proposal','പരീക്ഷിക്കുക')+'</button></form>'
+ expField('Mode').onchange=()=>{e.mode=expValue('Mode');editorFields()}
+ expField('View').onchange=()=>{e.view=expValue('View');drawEditor()}
+ expField('Load').onchange=async event=>{
+  const file=event.target.files[0],token=event.target
+  if(!file)return
+  try{
+   if(file.size>150000)throw Error()
+   const d=checkedLayout(JSON.parse(await file.text()))
+   if(study===s&&token===expField('Load')&&!s.abort)commitDesign(d)
+  }catch{if(study===s)issue('Choose a valid exported route layout under 150 KB.')}
+ }
+ $('labForm').onsubmit=event=>{event.preventDefault();startExperiment()}
+ $('labMinutes').onchange=()=>{if(s.result)clearStudyOutput()}
+ s.editorResize?.disconnect()
+ editorFields()
+ s.editorResize=new ResizeObserver(()=>{if(study===s&&s.tab==='editor')drawEditor()})
+ s.editorResize.observe(expField('Canvas'))
+}
+function drawEditor(){
+ const e=study.editor,d=trialSettings.layout,node=expField('Canvas')
+ const {width:w,height:h}=node.getBoundingClientRect()
+ if(w<1||h<1)return
+ const dpi=Math.min(2,window.devicePixelRatio||1)
+ if(node.width!==Math.round(w*dpi))node.width=Math.round(w*dpi)
+ if(node.height!==Math.round(h*dpi))node.height=Math.round(h*dpi)
+ const g=node.getContext('2d')
+ let points=e.mode==='path'?[xy[e.start],...e.bends,xy[expValue('To')]]:
+  e.mode==='gate'?plannedPoints(d,e.link):[xy[e.stop]]
+ const [xs,ys]=e.view==='all'?[[330,1450],[126,891]]:[points.map(p=>p[0]),points.map(p=>p[1])]
+ const x0=(Math.max(...xs)+Math.min(...xs))/2,y0=(Math.max(...ys)+Math.min(...ys))/2
+ const span=e.mode==='area'?185:70
+ const z=Math.min((w-90)/Math.max(span,Math.max(...xs)-Math.min(...xs)),(h-85)/Math.max(span,Math.max(...ys)-Math.min(...ys)))
+ const u=x=>w/2+(x-x0)*z,v=y=>h/2+(y-y0)*z
+ g.setTransform(dpi,0,0,dpi,0,0)
+ g.fillStyle='#e6eee6';g.fillRect(0,0,w,h)
+ if(distantWoods){g.globalAlpha=.24;g.drawImage(distantWoods,u(-80),v(-230),2080*z,1520*z);g.globalAlpha=1}
+ for(const [id,edge] of Object.entries(edges))designStroke(g,u,v,edge.p,roadKeys.includes(id)?'#6587a1':'#81a99c',3)
+ paintDesign(g,u,v,d)
+ const dot=(pair,r,color)=>{
+  g.beginPath();g.arc(u(pair[0]),v(pair[1]),r,0,Math.PI*2);g.fillStyle=color;g.fill()
+ }
+ if(e.mode==='path'){
+  g.setLineDash([7,4]);designStroke(g,u,v,points,'#6838a5',3);g.setLineDash([])
+  for(const bend of e.bends){dot(bend,6,'white');dot(bend,4,'#6838a5')}
+ }else if(e.mode==='gate'){
+  designStroke(g,u,v,points,'#0b6956',4)
+  const pos=designPoint(points,clamp(expNumber('Position')/100,.01,.99))
+  dot(pos,10,'white');dot(pos,7,'#c3610c')
+ }
+ const selected=e.mode==='area'?[e.stop]:e.mode==='path'?[e.start,expValue('To')]:e.link.startsWith('new_')?
+  [e.link.slice(4),d.paths[e.link.slice(4)].dest]:[pathStart(e.link),pathEnd(e.link)]
+ for(const k of ids)if(!selected.includes(k)){dot(xy[k],5,'#fff');dot(xy[k],3.5,'#287567')}
+ g.font='600 12px system-ui, sans-serif';g.textBaseline='middle'
+ for(const [i,k] of selected.entries()){
+  dot(xy[k],9,'white');dot(xy[k],7,'#104c40')
+  const label=translate(names(k)),tw=Math.min(w-8,g.measureText(label).width+16)
+  const x=clamp(u(xy[k][0])-tw/2,3,w-tw-3),y=clamp(v(xy[k][1])+(i?14:-37),3,h-26)
+  g.beginPath();g.roundRect(x,y,tw,23,6);g.fillStyle='#104c40';g.fill()
+  g.fillStyle='white';g.fillText(label,x+8,y+12,tw-14)
+ }
+ node.onclick=event=>{
+  const box=node.getBoundingClientRect(),x=event.clientX-box.left,y=event.clientY-box.top
+  const distance=([a,b])=>Math.hypot(x-u(a),y-v(b))
+  if(e.mode==='area'){
+   const k=ids.slice().sort((a,b)=>distance(xy[a])-distance(xy[b]))[0]
+   if(distance(xy[k])>24)return
+   e.stop=k;return editorFields()
+  }
+  if(e.mode==='gate'){
+   let best=Infinity,pct=0
+   for(let j=1;j<=99;j++){
+    const delta=distance(designPoint(points,j/100))
+    if(delta<best){best=delta;pct=j}
+   }
+   expField('Position').value=pct
+  }else{
+   if(e.bends.length>=48)return issue('A path accepts up to 48 bends.')
+   e.bends.push([clamp(Math.round(x0+(x-w/2)/z),0,2000),clamp(Math.round(y0+(y-h/2)/z),0,1200)])
+  }
+  drawEditor()
+ }
+}
+function commitDesign(input,remember=true){
+ const next=checkedLayout(input)
+ if(remember){
+  trialSettings.undo.push(trialSettings.layout)
+  if(trialSettings.undo.length>30)trialSettings.undo.shift()
+ }
+ trialSettings.layout=next
+ study.minutes=labInteger('labMinutes')
+ clearStudyOutput()
+ editorForm()
+}
+function editorAction(action){
+ const s=study,e=s.editor
+ if(action==='bend'){e.bends.pop();return drawEditor()}
+ if(action==='undo'){
+  if(!trialSettings.undo.length)return issue(tr('No earlier edit.','മുമ്പത്തെ മാറ്റമില്ല.'))
+  return commitDesign(trialSettings.undo.pop(),false)
+ }
+ if(action==='reset')return commitDesign(emptyLayout())
+ if(action==='save')return saveFile('sabarimala-design.json',JSON.stringify(trialSettings.layout,null,2),'application/json')
+ if(!['apply','delete'].includes(action))return
+ const d=clone(trialSettings.layout),mode=e.mode
+ if(action==='apply'){
+  for(const input of expField('Specs').querySelectorAll('input'))if(!input.reportValidity())return
+ }
+ if(mode==='path'){
+  const k=e.start
+  if(action==='delete'){delete d.paths[k];delete d.gates['new_'+k]}
+  else d.paths[k]={dest:expValue('To'),share:expNumber('Share'),lanes:expNumber('Lanes'),metres:expNumber('Length'),minutes:expNumber('Time'),bends:e.bends}
+  s.focus=k
+ }else if(mode==='gate'){
+  if(action==='delete')delete d.gates[e.link]
+  else d.gates[e.link]={position:expNumber('Position'),rate:expNumber('Rate')}
+  s.focus=e.link.startsWith('new_')?e.link.slice(4):pathStart(e.link)
+ }else{
+  if(action==='delete')delete d.stops[e.stop]
+  else d.stops[e.stop]={cap:expNumber('Cap'),area:expNumber('Area'),limit:expNumber('Limit')}
+  s.focus=e.stop
+ }
+ try{commitDesign(d)}catch(error){issue(error.message)}
+}
+
+
+// The same measurements drive the on-screen summary and the saved report.
+function expText(value){
+ return String(value??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+}
+const expDecimal=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'—'
+const expDate=t=>new Date(t*minuteMs).toISOString().slice(0,16).replace('T',' ')
+const expLocation=k=>k==='nil'?'Nilakkal · spot booking':k==='temple'?'Sannidhanam · darshan':names(k)
+const expDiff=n=>n>0?'+'+fmt(n):fmt(n)
+function expComparison(r){
+ const a=r.statsA,b=r.statsB
+ return [['Delay change',expDiff(b.delay-a.delay),'person-minutes'],['Peak waiting',fmt(a.peakQueue)+' → '+fmt(b.peakQueue),'people'],
+  ['Darshan change',expDiff(b.seen-a.seen),'people'],['Departures',fmt(a.done)+' → '+fmt(b.done),'people']]
+}
+function waitPlot(r){
+ return {labels:['A · Original','B · Trial'],lines:[r.left,r.right].map(a=>a.map(f=>f.queue)),unit:'People waiting by minute'}
+}
+function changePhrase(n,unit){
+ return n?(n>0?'rose':'fell')+' by '+fmt(Math.abs(n))+' '+unit:'stayed unchanged'
+}
+function comparisonFinding(r){
+ const d=r.statsB.delay-r.statsA.delay,peak=r.statsB.peakQueue-r.statsA.peakQueue
+ return 'In B, total delay '+changePhrase(d,'person-minutes')+' and peak waiting '+changePhrase(peak,'people')+'.'
+}
+function experimentSummary(type,j,r){
+ if(type==='causes'){
+  const first=r.ranked[0]
+  const dominant=first?first.label+' at '+first.trail.map(names).join(' → '):''
+  return {title:'Queue causes · '+names(j.k),
+   finding:first?dominant+' accounted for '+Math.round(100*first.delay/r.local)+'% of the local delay. '+r.change+'. Local delay '+changePhrase(r.delta,'person-minutes')+' and route delay '+changePhrase(r.route,'person-minutes')+'.':
+    'No waiting was recorded at this stop or along its outgoing connections in the sampled period.',
+   metrics:[['Local delay',fmt(r.local),'person-minutes'],['Causes recorded',r.ranked.length],['Local change',first?expDiff(r.delta):'—','person-minutes'],['Route change',first?expDiff(r.route):'—','person-minutes']],
+   chart:{labels:first?['Original','Trial']:['Original'],lines:first?[r.left,r.right]:[r.left],unit:'Local waiting by minute'},
+   note:'The trace assigns each waiting person to one observed constraint per minute. A single simulated intervention tests the leading explanation. Other constraints may remain.',
+   columns:['Constraint','Observed chain','First minute','Minutes present','Peak people','Person-minutes'],
+   rows:r.ranked.map(x=>[x.label,x.trail.map(names).join(' → '),x.first,x.minutes,x.peak,x.delay])}
+ }
+ if(type==='sensors'){
+  const pending=r.samples.length-r.received-r.lost
+  return {title:'Virtual sensors · '+names(j.k),
+   finding:r.received?'Camera readings differed from occupancy at capture by '+expDecimal(r.cameraError)+' people on average. Using the latest available reading gave a mean error of '+expDecimal(r.currentError)+' people at decision time.':
+   'No packets reached the monitor during this run. Missing readings are left blank.',
+   metrics:[['Delivered',r.received+' / '+r.samples.length],['Lost',r.lost,pending+' in transit'],['Camera error',expDecimal(r.cameraError),'people at capture'],['Entry error',expDecimal(r.counterError),'people per interval']],
+   chart:{labels:['True occupancy','Last available camera'],lines:[r.trace.map(x=>x.actual),r.trace.map(x=>x.value)],unit:'People by minute'},
+   note:'Counts refer to entries since the preceding sample. The first sample establishes the baseline. Missing or expired packets leave gaps in the chart.',
+   columns:['Minute','True','Camera','Entries','Counted in','Exits','Counted out','Delivery'],
+   rows:r.samples.map(x=>[x.minute,x.actual,x.camera,x.entries,x.inCount,x.exits,x.outCount,x.lost?'Lost':x.due>r.trace.at(-1).minute?'Pending':x.due])}
+ }
+ if(type==='control'){
+  const limited=Object.entries(r.limited).sort((a,b)=>b[1]-a[1])
+  return {title:'Adaptive regulation · '+(j.policy.gate==='all'?'All gates':names(j.k)),metrics:expComparison(r),chart:waitPlot(r),
+   finding:comparisonFinding(r)+(limited.length?' The most frequently restricted gate was '+names(limited[0][0])+' for '+limited[0][1]+' minutes.':' No gate was restricted by the controller.'),
+   note:'The controller switched state '+r.switches+' times. The table follows '+names(j.k)+' and its receiving stop. A blank sensor value indicates no current packet. Releases remain subject to normal constraints.',
+   columns:['Minute','Destination','True','Camera','Age · min','Projected','Restricted','Limit','Released','Gates limited'],
+   rows:r.trace.map(x=>[x.minute,names(x.dest),x.actual,x.received,x.age,x.estimate===null?null:expDecimal(x.estimate),x.restricted?'Yes':'No',x.cap,x.sent,x.restrictedCount])}
+ }
+ if(type==='editor'){
+  const d=j.layout
+  const describe=(items,name)=>Object.keys(items).length+' '+name+(Object.keys(items).length===1?'':'s')
+  return {title:'Route design',metrics:expComparison(r),chart:waitPlot(r),
+   finding:comparisonFinding(r)+' The design contains '+describe(d.paths,'new path')+', '+describe(d.gates,'gate')+' and '+describe(d.stops,'edited stop')+'.',
+   note:'Crossings count people passing an added gate. Denied attempts count blocked attempts each minute. Purple paths show the proposed design. Dimensions are user inputs.',
+   columns:['Location','Edit','Entered','Crossings','Denied attempts','On path','Stopped'],
+   rows:[...r.counts.map(x=>[names(x.from)+' → '+names(x.dest),x.id.startsWith('new_')?'New path':'Gate',x.entered,x.crossings,x.held,x.walking,x.stopped]),
+    ...Object.entries(d.stops).map(([k,x])=>[names(k),'Limit '+x.cap+' · '+x.area+' m² · '+x.limit+'/min',null,null,null,null,null])]}
+ }
+ if(type==='validation'){
+  const valid=r.rows.filter(x=>x.model!==null)
+  return {title:'Historical validation · '+j.date+' IST',
+   finding:r.pairs?'The simulated line cleared '+(r.bias===0?'at the reported wait on average':Math.abs(r.bias).toFixed(1)+' minutes '+(r.bias>0?'later':'earlier')+' on average')+'. '+r.missing+' readings could not be paired.':
+    'None of these queues cleared within the available simulation and follow-up time. No score is available.',
+   metrics:[['Matched reports',r.pairs+' / '+r.rows.length],['Mean absolute error',expDecimal(r.mae),'minutes'],['Root mean square error',expDecimal(r.rmse),'minutes'],['Signed bias',expDecimal(r.bias),'model − reported · min']],
+   chart:valid.length?{labels:['Reported','Simulated'],lines:[valid.map(x=>x.observed),valid.map(x=>x.model)],unit:'Minutes by matched report, in time order'}:null,
+   note:'The proxy measures minutes until the current queue clears, with zero for an empty line. It uses spot booking at Nilakkal, darshan at Sannidhanam and departure gates elsewhere. Real checkpoint definitions may differ. Unpaired reports are excluded from all scores.',
+   columns:['Checkpoint','Time · IST','Reported · min','Simulated · min','Error · min'],
+   rows:r.rows.map(x=>[expLocation(x.k),expDate(x.time),x.observed,x.model,x.model===null?null:x.model-x.observed])}
+ }
+ if(type==='verify'){
+  const hits=r.filter(x=>x.first),first=hits[0]?.first,q=j.limits
+  return {title:'Bounded safety checks · '+(q.scope==='all'?'Full route':names(q.scope)),
+   finding:(first?'In the first matching run, trial '+hits[0].trial+' crossed the '+first.type+' limit at '+first.label+' from minute '+first.start+' through minute '+first.t+'.':'No sustained violation was found in the tested runs.')+
+    ' This is a finite search. It cannot certify safety.'+(r.length<j.count?' Only completed runs are included.':''),
+   metrics:[['Checked',r.length+' / '+j.count],['Runs with violation',hits.length],['Highest queue',fmt(Math.max(...r.map(x=>x.peakQueue))),'people'],['Peak density',expDecimal(Math.max(...r.map(x=>x.peakDensity)),2),'people/m²']],
+   chart:{labels:['Peak queue','Queue limit'],lines:[r.map(x=>x.peakQueue),r.map(()=>q.queue)],unit:'People by trial'},
+   note:'Tests for more than '+q.queue+' waiting or stopped people, or density above '+q.density+' people/m², for '+q.duration+' consecutive minute samples at the same stop, zone or path. Path density uses the busiest segment each minute. Limits are illustrative.',
+   columns:['Run','Seed','Arrivals','Rain','Incident','At','Starts','Duration','Peak queue','Peak /m²','First violation','From','Through','Value','Location','Sensor seed'],
+   rows:r.map(x=>[x.trial,x.seed,x.demand,x.rain??'Base',x.type,x.where?names(x.where):'',x.after,x.duration,x.peakQueue,expDecimal(x.peakDensity,3),
+    x.first?.type||'None',x.first?.start,x.first?.t,x.first?expDecimal(x.first.value,3):null,x.first?.label,x.sensorSeed])}
+ }
+}
+function experimentResults(r){
+ const s=study,tab=s.tab,j=s.job
+ s.result=r
+ const result=experimentSummary(tab,j,r)
+ s.expSummary=result
+ s.exportRows=[result.columns,...result.rows]
+ const maps=tab==='editor'||tab==='control'
+ if(maps)comparisonResults(r)
+ let html=''
+ if(tab==='validation')html+=tabular(['Checkpoint','Matched','Unpaired','Mean absolute error · min','Bias · min'],
+  r.byStop.map(x=>[expLocation(x.k),x.pairs,x.missing,expDecimal(x.mae),expDecimal(x.bias)]))
+ if(tab==='verify'){
+  const choices=r.filter(x=>x.first)
+  const review=choices.concat(r.filter(x=>!x.first))
+  html+='<div class="expReview">'+labPick('expReview',tr('Replay run','വീണ്ടും കാണുക'),
+   Object.fromEntries(review.map(x=>[x.trial-1,'#'+x.trial+' · '+(x.first?x.first.label+' · '+x.first.type+' · '+x.first.t+' min':'No violation')])),review[0].trial-1)+
+   expSmall('witness-selected',tr('Replay','വീണ്ടും'))+'</div><div id="expWitness"></div>'
+ }
+ if(tab==='sensors')html+=but('lab-tab-control',tr('Try these sensors in Regulation','ഗേറ്റ് നിയന്ത്രണം പരീക്ഷിക്കുക'),'smallbtn')
+ if(maps)html+=but('lab-exp-verify',tr('Test these settings in Safety checks','സുരക്ഷാ പരിശോധന'),'smallbtn')
+ const content='<div class="labSummary">'+(tab==='verify'?html:'')+experimentBlock(result,12,maps)+(tab==='verify'?'':html)+'<div class="labActions">'+
+  expSmall('csv',tr('All rows CSV','എല്ലാ വരികളും CSV'))+but('lab-tab-reports',tr('Create report','റിപ്പോർട്ട് തയ്യാറാക്കുക'),'smallbtn')+'</div></div>'
+ if(maps)$('labOutput').insertAdjacentHTML('beforeend',content)
+ else $('labOutput').innerHTML=content
+}
+function exportExperimentRows(){
+ const rows=study.exportRows
+ if(!rows)return
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
+ saveFile('sabarimala-'+study.tab+'-data.csv',csv+'\r\n','text/csv')
+}
+function reviewViolation(index){
+ const s=study,row=s.result[index]
+ if(!row||s.abort)return
+ performStudy({...s.job,kind:'witness',index},out=>{
+  if(JSON.stringify(out.row)!==JSON.stringify(row))return issue('The replay did not match the selected trial.')
+  const f=row.first,focus=f?.k||s.focus,frames=out.frames
+  expField('Witness').innerHTML='<div class="labMap"><div class="labMapHead"><b>'+tr('Run ','റൺ ')+row.trial+
+   ' · '+(f?f.label:names(focus))+'</b><span id="expStamp"></span></div><canvas id="expReplay" aria-label="Trial map"></canvas></div>'+
+   '<div class="expScrub"><button id="expPlay">'+tr('Play','തുടങ്ങുക')+'</button><input aria-label="Minute" id="expMinute" type="range" min="0" max="'+row.minutes+'" value="'+(f?.t??0)+'">'+
+   '<span id="expValue"></span></div><p class="small" id="expFinding"></p>'
+  const slider=expField('Minute')
+  const paint=()=>{
+   const frame=frames[+slider.value]
+   studyRoute(expField('Replay'),frame,focus,'all',s.job.layout)
+   expField('Stamp').textContent=labClock(frame.t,s.job.config.start)
+   expField('Value').textContent=tr('Minute ','മിനിറ്റ് ')+frame.t+' · '+fmt(frame.queue)+tr(' waiting',' കാത്തിരിപ്പ്')
+   expField('Finding').textContent=f?'First sustained '+f.type+' violation · '+f.label+' · minutes '+f.start+'–'+f.t+' · '+expDecimal(f.value,2)+' > '+f.limit+(f.type==='density'?' people/m²':' people')+' at confirmation.':'No sustained violation was found in this run.'
+  }
+  const stop=()=>{pauseStudy();expField('Play').textContent=tr('Play','തുടങ്ങുക')}
+  slider.oninput=()=>{stop();paint()}
+  expField('Play').onclick=()=>{
+   if(s.play)return stop()
+   if(+slider.value>=row.minutes)slider.value='0'
+   expField('Play').textContent=tr('Pause','നിർത്തുക')
+   s.play=setInterval(()=>{
+    slider.value=Math.min(row.minutes,+slider.value+1)
+    paint()
+    if(+slider.value>=row.minutes)stop()
+   },150)
+  }
+  s.resize?.disconnect()
+  s.resize=new ResizeObserver(()=>{if(study===s&&s.tab==='verify'&&s.result?.[index]===row&&expField('Minute')===slider)paint()})
+  s.resize.observe(expField('Replay'));paint()
+  expField('Witness').scrollIntoView({block:'nearest'})
+ })
+}
+
+
+// A report contains measurements and charts, never file contents or page
+// scripts. Only the most recent 20 completed experiments are retained.
+function reportPlot(chart){
+ if(!chart?.lines?.[0]?.length)return ''
+ const palette=['#08715b','#ba5518']
+ const n=Math.max(...chart.lines.map(line=>line.length))
+ let high=1
+ for(const series of chart.lines)for(const v of series)if(Number.isFinite(v))high=Math.max(high,v)
+ const legend=chart.labels.map((name,i)=>'<span style="color:'+palette[i]+'">● '+expText(name)+'</span>').join('')
+ const lines=chart.lines.map((series,i)=>{
+  const chunks=[]
+  let points=[]
+  function flush(){
+   if(points.length===1)points.push([points[0][0]+1,points[0][1]])
+   if(points.length)chunks.push('<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" stroke="'+palette[i]+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke"/>')
+   points=[]
+  }
+  for(let j=0;j<series.length;j++){
+   if(!Number.isFinite(series[j])){flush();continue}
+   points.push([Math.round(800*j/Math.max(n-1,1)),Math.round(123-116*series[j]/high)])
+  }
+  flush()
+  return chunks.join('')
+ }).join('')
+ return '<div class="expPlot"><div>'+legend+'</div><div class="expCurve"><span>'+fmt(high)+'</span><span>0</span>'+
+  '<svg viewBox="0 0 800 130" preserveAspectRatio="none" role="img" aria-label="'+expText(chart.unit)+'"><path d="M0 7H800M0 65H800M0 123H800" stroke="#ccdbd4" stroke-dasharray="4 3"/>'+lines+'</svg></div>'+
+  '<small>'+expText(chart.unit)+' · '+n+' samples</small></div>'
+}
+function experimentBlock(data,limit=10,hideComparison=false){
+ const {title,metrics,chart,finding,note,columns=[],rows=[]}=data
+ const overview=hideComparison?'':labMetrics(metrics.map(row=>row.map(expText)))
+ const table=rows.length?tabular(columns.map(expText),rows.slice(0,limit).map(row=>row.map(expText))):''
+ return '<section class="expBlock"><h3>'+expText(title)+'</h3>'+overview+
+  '<p class="expFinding">'+expText(finding)+'</p>'+(hideComparison?'':reportPlot(chart))+
+  '<p class="small">'+expText(note)+'</p>'+table+
+  (rows.length>limit?'<small>Showing '+limit+' of '+fmt(rows.length)+' rows.</small>':'')+'</section>'
+}
+function earlierSummary(s,j,r){
+ if(j.kind==='compare'||j.kind==='drill'){
+  const a=r.statsA,b=r.statsB
+  return {title:j.drill?'Emergency exercise · '+incidentTitle(j.drill):'Side by side · '+names(j.plan.k),metrics:expComparison(r),
+   chart:waitPlot(r),finding:comparisonFinding(r),note:j.drill?.type==='evacuate'?'The simulated refuge received '+b.sheltered+' people. It is an abstract destination.':'Both runs started with the same people.',
+   columns:['Scenario','Person-minutes','Peak waiting','Darshan','Departures','Above 85%'],
+   rows:[a,b].map((v,i)=>[i?'B':'A',v.delay,v.peakQueue,v.seen,v.done,v.excess])}
+ }
+ if(j.kind==='optimize'){
+  const best=r[0],base=r.find(x=>x.index===0)
+  return {title:'Optimization · '+names(j.k),metrics:expComparison({statsA:base.stats,statsB:best.stats}),
+   chart:{labels:['Delay by rank'],lines:[r.map(x=>x.stats.delay)],unit:'Person-minutes per plan'},
+   finding:'Plan '+best.index+' ranked first among '+r.length+' tested plans. Waiting changed by '+expDiff(best.stats.delay-base.stats.delay)+' person-minutes.',
+   note:'Plan 0 uses the original rules. This search covers a limited set of alternatives.',columns:s.exportRows[0],rows:s.exportRows.slice(1)}
+ }
+ if(j.kind==='stress'){
+  const q=r.map(x=>x.peakQueue),worst=r.reduce((a,b)=>b.peakQueue>a.peakQueue?b:a)
+  return {title:'Stress test',metrics:[['Trials',r.length],['Median peak',fmt(quantile(q,.5))],['95th percentile',fmt(quantile(q,.95))],['Worst peak',fmt(worst.peakQueue)]],
+   chart:{labels:['Peak waiting'],lines:[q],unit:'People per trial'},finding:'Trial '+worst.trial+' produced the highest queue with seed '+worst.seed+'.',
+   note:'The sampled distribution depends on the scenario assumptions.',columns:['Trial','Seed','Arrivals','Rain','Incident','Peak queue','Delay'],
+   rows:r.map(x=>[x.trial,x.seed,x.demand,x.rain,x.type,x.peakQueue,x.delay])}
+ }
+ if(j.kind==='forecast'){
+  const unit=r.basis==='observed'?'minutes of reported wait':'people'
+  return {title:'Forecast · '+names(j.k),metrics:[['Estimate',fmt(r.estimate),unit],['Lead',j.horizon+' min'],['Mean error',expDecimal(r.mae)],['Unchanged error',expDecimal(r.baseline)]],
+   chart:{labels:['Recent history'],lines:[r.points.map(p=>p[1])],unit:unit+' by sample'},
+   finding:'Test error was '+(r.mae<r.baseline?'lower than':'at least as high as')+' the error from repeating the last reading.',
+   note:'Source · '+r.basis+'. '+(r.basis==='reference'?'Reference trajectories were simulated. ':'')+'Errors are absolute. For historical experiments only.',
+   columns:s.exportRows[0],rows:s.exportRows.slice(1)}
+ }
+}
+function incidentTitle(e){return (incidentTypes[e.type]||'Evacuation')+' · '+names(e.where)}
+function reportSettings(j){
+ const config=j.config||j.origin
+ const words=['Initial demand '+fmt(config.demand),'seed '+config.seed,'start '+clockFmt(config.start)+' IST']
+ if(j.cut!==undefined)words.push('from minute '+j.cut)
+ if(j.minutes)words.push(j.minutes+' min')
+ if(j.policy)words.push(j.policy.gate==='all'?'all gates':names(j.policy.gate),'trigger '+j.policy.target+'%','flow reduction '+j.policy.reduce+'%','lead '+j.policy.lead+' min')
+ if(j.sensors&&(j.policy||j.kind==='sensors')){
+  const o=j.sensors
+  words.push('sample '+o.interval+' min','latency '+o.delay+' min','error ±'+o.error+'%','loss '+o.loss+'%','sensor seed '+o.seed)
+ }
+ if(j.plan)words.push('B · '+j.plan.rate+'/min',j.plan.buses+' buses every '+j.plan.interval+' min','extra officers '+planStaff(j.plan))
+ if(j.drill)words.push('starts after '+j.drill.after+' min','duration '+j.drill.duration+' min')
+ if(j.kind==='verify'||j.kind==='stress')words.push('trials seed '+j.seed,'arrivals ±'+j.variation+'%','rain 0–'+j.rain+' mm/h','incident chance '+j.chance+'%')
+ if(j.kind==='optimize')words.push('objective '+j.objective,'reserve '+j.budget,'extra buses '+j.extra)
+ if(j.kind==='validation')words.push('source '+j.source,'follow-up '+j.maxWait+' min')
+ if(j.layout)words.push('edited layout')
+ if(j.kind==='sensors'||j.kind==='control')words.push('watch '+names(j.k))
+ return words.join(' · ')
+}
+function collectExperiment(s,j,r){
+ if(['witness','stressPreview','restore'].includes(j.kind))return
+ const data=Object.hasOwn(experimentTabs,j.kind)?s.expSummary:earlierSummary(s,j,r)
+ if(!data)return
+ const stamp=istNow()
+ const saved={...data,stamp:stamp.date+' '+stamp.clock+' IST',settings:reportSettings(j)}
+ if(j.layout)saved.design=clone(j.layout)
+ if(j.kind==='validation')saved.checkpoints=r.byStop.map(x=>[expLocation(x.k),x.pairs,x.missing,expDecimal(x.mae),expDecimal(x.bias)])
+ trialSettings.reports.unshift(saved)
+ if(trialSettings.reports.length>20)trialSettings.reports.pop()
+}
+function currentSnapshot(){
+ const frames=runTimeline.frames,last=frames.at(-1)
+ const busiest=frames.reduce((a,b)=>b.queue>a.queue?b:a)
+ const time=istNow()
+ return {title:'Current simulation',stamp:time.date+' '+time.clock+' IST',settings:reportSettings({config:runTimeline.origin,minutes:last.t}),
+  metrics:[['Simulated minutes',last.t],['Waiting',fmt(last.queue)],['Darshan',fmt(last.seen)],['Departed',fmt(last.done)]],
+  finding:'Peak waiting reached '+fmt(busiest.queue)+' at '+labClock(busiest.t)+'.',
+  chart:{labels:['Waiting','In transit'],lines:[frames.map(x=>x.queue),frames.map(x=>x.transit)],unit:'People by minute'},
+  note:'Recorded '+recording.length+' changes in this timeline. The stop table is ordered by the number waiting now.',
+  columns:['Stop','Present','Waiting','In transit','Stopped','Holding limit'],
+  rows:ids.map(k=>[names(k),...last.values.slice(frameIndex[k],frameIndex[k]+5)]).sort((a,b)=>b[2]-a[2])}
+}
+function reportForm(){
+ const s=study
+ s.entries=[currentSnapshot(),...trialSettings.reports]
+ const choices=s.entries.map((x,i)=>'<label class="expChoice"><input id="expReport'+i+'" type="checkbox" checked><span><b>'+expText(x.title)+'</b><small>'+expText(x.stamp)+'</small></span></label>').join('')
+ $('labWorkspace').innerHTML='<div class="expSelection">'+choices+'</div>'+
+  '<div class="labRun"><small>'+tr('Includes the current snapshot and the latest 20 analyses in this tab. Open the downloaded HTML offline or print it to PDF. Reloading clears this history.','നിലവിലെ റണ്ണും അവസാനത്തെ 20 ഫലങ്ങളും ലഭ്യമാണ്. HTML തുറന്ന് PDF ആയി പ്രിന്റ് ചെയ്യാം.')+'</small>'+
+  '<div class="labActions">'+expSmall('report-all','All')+expSmall('report-none','None')+but('lab-exp-report-save',tr('Download report','റിപ്പോർട്ട് എടുക്കുക'),'primary')+'</div></div>'
+ $('labWorkspace').onchange=()=>{if(study===s&&s.tab==='reports')renderSelection()}
+ renderSelection()
+}
+function chosenReports(){return study.entries.filter((x,i)=>expField('Report'+i).checked)}
+function renderSelection(){
+ const entries=chosenReports()
+ $('labOutput').innerHTML='<div class="labSummary"><h3>'+tr('Preview','പ്രിവ്യൂ')+' · '+entries.length+'</h3>'+
+  (entries.length?experimentBlock(entries[0],4):'<p>Select at least one result.</p>')+
+  (entries.length>1?'<p class="small">The preview shows the first selection. The download includes every selected result.</p>':'')+'</div>'
+}
+function reportDocument(entries){
+ const time=istNow()
+ const parts=entries.map(entry=>'<article><div class="stamp">'+expText(entry.stamp)+'</div>'+
+  '<p class="small">'+expText(entry.settings)+'</p>'+experimentBlock(entry,30)+
+  (entry.checkpoints?tabular(['Checkpoint','Matched','Missing','MAE · min','Bias · min'],entry.checkpoints.map(row=>row.map(expText))):'')+
+  (entry.design?'<details><summary>Route design inputs</summary><pre>'+expText(JSON.stringify(entry.design,null,2))+'</pre></details>':'')+'</article>')
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+  '<title>Sabarimala · Experiment report</title><style>'+
+  'body{font:15px/1.55 system-ui,sans-serif;color:#183d35;background:#edf4f0;margin:auto;max-width:1080px;padding:4vw}header,article{background:white;border:1px solid #ceded6;border-radius:14px;padding:24px;margin:0 0 18px}header{border-top:6px solid #12614e}h1,h3{letter-spacing:-.03em;margin:0}h3{font-size:24px}small,.small,.stamp{font-size:13px;color:#506860}b,small{display:block}.stamp{font-weight:650}pre{white-space:pre-wrap}'+
+  '.labMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));border:1px solid #d8e5dd;border-radius:8px;margin:14px 0}.labMetrics>div{padding:12px}.labMetrics b{font-size:19px}.expFinding{background:#eaf5ef;padding:12px}.expPlot span{font-weight:600;margin-right:14px}.expCurve{position:relative;padding-left:55px}.expCurve span{position:absolute;left:0;top:0;font-size:11px}.expCurve span+span{top:auto;bottom:0}svg{height:155px;width:100%;display:block}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #dce7e1;text-align:left;padding:7px}th{background:#eff6f2}tr,svg,.labMetrics,.expPlot{break-inside:avoid}'+
+  '@media print{body{background:white;padding:0}article{break-before:page;padding:0;border:none}header+article{break-before:auto}header{border:none;padding:0}td,th{font-size:8pt;padding:3px;overflow-wrap:anywhere}table{table-layout:fixed}article div{overflow:visible!important}}'+
+  '</style><header><small>SABARIMALA &nbsp; / &nbsp; SIMULATION</small><h1>Experiment report</h1><p>'+time.date+' · '+time.clock+' IST · '+entries.length+' selections</p>'+
+  '<small>Illustrative model. These results cannot establish safe capacity, predict individual journeys or direct real crowds. Tables show up to 30 rows per experiment.</small></header>'+parts.join('')+'</html>'
+}
+function reportAction(action){
+ if(action==='save'){
+  const selected=chosenReports()
+  if(!selected.length)return issue('Select at least one experiment.')
+  return saveFile('sabarimala-experiments-'+istNow().date+'.html',reportDocument(selected),'text/html;charset=utf-8')
+ }
+ study.entries.forEach((x,i)=>{expField('Report'+i).checked=action==='all'})
+ renderSelection()
 }
 
 

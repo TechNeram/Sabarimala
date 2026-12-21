@@ -1,0 +1,73 @@
+/* Experiment navigation and outputs are contained in the Analysis dialog. */
+.labGroups{display:flex;gap:12px;align-items:center;margin:-4px 0 11px;border-bottom:1px solid #dce6df}
+.labGroups button{border:0;border-radius:0;box-shadow:none;font-size:14px;color:#4a645d;padding:9px 8px;flex-wrap:wrap;background:none;border-bottom:3px solid transparent}
+.labGroups button.chosen,.labGroups button:hover{color:#0b624f;border-color:#0b715e}
+.labGroups .labReports{margin-left:auto}
+.labOpen .labTabs button{white-space:normal;line-height:1.25}
+.lab .labFields:empty{display:none}
+.labOpen .expDetails{margin-top:12px;border-top:1px solid #d4e3db;padding-top:10px}
+.expDetails summary,.expPlan summary{color:#135e51;font-weight:650;font-size:14px;cursor:pointer}
+.expDetails[open] summary{margin-bottom:10px}
+.expEditor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(319px,1fr);gap:12px}
+.expBoard{border:1px solid #d2dfd7;display:flex;flex-direction:column;overflow:hidden;border-radius:12px}
+.expBoard canvas{display:block;width:100%;height:320px;flex:1 0 auto;cursor:crosshair;touch-action:manipulation}
+.expLegend,.expPlan,.expTry,.expScrub,.expReview{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.expLegend{font-size:12px;min-height:35px;padding:8px 12px;gap:14px;color:#226753}
+.expLegend span:nth-child(2){color:#6d429b}.expLegend span:nth-child(3){color:#9e5014}.expLegend span:last-child{color:#205c99}
+.expTools{padding:13px;border-radius:12px;border:1px solid #d4e3db;background:#f6f9f7}
+.lab .expTools .labFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#expProperties{margin-top:11px}
+#expProperties label:has(#expLink),#expProperties label:has(#expStop){grid-column:1/-1}
+#expProperties small,.expTry small,.expBlock small,.expChoice small{display:block;font-size:12px;color:#476259;line-height:1.45}
+#expProperties small{margin:10px 0}
+.expPlan{justify-content:space-between;padding:10px 0;gap:10px}
+.expPlan details div{font-size:13px;margin-top:3px}
+.expPlan .expLoad{position:relative;font-size:13px;border:1px solid #d2dad6;padding:8px;border-radius:8px;overflow:hidden;cursor:pointer}
+.expLoad input{cursor:pointer;position:absolute;inset:0;opacity:0}
+.expLoad:focus-within{outline:3px solid #daa345}
+.expTry small{flex:1;min-width:155px}
+.expReview{margin:14px 0;align-items:flex-end}
+.expReview label{flex:1;max-width:510px;min-width:155px}
+.expScrub{margin-top:9px}
+.expScrub input{flex:1;padding:0;min-width:120px;accent-color:#087560}
+.expScrub span{font-size:13px;font-variant-numeric:tabular-nums}
+.expBlock{margin-bottom:12px}
+.expBlock .expFinding{font-size:14px;background:#ebf5ef;border-left:3px solid #0f775d;padding:10px 13px;color:#164f40;margin:12px 0;border-radius:0 8px 8px 0}
+.expBlock .labMetrics{border:1px solid #d8e6df;border-radius:10px}
+.expPlot{background:#f6f9f7;border:1px solid #e0ebe4;border-radius:12px;padding:11px 15px}
+.expPlot span{display:inline-block;font-size:13px;font-weight:600;margin-right:18px}
+.expCurve{position:relative;padding-left:58px;margin:7px 0}
+.expCurve span{position:absolute;left:0;top:0;font-weight:500;font-size:11px}
+.expCurve span+span{top:auto;bottom:0}
+.expCurve svg{display:block;width:100%;height:120px}
+.expSelection{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:7px;max-height:235px;overflow:auto;padding:4px}
+.lab .expChoice{flex-direction:row;align-items:center;gap:9px;background:#fafbf9;cursor:pointer;padding:9px 12px;border-radius:10px;border:1px solid #d9e4dd}
+.lab .expChoice:has(:checked){background:#edf6f1;border-color:#a2c6b9;color:#0c5848}
+.lab .expChoice input[type=checkbox]{min-height:18px;width:18px;height:18px;accent-color:#0b6855;flex-shrink:0}
+.expChoice b{font-size:13px}
+.expBlock .small{margin:9px 0}
+.expBlock+div{margin-bottom:10px}
+@media(max-width:850px){
+ .expEditor{grid-template-columns:minmax(0,1fr)}
+ .expBoard canvas{height:260px}
+ .expTools .labActions{gap:5px}
+}
+@media(max-width:580px){
+ .labGroups{gap:5px}
+ .labGroups button{flex:1;font-size:13px;white-space:normal;padding:7px 2px}
+ .labGroups svg{display:none}
+ .expTools{padding:9px}
+ .expBoard canvas{height:224px}
+ .expLegend{gap:5px 11px;font-size:11px}
+ .expTry{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .expTry small{grid-column:1/-1;grid-row:2}
+ .expTry button{white-space:normal}
+ .expCurve{padding-left:44px}
+ .expPlot{padding:9px}
+ .expCurve svg{height:100px}
+ .lab .expSelection{max-height:185px}
+ .expPlan .labActions{gap:4px}
+ .expPlan .expLoad{font-size:12px}
+ .lab .labRun button{white-space:normal}
+ .expScrub{font-size:12px;gap:6px}
+}

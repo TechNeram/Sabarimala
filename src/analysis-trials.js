@@ -144,7 +144,7 @@ function comparisonResults(result){
  if(e&&e.after+e.duration>s.job.minutes)notice+=tr(' · Exercise continues beyond the displayed window.',' · പരിശീലനം തുടരും.')
  const summary='<div class="labSummary"><h3>'+notice+'</h3>'+table+
   '<div class="labActions">'+but('lab-export',tr('Comparison CSV','താരതമ്യം CSV'),'smallbtn')+
-  (e?'':but('lab-branch',tr('Continue with B from ','B ഉപയോഗിച്ച് തുടരുക ')+labClock(s.cut),'primary'))+'</div></div>'
+  (e||s.tab!=='compare'?'':but('lab-branch',tr('Continue with B from ','B ഉപയോഗിച്ച് തുടരുക ')+labClock(s.cut),'primary'))+'</div></div>'
  displayMaps([left,right],end,summary)
 }
 function planStaff(plan){
