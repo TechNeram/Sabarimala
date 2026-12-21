@@ -34,7 +34,7 @@ function modal(title,html,buttons=''){
  dialog.scrollTop=0
 }
 function issue(txt){$('problem').innerText=txt;return false}
-function closeModal(){stopQueueUpdates();dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
+function closeModal(){cancelWeather();stopQueueUpdates();dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
 function address(c,path){const a=path.split('.'),key=a.pop();return [a.reduce((s,n)=>s[n],c),key]}
 function inp(path,name,min=0,max=200000,step=1){
  const [p,k]=address(draft,path)
@@ -87,7 +87,7 @@ function editPage(t){
   body+=scheduleTable(c)
   body+=grid(inp('spotRate','Spot bookings per minute',0,1000))
  }else if(t==='pathsEdit'){
-  body+=note('Edit the walking distance and number of parallel lines on each route. Every line uses 0.8 m of width and 0.75 m between walkers. These test values include the approaches to each gate. New dimensions require a restart.')
+  body+=note('Edit the walking distance and number of parallel lines on each route. Every line uses 0.8 m of width and 0.75 m between walkers in dry conditions. These test values include the approaches to each gate. New dimensions require a restart.')
   body+=tabular(['From','To','Metres','Lines','Base min'],pathKeys.map(id=>{
    const k=pathStart(id)
    return [names(k),names(pathEnd(id)),inp('paths.'+id+'.metres','',5,50000),inp('paths.'+id+'.lanes','',1,20),inp(id==='alt'?'altMinutes':p(k,'minutes'),'',1,600)]
@@ -165,6 +165,7 @@ function saveFile(name,body,mime='text/plain'){
 }
 function sanitizeSettings(x,ref=preset()){
  const out=clone(ref)
+ delete out.weather
  // Older settings grouped the new checkpoints into the preceding trail legs.
  if(!x.places||typeof x.places!=='object')throw Error('Missing places')
  x.paths??=clone(ref.paths);x.altMinutes??=ref.altMinutes
@@ -199,6 +200,7 @@ function sanitizeSettings(x,ref=preset()){
   }
  }
  restore(out,x)
+ if(x.weather!==undefined)out.weather=validateRain(x.weather)
  if(![720,780].includes(out.forestClose)||!['flat','waves','rush'].includes(out.profile)||out.speeds.some(n=>n<30||n>180)||out.places.home.minutes!==0)throw Error('Invalid settings.')
  out.mode='custom';return out
 }

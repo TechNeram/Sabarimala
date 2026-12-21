@@ -20,6 +20,8 @@ function localDetails(k){
  for(const l of s.link){
   if(!l.lanes||!edgeVisible(l.id))continue
   h+='<div class="pathCard"><strong>To '+names(l.dest)+'</strong>'+barFor(l)+'<div class="small">'+fmt(l.count)+' walking or waiting · '+fmt(l.stopped)+' stopped'
+  const weather=walkwayWeather(sim,l.id)
+  if(weather.factor<1)h+='<br>'+ic('rainCloud',14)+' '+(weather.incident?tr('Rain incident','മഴ തടസ്സം'):wetLabel(weather.rate))+' · '+fmt(weather.factor*100)+'% '+tr('pace','വേഗം')+' · '+num(weather.spacing,2)+' m '+tr('spacing','അകലം')
   if(l.stopped)h+='<br>Queue reaches '+fmt(l.queueM)+' m back'
   h+='<br>'+fmt(l.length)+' m · '+l.lanes.length+' lines'
   if(l.count)h+='<br>Densest section '+segmentRange(l,l.maxBin)+'<br>'+num(l.density,2)+' people/m²'
@@ -34,6 +36,7 @@ function focusWalk(id){
  selectPlace(l.from,false)
  heat=true;activeButtons()
  const fraction=incidentAt(sim,'block',id)?.5:l.count?(l.maxBin+.5)/l.bins.length:.5
+ if(mountain.enabled)return mountainTarget(mountain.paths[id].at(fraction),84,id)
  const [x,y]=edges[id].at(fraction)
  flyTo(x,y,Math.max(camera.zoom,18,Math.ceil(11/viewport.fit)))
  if(window.innerWidth<=920)$('board').scrollIntoView({block:'nearest'})
@@ -47,7 +50,7 @@ function segmentPanel(){
  '<h3>Roads and shuttles</h3>'+tabular(['From','To','Groups','Riders','Delayed'],roadKeys.map(k=>{
   const s=sim.places[k]
   return [names(k),names(loc[k][2]),fmt(s.link.length),fmt(s.onLink),fmt(s.link.reduce((n,v)=>n+(v.held?v.count:0),0))]
- }))+'<p class="small">Estimated lengths and line counts are adjustable. Spacing is a fixed assumption. Waiting at stops appears separately in the forecast.</p>'
+ }))+'<p class="small">Estimated lengths and line counts are adjustable. Rain increases the target spacing. Waiting at stops appears separately in the forecast.</p>'
  modal('Path queues · '+clockFmt(sim.minute)+' IST',h,but('pathsEdit','Edit paths')+but('segmentCSV','Export sections')+but('close','Close','primary'))
 }
 function segmentCSV(){
@@ -120,8 +123,8 @@ function scheduleEvent(){
  else if(e.where!=='all')selectPlace(pathStart(e.where))
  showToast(incidentTypes[e.type]+' · '+moment(e.start)+' to '+moment(e.end)+' IST')
 }
-function pathBarrier(x,y,angle){
- const length=clamp(mapScale()*1.54,12,100)
+function pathBarrier(x,y,angle,width=mapScale()*1.54){
+ const length=clamp(width,12,100)
  ctx.save();ctx.translate(x,y);ctx.rotate(angle)
  for(const y0 of [-length,length]){
   dot(0,y0,5,'#472213');dot(0,y0,3,'#ffd05a')
@@ -131,22 +134,28 @@ function pathBarrier(x,y,angle){
  for(let y0=-length;y0<length+9;y0+=14)line([[-4,y0],[4,y0-6]],'#c84321',6)
  ctx.restore();ctx.restore()
 }
-function drawIncidents(){
+function drawIncidents(frame=null){
  for(const e of activeIncidents(sim)){
   if(e.where==='all')continue
   const k=pathStart(e.where)
-  let pos=xy[k]
-  if(e.type==='block'||e.type==='rain')pos=edges[e.where].at(.5)
+  const routes=frame?mountain.paths:edges
+  let pos=frame?mountain.stops[k]:xy[k]
+  if(e.type==='block'||e.type==='rain')pos=routes[e.where].at(.5)
   if(e.type==='breakdown'){
    const v=sim.places[k].link.find(t=>t.id===e.tripId)
-   pos=v?vehiclePoint(v,1):edges[k].at(.5)
+   pos=v?(frame?ride3D(v,1):vehiclePoint(v,1)):routes[k].at(.5)
   }
-  const [x,y]=projectScreen(...pos)
+  const p=frame?frame.project(pos):null
+  if(frame&&!frame.visible(p,0))continue
+  const [x,y]=frame?[p[0]/frame.scale,p[1]/frame.scale]:projectScreen(...pos)
   if(x<0||y<0||x>viewport.width||y>viewport.height)continue
-  if(e.type==='block'&&mapScale()>2)pathBarrier(x,y,pos[2])
+  if(e.type==='block'&&frame&&mountain.distance<520){
+   const end=frame.project(routes[e.where].at(.5,1))
+   pathBarrier(x,y,Math.atan2(end[1]-p[1],end[0]-p[0])-Math.PI/2,p[3]*3/frame.scale)
+  }else if(e.type==='block'&&!frame&&mapScale()>2)pathBarrier(x,y,pos[2])
   const u=x+13,v=y-19
   dot(u,v,13,white);dot(u,v,11,e.type==='rain'?'#205b83':'#ac3314');icon('warning',u,v,15,white,2.3)
-  if(labelsOn&&camera.zoom>5){
+  if(labelsOn&&(frame?mountain.distance<900:camera.zoom>5)){
    const title=translate(incidentTypes[e.type]+' · '+durationText(e.end-sim.t)+' left')
    font(12,650)
    const w=ctx.measureText(title).width+18

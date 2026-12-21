@@ -1,5 +1,6 @@
 function handle(a){
  if(!a)return
+ if(a.startsWith('rainRate-')){$('rainInput').value=a.slice(9);return previewManualRain()}
  if(/^tripResult-[0-3]$/.test(a))return journeyResults(comparedTrips[+a.slice(-1)],true)
  if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));refresh();return incidentPanel()}
  if(a.startsWith('walkway-'))return focusWalk(a.slice(8))
@@ -17,6 +18,17 @@ function handle(a){
  if(a in fields)return edit(a)
  if(/^add[0-9]+$/.test(a))return advance(Number(a.slice(3)))
  switch(a){
+  case 'planMode':return setMountain(false)
+  case 'reliefMode':return setMountain(true)
+  case 'orbitMode':mountain.mode='orbit';return mountainControls()
+  case 'panMode':mountain.mode='pan';return mountainControls()
+  case 'ascentView':return mountainAscent()
+  case 'terrainInfo':return terrainInfo()
+  case 'loadTerrain':closeModal();return loadRelief()
+  case 'weather':return weatherPanel()
+  case 'applyWeather':return applyWeather()
+  case 'testWeather':return testWeather()
+  case 'loadWeather':return loadWeather()
   case 'language':return switchLanguage()
   case 'history':return historyPanel()
   case 'useDay':return useDay()
@@ -92,6 +104,7 @@ function under(x,y){
  return hit||drawnPerson(x,y)
 }
 function zoomBy(factor,x=viewport.x,y=viewport.y){
+ if(mountain.enabled)return mountainZoom(factor)
  const z=(flight?.dest.zoom||camera.zoom)*factor
  const next=anchoredView(worldPoint(x,y),x,y,z)
  flyTo(next.x,next.y,next.zoom)
@@ -99,6 +112,7 @@ function zoomBy(factor,x=viewport.x,y=viewport.y){
 function inspect(item){
  if(item.p)return inspectPerson(item.p)
  if(item.incident)return incidentPanel()
+ if(mountain.enabled)return selectPlace(item.k)
  const {k,kind}=item
  const target=sites[k]?.level||(siteFor[k]?19:26)
  selectPlace(k,!kind&&camera.zoom<target*.85)
@@ -108,7 +122,7 @@ function inspect(item){
 }
 function hover(x,y){
  const item=under(x,y),tip=$('bubble')
- canvas.style.cursor=item?'pointer':camera.zoom>1?'grab':'zoom-in'
+ canvas.style.cursor=item?'pointer':(mountain.enabled||camera.zoom>1)?'grab':'zoom-in'
  tip.style.display=item?'block':'none'
  if(!item)return
  const s=sim.places[item.k],p=sim.cfg.places[item.k]
@@ -132,10 +146,10 @@ function startDrag(moved=false){
  if(!touches.size){drag=null;return}
  if(touches.size===1){
   const [[x,y]]=touches.values()
-  drag={x,y,anchor:worldPoint(x,y),moved}
+  drag=mountain.enabled?{...mountainStart(x,y),moved}:{x,y,anchor:worldPoint(x,y),moved}
  }else{
   const {x,y,distance}=pinchMeasure()
-  drag={anchor:worldPoint(x,y),distance,zoom:camera.zoom,moved:true}
+  drag=mountain.enabled?{...mountainStart(x,y,distance),moved:true}:{anchor:worldPoint(x,y),distance,zoom:camera.zoom,moved:true}
  }
 }
 canvas.onpointerdown=e=>{
@@ -156,11 +170,13 @@ canvas.onpointermove=e=>{
  if(gesture)return
  if(touches.size>1){
   const m=pinchMeasure()
+  if(mountain.enabled)return moveMountain(drag,m.x,m.y,m.distance/drag.distance,true)
   setCamera(anchoredView(drag.anchor,m.x,m.y,drag.zoom*m.distance/drag.distance))
  }else{
   if(Math.hypot(x-drag.x,y-drag.y)>4)drag.moved=true
   if(drag.moved){
    canvas.style.cursor='grabbing'
+   if(mountain.enabled)return moveMountain(drag,x,y,1,e.shiftKey||mountain.mode==='pan')
    setCamera(anchoredView(drag.anchor,x,y,camera.zoom))
   }
  }
@@ -179,7 +195,8 @@ canvas.onpointerup=e=>{
  const item=under(x,y),now=performance.now()
  if(item){lastTap=null;inspect(item);return}
  if(lastTap&&now-lastTap.time<340&&Math.hypot(x-lastTap.x,y-lastTap.y)<30){
-  zoomBy(2,x,y);lastTap=null
+  if(mountain.enabled)mountainZoom(2,x,y);else zoomBy(2,x,y)
+  lastTap=null
  }else lastTap={time:now,x,y}
 }
 let wheelAim=null
@@ -190,6 +207,7 @@ canvas.addEventListener('wheel',e=>{
  const unit=e.deltaMode===1?16:e.deltaMode===2?viewport.height:1
  const amount=clamp(-e.deltaY*unit*(e.ctrlKey?.009:.0025),-.6,.6)
  if(!amount)return
+ if(mountain.enabled)return mountainZoom(Math.exp(amount),x,y)
  // A label is offset from its landmark. Aim the first zoom at the landmark.
  const now=performance.now()
  if(!wheelAim||now-wheelAim.time>320||Math.hypot(wheelAim.x-x,wheelAim.y-y)>6){
@@ -205,10 +223,11 @@ canvas.addEventListener('gesturestart',e=>{
  if(touches.size>1)return
  flight=null
  const [x,y]=pointer(e)
- gesture={anchor:worldPoint(x,y),zoom:camera.zoom}
+ gesture=mountain.enabled?mountainStart(x,y):{anchor:worldPoint(x,y),zoom:camera.zoom}
 },{passive:false})
 canvas.addEventListener('gesturechange',e=>{
  e.preventDefault()
+ if(gesture&&mountain.enabled)return moveMountain(gesture,...pointer(e),e.scale,true)
  if(gesture)setCamera(anchoredView(gesture.anchor,...pointer(e),gesture.zoom*e.scale))
 },{passive:false})
 canvas.addEventListener('gestureend',e=>{e.preventDefault();gesture=null;startDrag(true)},{passive:false})
@@ -227,6 +246,7 @@ document.addEventListener('keydown',e=>{
  if(e.target===canvas&&e.key.startsWith('Arrow')){
   const [dx,dy]={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
   e.preventDefault();flight=null
+  if(mountain.enabled)return moveMountain(mountainStart(viewport.x,viewport.y),viewport.x-80*dx,viewport.y-80*dy,1,true)
   const step=90/mapScale()
   setCamera(boundedView(camera.x+dx*step,camera.y+dy*step,camera.zoom))
   return
@@ -255,6 +275,7 @@ $('scenario').onchange=e=>{
  if(mode==='midday')showToast('Temple gate closes at 13:00 IST · advance 15 min to see the hold')
 }
 startLanguage()
+mountainControls()
 activeButtons();sideDraw();resize();draw()
 new ResizeObserver(resize).observe($('board'))
 setRun(true)

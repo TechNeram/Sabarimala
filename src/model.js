@@ -91,6 +91,50 @@ function incidentAt(run,type,k){
  return run.incidents.some(e=>e.type===type&&(e.where===k||e.where==='all')&&e.start<=run.t&&run.t<e.end)
 }
 
+// The four zones use separate hourly forecast series. Rain is an explicit
+// scenario input, frozen before running any comparisons or forecasts.
+const rainZones={
+ pamba:['pamba','ghat','neeli','appa','alt','up','swamy'],
+ temple:['sabari','mar','sara','hall','steps','temple','malik','prasad','chan'],
+ erum:['erum','perur','koyi','kala','azh','inchi','mukku','kari'],
+ sath:['sath','pul']
+}
+const zoneFor=Object.fromEntries(Object.entries(rainZones).flatMap(([z,keys])=>keys.map(k=>[k,z])))
+function rainRate(w,t,zone){
+ if(!w||t<w.start||t>=w.start+w.duration)return 0
+ if(w.type==='manual')return w.zone==='all'||w.zone===zone?w.rate:0
+ return w.values[zone][Math.floor((t-w.start+w.offset)/60)]
+}
+// Scenario assumptions, not a measured relationship for this pilgrimage.
+// 12 mm/h preserves the previous rain preset's 73% free walking pace.
+function rainFactor(rate){return 1-.45*rate/(rate+8)}
+function walkwayWeather(r,k){
+ const rate=rainRate(r.cfg.weather,r.t,zoneFor[k])
+ const incident=incidentAt(r,'rain',k)
+ const factor=Math.min(rainFactor(rate),incident ? .60 : 1)
+ return {rate,incident,factor,spacing:pitch*(1+.6*(1-factor))}
+}
+function validateRain(w){
+ const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
+ const validRate=v=>Number.isFinite(v)&&v>=0&&v<=500
+ if(w&&int(w.start,0,10080)&&int(w.duration,1,10080)){
+  const {type,start,duration}=w
+  if(type==='manual'&&validRate(w.rate)&&(w.zone==='all'||Object.keys(rainZones).includes(w.zone)))
+   return {type,start,duration,rate:w.rate,zone:w.zone}
+  if(type==='forecast'&&duration===1440&&int(w.offset,0,59)&&typeof w.date==='string'&&
+     /^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):00$/.test(w.date)&&Number.isFinite(Date.parse(w.date+'+05:30'))){
+   const values={}
+   for(const zone of Object.keys(rainZones)){
+    const series=w.values?.[zone]
+    if(!Array.isArray(series)||series.length!==25||!series.every(validRate))throw Error('Invalid hourly rain')
+    values[zone]=[...series]
+   }
+   return {type,start,duration,offset:w.offset,date:w.date,values}
+  }
+ }
+ throw Error('Invalid rainfall settings')
+}
+
 const service={
  wc:['Toilets','stalls',4,22],food:['Meal hall','seats',22,25],water:['Drinking water','outlets',1,32],
  aid:['Medical care','care places',21,0.45],rest:['Rest shelters','spaces',19,15],bath:['Bathing ghats','places',16,67],
@@ -119,11 +163,12 @@ function preset(mode='mandala'){
  const conf={mode,start:360,seed:42,demand:({quiet:36000,mandala:80000,surge:110000,rain:80000,cohort:0,empty:0})[mode]??80000,
  paths:Object.fromEntries(pathKeys.map(id=>[id,{metres:pathSize[id][0],lanes:pathSize[id][1]}])),altMinutes:4,
  profile:mode==='surge'?'rush':'waves',forest:4,sathram:2,buses:180,seats:50,layover:8,parking:12000,
- parkShare:74,carLoad:6,walking:mode==='rain'?73:100,stepSchedule:1,forestSchedule:1,
+ parkShare:74,carLoad:6,walking:100,stepSchedule:1,forestSchedule:1,
  hours:Object.fromEntries([...ids,'spot','darshan','meal'].map(k=>[k,''])),spotRate:30,spot:18,spotLimit:19000,booking:71000,seedPark:1,alt:0,forestClose:720,mix:[8,58,21,13],speeds:[81,100,90,69],spread:16,solo:48,team:12,pool:240,coordination:15,stairPenalty:72,places:{},services:{}}
  for(const [k,,next,minutes,limit,cap,area,services] of locations)
    conf.places[k]={release:5,hold:0,initial:mode==='cohort'&&k==='nil'?5000:Math.round(defaults[k]*factor),limit,minutes,cap,area,police:stationPosts[k],units:{...services}}
  for(let [k,[,,time,chance]] of Object.entries(service))conf.services[k]={time,chance}
+ if(mode==='rain')conf.weather={type:'manual',start:0,duration:10080,rate:12,zone:'all'}
  if(mode==='blockage'){
   conf.places.mar.initial=3100;conf.places.sabari.initial=1800;conf.places.appa.initial=1800
  }
@@ -432,13 +477,14 @@ class Simulation{
    // Alternate priority at the two-way merges when receiving space is scarce.
    const link=legs[order[this.t%2?order.length-1-index:index]]
    link.bins.fill(0);link.stops.fill(0);link.maxBin=0;link.stopped=0;link.queueM=0
-   link.wet=incidentAt(this,'rain',link.id)
+   const air=walkwayWeather(this,link.id)
+   link.wet=air.factor<1;link.factor=air.factor;link.spacing=air.spacing;link.mm=air.rate
    link.blocked=incidentAt(this,'block',link.id)
    if(!link.count)continue
    const st=this.places[link.from],dest=this.places[link.dest]
    const capacity=this.cfg.places[link.dest].cap
    const end=link.length,barrier=link.blocked?end*.5:end
-   const lanes=link.lanes,weather=link.wet?.60:1
+   const lanes=link.lanes,weather=link.factor
    for(let j=0;j<lanes.length;j++){
     const lane=lanes[(j+this.t)%lanes.length]
     let bound=end-.001,rear=end
@@ -454,14 +500,14 @@ class Simulation{
      }
      if(next>bound)next=bound
      if(next<start)next=start
-     p.prev=start;p.pos=next;bound=next-pitch
+     p.prev=start;p.pos=next;bound=next-link.spacing
      const stopped=next-start<.001
      if(stopped){p.wait++;link.delay++;rear=next}
      else p.walked+=(next-start)/speed
      p.stopped=stopped
      addToBin(link,next,stopped)
     }
-    if(rear<end)link.queueM=Math.min(end,Math.max(link.queueM,(rear<barrier?barrier:end)-rear+pitch))
+    if(rear<end)link.queueM=Math.min(end,Math.max(link.queueM,(rear<barrier?barrier:end)-rear+link.spacing))
     if(lane.i>256&&lane.i*2>lane.a.length){lane.a=lane.a.slice(lane.i);lane.i=0}
    }
    this.pathWait+=link.stopped
@@ -473,20 +519,20 @@ class Simulation{
  joinPath(p,link){
   const minutes=link.id==='alt'?this.cfg.altMinutes:this.cfg.places[link.from].minutes
   const speed=link.length/((100/this.cfg.walking)*minutes*p.walk*(1+Math.min(.22,p.walked/1600)))
-  const first=Math.min(link.length*(link.blocked?.5:1)-.001,speed*(link.wet?.6:1)*.88)
+  const first=Math.min(link.length*(link.blocked?.5:1)-.001,speed*link.factor*.88)
   const lanes=link.lanes
   let best=-1,score=-Infinity,pos=0
   for(let i=0;i<lanes.length;i++){
    const j=(i+link.rotation)%lanes.length,lane=lanes[j]
    const last=lane.a.length>lane.i?lane.a[lane.a.length-1]:null
-   const slot=last?Math.min(first,last.pos-pitch):first
+   const slot=last?Math.min(first,last.pos-link.spacing):first
    if(slot<0)continue
    const grade=slot-(last?Math.abs(speed-last.mpm)*.28:0)
    if(grade>score){score=grade;best=j;pos=slot}
   }
   if(best<0)return false
   p.lane=best;p.path=link.id;p.prev=0;p.pos=pos;p.mpm=speed;p.stopped=false
-  p.walked+=pos/(speed*(link.wet?.6:1))
+  p.walked+=pos/(speed*link.factor)
   link.lanes[best].a.push(p);link.rotation=(best+1)%lanes.length
   link.count++;link.entries++;addToBin(link,pos,false)
   return true

@@ -32,7 +32,7 @@ function stationGroups(k,visit){
   visit(kind,d.q,d.active)
  }
 }
-function positionInQueue(k,kind,rank,count,out=0,shift=0){
+function localQueuePoint(k,kind,rank,count,out=0,shift=0){
  const [x,y,w,d,z=0]=queuePlans[k][kind]
  const bays=(k==='mar'||k==='sara')&&kind==='gate'
  const cols=Math.max(1,Math.floor((bays?11:w)/1.1))
@@ -42,6 +42,10 @@ function positionInQueue(k,kind,rank,count,out=0,shift=0){
  const depth=Math.min(1.12,d/rows)
  const u=x+(bays?1+bay*14:0)+((local+out)%cols+.5)*(bays?11:w)/cols
  const v=y+Math.min(d-.15,(Math.floor(local/cols)+.5+shift/cols)*depth)
+ return [u,v,z]
+}
+function positionInQueue(k,...args){
+ const [u,v,z]=localQueuePoint(k,...args)
  const site=siteFor[k],s=site?sc/sites[site].level:camps[k].scale
  const [a,b]=site?[sites[site].x,sites[site].y]:xy[k]
  return [a+s*(cos(rotation)*u-sin(rotation)*v),b+s*(tilt*(sin(rotation)*u+cos(rotation)*v)-sqrt(1-tilt*tilt)*z),s]
@@ -197,6 +201,7 @@ function showTracker(phase){
 function centreTracker(){
  const p=sim.traces.get(focusTrace)
  if(!p)return
+ if(mountain.enabled)return mountainTarget(personPoint3D(p,1),36,p.path?pathStart(p.path):p.ride?.from||p.at)
  const [x,y]=personPoint(p,1)
  flyTo(x,y,Math.max(camera.zoom,24))
 }

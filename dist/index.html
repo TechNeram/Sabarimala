@@ -385,6 +385,112 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 @media(min-width:681px){#mobileLinks{display:none}}
 @media(max-height:490px){.dfoot,.dhead{position:static}}
 
+/* Camera and weather share the top edge of the map. The map can be much
+   narrower than the window when the list of places is open. */
+#board{container-type:inline-size}
+#mapTools,#terrainTools,#terrainBadge{position:absolute;z-index:1}
+#mapTools{display:flex;gap:9px;left:12px;top:12px}
+#terrainTools{right:12px;top:12px}
+.mapModes:not([hidden]),#weatherBtn{display:flex;align-items:stretch;padding:4px;border-radius:11px;border:1px solid #d4dfd9;background:#fff;box-shadow:0 2px 12px #0e352e33}
+.mapModes button,#weatherBtn{font-size:13px;font-weight:650;color:#21483d;line-height:1.2}
+.mapModes button{border:0;padding:7px 11px;min-height:32px;border-radius:7px}
+.mapModes .chosen{background:#085b4b;color:white}
+#trailView{border-left:1px solid #dee6e1;margin-left:3px;border-radius:0 7px 7px 0}
+#weatherBtn{gap:7px;padding:5px 11px;align-items:center}
+#weatherBtn:hover{background:#eff8f5}
+#weatherBtn b{color:#855210;background:#fff2ca;border-radius:6px;font-size:12px;font-weight:650;padding:4px 7px;font-variant-numeric:tabular-nums}
+#weatherBtn svg:first-child{color:#ac6d0c}
+#weatherBtn[data-rain=true] b{color:#155b80;background:#e1f2ff}
+#weatherBtn[data-rain=true] svg{color:#186390}
+#terrainBadge{top:61px;right:12px;border:1px solid #ffffff41;background:#103a35e8;color:white;padding:6px 10px;gap:7px;font-size:12px;font-weight:600;box-shadow:0 2px 7px #152e2730}
+#terrainBadge::before{content:"ⓘ";font-size:14px}
+#terrainBadge:hover{background:#08483b}
+#terrainBadge[hidden],#terrainTools[hidden]{display:none}
+#tracked:not([hidden]){top:63px;left:12px;max-width:calc(100% - 217px);z-index:2}
+#trackingName{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#msg{pointer-events:none}
+#scaleValue{white-space:nowrap;min-width:45px;width:auto;padding:0 4px}
+@container (max-width:710px){
+ #mapTools{left:7px;top:7px;gap:5px}
+ #terrainTools{top:7px;right:7px}
+ #terrainBadge{right:7px;top:53px;font-size:11px;padding:5px 8px}
+ .mapModes button,#weatherBtn{font-size:12px;padding:6px 8px}
+ #weatherBtn{gap:4px}
+ .mapModes:not([hidden]),#weatherBtn{border-radius:9px}
+ #weatherBtn b{padding:4px 5px}
+ #tracked:not([hidden]){top:95px;left:7px;max-width:calc(100% - 14px)}
+}
+@container (max-width:540px){
+ #terrainTools{top:55px;left:7px;right:auto}
+ #terrainBadge{top:11px}
+ #mapTools:has(+ #terrainTools:not([hidden])) #weatherBtn span{display:none}
+ #mapTools:has(+ #terrainTools:not([hidden])) #weatherBtn{padding:5px}
+ .mapModes button{min-width:36px;min-height:31px;padding:5px 7px}
+ #weatherBtn{min-height:41px}
+ #tracked:not([hidden]){top:101px}
+ #locator{width:86px;height:63px;top:8px;right:7px}
+}
+@container (max-width:410px){
+ #terrainBadge{top:59px;max-width:43%;white-space:normal;text-align:right;padding:4px 6px;line-height:1.25}
+ #weatherBtn svg:last-child{display:none}
+ #mapTools:has(+ #terrainTools:not([hidden])) #weatherBtn span{display:inline}
+ #weatherBtn{padding:4px 7px}
+ .mapModes button{font-size:11px}
+}
+@container (max-width:360px){
+ #weatherBtn span,#mapTools:has(+ #terrainTools:not([hidden])) #weatherBtn span{display:none}
+ .mapModes button{padding:5px}
+ #map3D svg{display:none}
+ #terrainBadge{font-size:10px;max-width:39%}
+ #terrainBadge:before{display:none}
+}
+
+/* Rainfall controls and the four hourly series. */
+.wxMetrics,.wxFields{display:grid;gap:10px}
+.wxMetrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 8px}
+.wxMetrics article{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;border:1px solid #d5e4ea;border-radius:12px;padding:13px;background:#f4f9fb;color:#23546b;font-variant-numeric:tabular-nums}
+.wxMetrics small{font-weight:600;color:#356073;margin-bottom:auto;line-height:1.3}
+.wxMetrics b{margin-top:8px;font-size:clamp(17px,2vw,22px);color:#184e67}
+.wxMetrics span,.wxMetrics strong{font-size:12px;line-height:1.5}
+.wxMetrics strong{color:#8d4516}
+.wxEdit{border-radius:12px;padding:15px;background:#f1f5f2;margin:16px 0}
+.wxEdit .row{justify-content:space-between;flex-wrap:wrap}
+.wxEdit h3{margin:0}
+.wxPresets{display:flex;gap:5px}
+.wxPresets button{font-size:13px;padding:7px 11px}
+.wxPresets button[aria-pressed=true]{background:#175d70;border-color:#175d70;color:white}
+.wxFields{grid-template-columns:.8fr 1.6fr .95fr;margin:14px 0 12px;align-items:end}
+.wxFields label{min-width:0}
+.wxFields input,.wxFields select{width:100%;height:42px}
+#wxEffect{font-size:14px;color:#265446}
+.wxSource{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-top:16px}
+.wxSource p{margin:4px 0 0}
+#weatherData:not(:empty){margin:16px 0}
+.wxGraph{display:grid;grid-template-columns:minmax(124px,27%) 1fr;align-items:center;gap:14px;margin:9px 0}
+.wxGraph>div{display:flex;gap:3px;align-items:end;height:37px;border-bottom:1px solid #c6d8e0;background:linear-gradient(to bottom,transparent 50%,#f3f8fb 50%)}
+.wxGraph i{flex:1;min-width:1px;border-radius:3px 3px 0 0}
+#weatherData summary{cursor:pointer;font-weight:600;margin:14px 0;color:var(--g);font-size:14px}
+@media(max-width:710px){
+ .wxMetrics{grid-template-columns:1fr 1fr;gap:6px}
+ .wxMetrics article,.wxEdit{padding:10px}
+ .wxFields{grid-template-columns:1fr 1fr}
+ .wxFields label:nth-child(2){grid-column:1/-1;grid-row:2}
+ .wxSource{flex-wrap:wrap;gap:10px}
+ .wxPresets{width:100%;gap:3px}
+ .wxPresets button{padding:8px 3px;min-width:0;flex:1;white-space:normal;font-size:12px}
+ .wxGraph{grid-template-columns:100px 1fr;gap:8px}
+ .wxGraph>div{gap:1px}
+}
+.altProfiles{background:#f4f8f6;border:1px solid #d4e5dc;border-radius:12px;padding:14px}
+.altProfiles label,.altitudePanel .row{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.altitudePanel .row{margin-top:16px;font-size:14px}
+.altGraph{margin:10px 0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch}
+.altGraph>div{display:flex;flex-direction:column;justify-content:space-between;padding:3px}
+.altGraph svg{width:100%;align-self:center}
+.altStops{display:flex;gap:6px;flex-wrap:wrap}
+.altStops button{padding:6px 8px;font-size:12px}
+.altStops b{color:#09705b;font-weight:600}
+
 </style>
 <header>
 <div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small>Simulation · Estimates only</small></div></div>
@@ -413,6 +519,15 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 <section id="desk">
 <div class="stats" id="meters"></div>
 <div id="board"><canvas tabindex="0" id="scene" aria-label="Full route. Scroll or pinch to zoom, drag to pan. Use plus, minus, arrows and 0 for the whole route. First select a stop in the list to inspect its details."></canvas>
+<div id="mapTools">
+ <div class="mapModes" role="group" aria-label="Map view"><button id="mapPlan" data-do="planMode" title="Route map">2D</button><button id="map3D" data-do="reliefMode" title="Explore 3D terrain"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5ZM2 5.5 10 10 18 5.5M10 10V19"/></svg>3D</button></div>
+ <button id="weatherBtn" data-do="weather"></button>
+</div>
+<div id="terrainTools" class="mapModes" role="group" aria-label="3D camera" hidden>
+ <button id="orbitMode" data-do="orbitMode" title="Drag to rotate and tilt">Orbit</button><button id="panMode" data-do="panMode" title="Drag to move">Pan</button>
+ <button id="trailView" data-do="ascentView" title="Pamba to Sannidhanam">Ascent</button>
+</div>
+<button id="terrainBadge" data-do="terrainInfo" hidden></button>
 <div id="tracked" hidden><button data-do="centreTrace" aria-label="Centre on pilgrim">◎</button><button id="trackingName" data-do="retrace"></button><button data-do="stopTrace" aria-label="Stop following">✕</button></div><div id="bubble"></div><div id="msg" role="status"></div>
 <canvas id="locator" width="364" height="266" title="Click or drag to move around the full route" aria-label="Route overview" hidden></canvas>
 <div class="tools" id="layers"></div><div id="zoom"></div>
@@ -443,6 +558,12 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 <h3>Reported figures and experiments</h3>
 <p>History uses four daily darshan counts from the Kerala government. Each date links to a bulletin. The counts scale the assumed arrival pattern. They do not reproduce actual queues. Queue updates shows separate waiting times from the <a href="https://sabariportaldcpta.in/" target="_blank" rel="noopener noreferrer">Pathanamthitta district portal</a> when available. Automatic checks use a public snapshot from GitHub. A recent check can still contain old readings.</p>
 <p>Staffing compares limited hypothetical changes on separate copies of the same run. It cannot determine how many officers are required for public safety.</p>
+<h3>Rainfall and walking pace</h3>
+<p>Weather lets you apply a rain rate to the whole walking network or one of four areas. The speed multiplier is 1 − 0.45r / (r + 8), with r in mm/h. At 12 mm/h, a walker moves at 73% of their dry pace and aims for about 0.87 m of separation. The model never pushes an existing queue backwards to open gaps. Buses retain their scenario travel times. These are experimental assumptions without local calibration.</p>
+<p>Get forecast sends the coordinates of four fixed landmarks to <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. The browser combines hourly rain and showers into a 24-hour scenario, starting at the next occurrence of the displayed time in IST. Weather data is available under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. A weather forecast does not measure crowding. Compare 1 hour runs two copies of the current simulation. The dry copy excludes weather and heavy rain incidents.</p>
+<h3>3D terrain and elevation</h3>
+<p>Select 3D and drag to rotate and tilt the view. Choose Pan to move around. Select the height badge to compare route profiles. The offline terrain uses approximate ridge and valley heights informed by the <a href="https://ntca.gov.in/assets/uploads/Reports/sabarimala/Vol2_Mod3_Landscape_module.pdf#page=14" target="_blank" rel="noopener noreferrer">Sabarimala landscape study</a>. Fine terrain, building outlines and heights, trail bends and tree cover are illustrative. Landmarks use selected <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> coordinates and estimated locations.</p>
+<p>The public site requests six <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen terrain tiles on AWS</a> when you first select 3D. Local copies use the built-in profile until you choose Load terrain. SRTM data courtesy of the U.S. Geological Survey. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">terrain data credits</a>. Ground is levelled at the sites. The profiles trace the displayed scene using the model's walking distances. Use the model only for experiments.</p>
 <h2>Simulate my pilgrimage</h2>
 <p>Choose a starting place on the approach to Sannidhanam, the time you reach it in IST, your age and a walking speed. An earlier time means the next day. At 100%, the model uses the typical pace configured for your age group. This is one simulated journey. It assumes admission is already arranged and excludes travel to the starting place.</p>
 <p>The trial copies the current queues, holds and incidents. It adds one person who seeks darshan and returns through Pamba to Nilakkal. New background arrivals stop after the first 24 hours of the scenario. Select any stop to see individual queues, services and the next walk or ride. Path occupancy samples the sections you travel through. Return durations start when darshan service ends. Closing the dialog resumes the original run if it was playing before.</p>
@@ -457,7 +578,7 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 <p>The model divides every walking path into at least four equal sections, each at most 30 m long. The section area equals its length times the number of lines times 0.8 m. At stops with facilities, 38% of the configured area is assigned to facility queues and users. Laha and Nilakkal also allocate 17% to booking. The remaining area is assigned to the departure queue. These shares and path dimensions are assumptions. The local flag compares people in a zone with that zone’s proportional share of the holding limit.</p>
 <p>Waiting in the top bar includes queues at stops and people stationary on a path or in a broken-down vehicle. Those delayed in transit also count in In transit. These indicators overlap. Results shows the population balance without double counting. The time chart separates at-stop queues from all travellers. The section export includes the current local density, the number stopped and cumulative delay for each path.</p>
 <h3>Incident experiments</h3>
-<p>Incidents can start immediately or later. Rain reduces walking speeds to 60% on the selected path or the whole network. A medical response halves a gate’s release rate. A path obstruction stops crossing at the midpoint. A breakdown holds the first available vehicle on a road segment and removes one shuttle from the fleet for a shuttle fault. A gate closure blocks new departures. These are illustrative effects. Restart clears manually added events.</p>
+<p>Incidents can start immediately or later. A heavy rain incident reduces walking speeds to 60% on the selected path or the whole network. If a weather profile overlaps, only the stronger slowdown applies. A medical response halves a gate’s release rate. A path obstruction stops crossing at the midpoint. A breakdown holds the first available vehicle on a road segment and removes one shuttle from the fleet for a shuttle fault. A gate closure blocks new departures. These are illustrative effects. Restart clears manually added events.</p>
 <h3>Testing a closure</h3>
 <p>Choose Midday closure. The clock starts at 12:45 IST. Open Forecast, select the 18 holy steps and advance in 15-minute increments. The 13:00 closure stops new releases. When the waiting area fills, Nadapanthal begins holding people. The 15:00 opening allows releases to resume. The starting counts in this experiment are hypothetical.</p>
 <h3>Crowd alerts</h3>
@@ -593,6 +714,50 @@ function incidentAt(run,type,k){
  return run.incidents.some(e=>e.type===type&&(e.where===k||e.where==='all')&&e.start<=run.t&&run.t<e.end)
 }
 
+// The four zones use separate hourly forecast series. Rain is an explicit
+// scenario input, frozen before running any comparisons or forecasts.
+const rainZones={
+ pamba:['pamba','ghat','neeli','appa','alt','up','swamy'],
+ temple:['sabari','mar','sara','hall','steps','temple','malik','prasad','chan'],
+ erum:['erum','perur','koyi','kala','azh','inchi','mukku','kari'],
+ sath:['sath','pul']
+}
+const zoneFor=Object.fromEntries(Object.entries(rainZones).flatMap(([z,keys])=>keys.map(k=>[k,z])))
+function rainRate(w,t,zone){
+ if(!w||t<w.start||t>=w.start+w.duration)return 0
+ if(w.type==='manual')return w.zone==='all'||w.zone===zone?w.rate:0
+ return w.values[zone][Math.floor((t-w.start+w.offset)/60)]
+}
+// Scenario assumptions, not a measured relationship for this pilgrimage.
+// 12 mm/h preserves the previous rain preset's 73% free walking pace.
+function rainFactor(rate){return 1-.45*rate/(rate+8)}
+function walkwayWeather(r,k){
+ const rate=rainRate(r.cfg.weather,r.t,zoneFor[k])
+ const incident=incidentAt(r,'rain',k)
+ const factor=Math.min(rainFactor(rate),incident ? .60 : 1)
+ return {rate,incident,factor,spacing:pitch*(1+.6*(1-factor))}
+}
+function validateRain(w){
+ const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
+ const validRate=v=>Number.isFinite(v)&&v>=0&&v<=500
+ if(w&&int(w.start,0,10080)&&int(w.duration,1,10080)){
+  const {type,start,duration}=w
+  if(type==='manual'&&validRate(w.rate)&&(w.zone==='all'||Object.keys(rainZones).includes(w.zone)))
+   return {type,start,duration,rate:w.rate,zone:w.zone}
+  if(type==='forecast'&&duration===1440&&int(w.offset,0,59)&&typeof w.date==='string'&&
+     /^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):00$/.test(w.date)&&Number.isFinite(Date.parse(w.date+'+05:30'))){
+   const values={}
+   for(const zone of Object.keys(rainZones)){
+    const series=w.values?.[zone]
+    if(!Array.isArray(series)||series.length!==25||!series.every(validRate))throw Error('Invalid hourly rain')
+    values[zone]=[...series]
+   }
+   return {type,start,duration,offset:w.offset,date:w.date,values}
+  }
+ }
+ throw Error('Invalid rainfall settings')
+}
+
 const service={
  wc:['Toilets','stalls',4,22],food:['Meal hall','seats',22,25],water:['Drinking water','outlets',1,32],
  aid:['Medical care','care places',21,0.45],rest:['Rest shelters','spaces',19,15],bath:['Bathing ghats','places',16,67],
@@ -621,11 +786,12 @@ function preset(mode='mandala'){
  const conf={mode,start:360,seed:42,demand:({quiet:36000,mandala:80000,surge:110000,rain:80000,cohort:0,empty:0})[mode]??80000,
  paths:Object.fromEntries(pathKeys.map(id=>[id,{metres:pathSize[id][0],lanes:pathSize[id][1]}])),altMinutes:4,
  profile:mode==='surge'?'rush':'waves',forest:4,sathram:2,buses:180,seats:50,layover:8,parking:12000,
- parkShare:74,carLoad:6,walking:mode==='rain'?73:100,stepSchedule:1,forestSchedule:1,
+ parkShare:74,carLoad:6,walking:100,stepSchedule:1,forestSchedule:1,
  hours:Object.fromEntries([...ids,'spot','darshan','meal'].map(k=>[k,''])),spotRate:30,spot:18,spotLimit:19000,booking:71000,seedPark:1,alt:0,forestClose:720,mix:[8,58,21,13],speeds:[81,100,90,69],spread:16,solo:48,team:12,pool:240,coordination:15,stairPenalty:72,places:{},services:{}}
  for(const [k,,next,minutes,limit,cap,area,services] of locations)
    conf.places[k]={release:5,hold:0,initial:mode==='cohort'&&k==='nil'?5000:Math.round(defaults[k]*factor),limit,minutes,cap,area,police:stationPosts[k],units:{...services}}
  for(let [k,[,,time,chance]] of Object.entries(service))conf.services[k]={time,chance}
+ if(mode==='rain')conf.weather={type:'manual',start:0,duration:10080,rate:12,zone:'all'}
  if(mode==='blockage'){
   conf.places.mar.initial=3100;conf.places.sabari.initial=1800;conf.places.appa.initial=1800
  }
@@ -934,13 +1100,14 @@ class Simulation{
    // Alternate priority at the two-way merges when receiving space is scarce.
    const link=legs[order[this.t%2?order.length-1-index:index]]
    link.bins.fill(0);link.stops.fill(0);link.maxBin=0;link.stopped=0;link.queueM=0
-   link.wet=incidentAt(this,'rain',link.id)
+   const air=walkwayWeather(this,link.id)
+   link.wet=air.factor<1;link.factor=air.factor;link.spacing=air.spacing;link.mm=air.rate
    link.blocked=incidentAt(this,'block',link.id)
    if(!link.count)continue
    const st=this.places[link.from],dest=this.places[link.dest]
    const capacity=this.cfg.places[link.dest].cap
    const end=link.length,barrier=link.blocked?end*.5:end
-   const lanes=link.lanes,weather=link.wet?.60:1
+   const lanes=link.lanes,weather=link.factor
    for(let j=0;j<lanes.length;j++){
     const lane=lanes[(j+this.t)%lanes.length]
     let bound=end-.001,rear=end
@@ -956,14 +1123,14 @@ class Simulation{
      }
      if(next>bound)next=bound
      if(next<start)next=start
-     p.prev=start;p.pos=next;bound=next-pitch
+     p.prev=start;p.pos=next;bound=next-link.spacing
      const stopped=next-start<.001
      if(stopped){p.wait++;link.delay++;rear=next}
      else p.walked+=(next-start)/speed
      p.stopped=stopped
      addToBin(link,next,stopped)
     }
-    if(rear<end)link.queueM=Math.min(end,Math.max(link.queueM,(rear<barrier?barrier:end)-rear+pitch))
+    if(rear<end)link.queueM=Math.min(end,Math.max(link.queueM,(rear<barrier?barrier:end)-rear+link.spacing))
     if(lane.i>256&&lane.i*2>lane.a.length){lane.a=lane.a.slice(lane.i);lane.i=0}
    }
    this.pathWait+=link.stopped
@@ -975,20 +1142,20 @@ class Simulation{
  joinPath(p,link){
   const minutes=link.id==='alt'?this.cfg.altMinutes:this.cfg.places[link.from].minutes
   const speed=link.length/((100/this.cfg.walking)*minutes*p.walk*(1+Math.min(.22,p.walked/1600)))
-  const first=Math.min(link.length*(link.blocked?.5:1)-.001,speed*(link.wet?.6:1)*.88)
+  const first=Math.min(link.length*(link.blocked?.5:1)-.001,speed*link.factor*.88)
   const lanes=link.lanes
   let best=-1,score=-Infinity,pos=0
   for(let i=0;i<lanes.length;i++){
    const j=(i+link.rotation)%lanes.length,lane=lanes[j]
    const last=lane.a.length>lane.i?lane.a[lane.a.length-1]:null
-   const slot=last?Math.min(first,last.pos-pitch):first
+   const slot=last?Math.min(first,last.pos-link.spacing):first
    if(slot<0)continue
    const grade=slot-(last?Math.abs(speed-last.mpm)*.28:0)
    if(grade>score){score=grade;best=j;pos=slot}
   }
   if(best<0)return false
   p.lane=best;p.path=link.id;p.prev=0;p.pos=pos;p.mpm=speed;p.stopped=false
-  p.walked+=pos/(speed*(link.wet?.6:1))
+  p.walked+=pos/(speed*link.factor)
   link.lanes[best].a.push(p);link.rotation=(best+1)%lanes.length
   link.count++;link.entries++;addToBin(link,pos,false)
   return true
@@ -1514,7 +1681,7 @@ const malayalam={
  'Compare up to four arrivals':'നാല് സമയം വരെ താരതമ്യം ചെയ്യാം','30 min apart':'30 മിനിറ്റ് ഇടവേള','1 hour apart':'ഒരു മണിക്കൂർ ഇടവേള',
  '2 hours apart':'രണ്ട് മണിക്കൂർ ഇടവേള','Compare times':'സമയം താരതമ്യം ചെയ്യുക','Run my journey':'യാത്ര തുടങ്ങുക',
  'You join as one booked pilgrim. All routes return through Pamba to Nilakkal. The main simulation stays paused. New crowds enter only during the scenario’s first 24 hours.':'ബുക്കിങ് ഉള്ള ഒരു തീർഥാടകനായാണ് യാത്ര. എല്ലാ വഴികളിലും പമ്പ വഴി നിലയ്ക്കലിലേക്ക് മടക്കം. ഈ സമയത്ത് പ്രധാന സിമുലേഷൻ നിർത്തിവയ്ക്കും. ആദ്യ 24 മണിക്കൂറിൽ മാത്രമാണ് പുതിയ ആളുകൾ എത്തുക.',
- 'Simulation only · No live data. These estimates depend on the scenario and have not been validated for real travel.':'സിമുലേഷൻ മാത്രം. തത്സമയ വിവരങ്ങൾ ഉപയോഗിക്കുന്നില്ല. യഥാർഥ യാത്രയ്ക്കായി ഈ കണക്കുകൾ സ്ഥിരീകരിച്ചിട്ടില്ല.',
+ 'Simulation only · No live crowd data. These estimates depend on the scenario and have not been validated for real travel.':'സിമുലേഷൻ മാത്രം. തത്സമയ തിരക്ക് വിവരങ്ങൾ ഉപയോഗിക്കുന്നില്ല. യഥാർഥ യാത്രയ്ക്കായി ഈ കണക്കുകൾ സ്ഥിരീകരിച്ചിട്ടില്ല.',
  'Simulating your pilgrimage':'യാത്ര കണക്കാക്കുന്നു','Simulating journey':'യാത്ര കണക്കാക്കുന്നു','Preparing the crowd…':'ആളുകളെ ഒരുക്കുന്നു…',
  'Advancing to your arrival…':'നിങ്ങൾ എത്തുന്ന സമയത്തേക്ക് നീങ്ങുന്നു…','Cancel calculation':'കണക്കുകൂട്ടൽ നിർത്തുക',
  'Your simulated journey':'നിങ്ങളുടെ സിമുലേഷൻ ഫലം','Moving':'യാത്രയിൽ','Queues':'ക്യൂവിൽ','Stopped in transit':'വഴിയിലെ തടസ്സം',
@@ -1607,7 +1774,7 @@ const malayalam={
 const mlPhrases={
  "Defaults use the 2026–27 Mandala season. Forest times refer to entry checkpoints. Darshan follows the temple gate unless overridden. Refer to Sources & limits for timing references and assumptions.":"സാധാരണ സമയം 2026–27 മണ്ഡലകാലത്തേതാണ്. വനപാതയിലെ സമയം പ്രവേശന കവാടത്തിനുള്ളതാണ്. വേറെ സമയം നൽകാത്തപ്പോൾ ദർശനത്തിന് ക്ഷേത്ര കവാടത്തിന്റെ സമയം ബാധകമാണ്. അവലംബങ്ങൾക്ക് സ്രോതസ്സുകൾ നോക്കുക.",
  "At the steps slower walkers consume more of each minute’s capacity. A full team halves the extra effort in this model. Set slowdown to zero to test a fixed rate.":"ഈ മാതൃകയിൽ സാവധാനം നടക്കുന്നവർക്ക് പടിയിൽ കൂടുതൽ സമയം വേണ്ടിവരും. മുഴുവൻ സഹായസംഘവും ഉണ്ടെങ്കിൽ അധിക സമയം പകുതിയാകും. നിശ്ചിത നിരക്ക് പരീക്ഷിക്കാൻ വേഗക്കുറവ് പൂജ്യമാക്കുക.",
- "Edit the walking distance and number of parallel lines on each route. Every line uses 0.8 m of width and 0.75 m between walkers. These test values include the approaches to each gate. New dimensions require a restart.":"ഓരോ വഴിയുടെയും ദൂരവും വരികളുടെ എണ്ണവും മാറ്റാം. ഒരു വരിക്ക് 0.8 മീറ്റർ വീതിയും ആളുകൾക്കിടയിൽ 0.75 മീറ്റർ അകലവും കണക്കാക്കുന്നു. കവാടത്തിലേക്കുള്ള വഴിയും ഇതിൽ ഉൾപ്പെടും. മാറ്റിയാൽ സിമുലേഷൻ വീണ്ടും തുടങ്ങണം.",
+ "Edit the walking distance and number of parallel lines on each route. Every line uses 0.8 m of width and 0.75 m between walkers in dry conditions. These test values include the approaches to each gate. New dimensions require a restart.":"ഓരോ വഴിയുടെയും ദൂരവും വരികളുടെ എണ്ണവും മാറ്റാം. ഒരു വരിക്ക് 0.8 മീറ്റർ വീതിയും മഴയില്ലാത്തപ്പോൾ ആളുകൾക്കിടയിൽ 0.75 മീറ്റർ അകലവും കണക്കാക്കുന്നു. കവാടത്തിലേക്കുള്ള വഴിയും ഇതിൽ ഉൾപ്പെടും. മാറ്റിയാൽ സിമുലേഷൻ വീണ്ടും തുടങ്ങണം.",
  "The line from the steps to Sannidhanam includes the upper court. The stair gate has a separate throughput setting. To test the optional uphill route, set a share in Arrivals.":"പടി മുതൽ സന്നിധാനം വരെയുള്ള ദൂരത്തിൽ മുകളിലെ മുറ്റവും ഉൾപ്പെടും. പടിയിലെ നിരക്ക് പ്രത്യേകം ക്രമീകരിക്കാം. മറ്റൊരു കയറ്റം പരീക്ഷിക്കാൻ വരവ് വിഭാഗത്തിൽ അതിന്റെ വിഹിതം നൽകുക.",
  "Spaces are reserved on release from the road. New groups wait if parking is full. A space is freed when its last passenger departs. Existing groups at Nilakkal can be seeded with cars up to the parking limit. Other initial groups arrive without vehicles.":"വാഹനം പുറപ്പെടുമ്പോൾ പാർക്കിങ്ങിന് ഇടം മാറ്റിവയ്ക്കും. സ്ഥലം നിറഞ്ഞാൽ പുതിയ സംഘം കാത്തിരിക്കും. അവസാന യാത്രക്കാരനും മടങ്ങുമ്പോൾ ആ സ്ഥലം ലഭ്യമാകും. നിലയ്ക്കലിലെ ആദ്യ സംഘത്തിന് മാത്രമേ പാർക്കിങ് പരിധി വരെ വാഹനങ്ങൾ ചേർക്കാനാകൂ.",
  "Service chances are modified for short water and toilet stops, age-related pace, fatigue and meal times. Sannidhanam’s 1,125 toilets are split between the queue hall and the wider precinct near Malikappuram.":"വെള്ളം, ശൗചാലയം, പ്രായം, ക്ഷീണം, ഭക്ഷണ സമയം എന്നിവയ്ക്കനുസരിച്ച് സേവനത്തിന്റെ ആവശ്യം മാറും. സന്നിധാനത്തെ 1,125 ശൗചാലയങ്ങൾ ക്യൂ ഹാളിനും മാളികപ്പുറത്തിനടുത്തുള്ള പരിസരത്തിനുമായി വിഭജിച്ചിരിക്കുന്നു.",
@@ -1647,7 +1814,7 @@ const mlPhrases={
  "Groups":"സംഘങ്ങൾ",
  "Riders":"യാത്രക്കാർ",
  "Delayed":"വൈകിയവർ",
- "Estimated lengths and line counts are adjustable. Spacing is a fixed assumption. Waiting at stops appears separately in the forecast.":"നീളവും വരികളുടെ എണ്ണവും മാറ്റാം. ആളുകൾക്കിടയിലെ അകലം സ്ഥിരമാണ്. സ്ഥലങ്ങളിലെ കാത്തിരിപ്പ് പ്രവചനത്തിൽ പ്രത്യേകം കാണിക്കുന്നു.",
+ "Estimated lengths and line counts are adjustable. Rain increases the target spacing. Waiting at stops appears separately in the forecast.":"നീളവും വരികളുടെ എണ്ണവും മാറ്റാം. മഴയിൽ ആളുകൾക്കിടയിലെ അകലം കൂടും. സ്ഥലങ്ങളിലെ കാത്തിരിപ്പ് പ്രവചനത്തിൽ പ്രത്യേകം കാണിക്കുന്നു.",
  "Edit paths":"വഴികൾ മാറ്റുക",
  "Place an additional group at a stop in the current run. They enter its facility queues immediately. This is separate from future arrivals.":"നിലവിലെ സിമുലേഷനിലെ ഒരു സ്ഥലത്തേക്ക് കൂടുതൽ ആളുകളെ ചേർക്കുക. അവർ ഉടൻ തന്നെ അവിടത്തെ ക്യൂവിൽ ചേരും. പിന്നീട് എത്തുന്നവരുടെ എണ്ണത്തെ ഇത് ബാധിക്കില്ല.",
  "Tracked pilgrim":"പിന്തുടരുന്ന തീർഥാടകൻ",
@@ -1840,7 +2007,7 @@ function switchLanguage(){
  language=tr('ml','en')
  try{localStorage.setItem('sabarimala-language',language)}catch{}
  applyLanguage()
- invalidate();refresh();resize();draw()
+ mountainControls();activeButtons();invalidate();refresh();resize();draw()
 }
 function sourceNotes(){
  const reference=$('references').innerHTML
@@ -1860,25 +2027,28 @@ function sourceNotes(){
 const W=1560,H=960,L=348,topH=76
 let cx=951,cy=457,sc=3.07,rotation=.54,tilt=.65
 const cos=Math.cos,sin=Math.sin,sqrt=Math.sqrt,abs=Math.abs
+let meshBuilder=null
 let ctx,seed=13,routeOn=true,peopleOn=true,labelsOn=true
 function rnd(){ seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296 }
 function move(x,y,z=0){return [cx+sc*(cos(rotation)*x-sin(rotation)*y),cy+sc*(tilt*(sin(rotation)*x+cos(rotation)*y)-sqrt(1-tilt*tilt)*z)]}
 function poly(p,c,stroke,w=1,close=true){ctx.beginPath();for(let i=0;i<p.length;i++)ctx[i?'lineTo':'moveTo'](...p[i]);if(close)ctx.closePath();if(c){ctx.fillStyle=c;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}}
 function line(p,c,w=1){poly(p,null,c,w,false)}
-function dot(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
-function oval(x,y,a,b,c,r=0){ctx.beginPath();ctx.ellipse(x,y,a,b,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
-function P(p,c,stroke,w){poly(p.map(v=>move(...v)),c,stroke,w)}
-function Q(p,c,w){line(p.map(v=>move(...v)),c,w*sc)}
+function dot(x,y,r,c){if(meshBuilder)return;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function oval(x,y,a,b,c,r=0){if(meshBuilder)return;ctx.beginPath();ctx.ellipse(x,y,a,b,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function P(p,c,stroke,w){if(meshBuilder)return meshBuilder.polygon(p,c);poly(p.map(v=>move(...v)),c,stroke,w)}
+function Q(p,c,w){if(meshBuilder)return meshBuilder.line(p,c,w);line(p.map(v=>move(...v)),c,w*sc)}
 function block(x,y,w,d,z=0){return [[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]]}
 function plane(x,y,w,d,z,c){P(block(x,y,w,d,z),c)}
 function fade(c,n){return '#'+[1,3,5].map(i=>('0'+Math.min(255,Math.max(0,Math.round(parseInt(c.slice(i,i+2),16)*n))).toString(16)).slice(-2)).join('')}
 function box(x,y,w,d,h,c,b=0){
+ if(meshBuilder)return meshBuilder.box(x,y,w,d,h,c,b)
  const k=b+h
  P([[x,y+d,b],[x+w,y+d,b],[x+w,y+d,k],[x,y+d,k]],fade(c,.88),'#42321b22',.14*sc)
  P([[x+w,y,b],[x+w,y+d,b],[x+w,y+d,k],[x+w,y,k]],fade(c,.65),'#42321b30',.14*sc)
  plane(x,y,w,d,k,c)
 }
 function cast(x,y,w,d,h,z=0){
+ if(meshBuilder){meshBuilder.polygon([[x,y,z],[x+w,y,z],[x+w+h*.65,y+h*.42,z],[x+w+h*.65,y+d+h*.42,z],[x+h*.65,y+d+h*.42,z],[x,y+d,z]],'#928e78',.045);return}
  P([[x,y,z],[x+w,y,z],[x+w+h*.86,y+h*.27,z],[x+w+h*.86,y+d+h*.27,z],[x+h*.86,y+d+h*.27,z],[x,y+d,z]],'#16271f40')
 }
 function strip(ps,width,c){Q(ps,c,width)}
@@ -1911,6 +2081,10 @@ function hall(x,y,w,d,h,c='#b45f40',base=0,flat=false){
  for(let z=base+1;z<base+h-1.7;z+=4.5){
   for(let a=x+1;a<x+w-1.5;a+=3.15)P([[a,y+d,z],[a+1.45,y+d,z],[a+1.45,y+d,z+2.2],[a,y+d,z+2.2]],'#47524e')
   for(let a=y+1;a<y+d-1.5;a+=3.15)P([[x+w,a,z],[x+w,a+1.53,z],[x+w,a+1.53,z+2.13],[x+w,a,z+2.13]],'#293b38')
+  if(meshBuilder){
+   for(let a=x+1;a<x+w-1.5;a+=3.15)P([[a,y,z],[a+1.45,y,z],[a+1.45,y,z+2.2],[a,y,z+2.2]],'#485653')
+   for(let a=y+1;a<y+d-1.5;a+=3.15)P([[x,a,z],[x,a+1.53,z],[x,a+1.53,z+2.13],[x,a,z+2.13]],'#364d47')
+  }
   if(z+4<base+h)box(x-.3,y-.3,w+.6,d+.6,.38,'#e4d7c5',z+3.26)
  }
  if(flat){box(x-.4,y-.4,w+.8,d+.8,.65,'#c4c0b0',h+base);box(x+1,y+1,w*.28,d*.3,2.2,'#f4ead5',h+base+.65);box(x+w*.6,y+d*.6,2,2,1.4,'#5f7071',h+base+.65)}
@@ -2118,6 +2292,8 @@ function pilgrim(x,y,s,index,phase=0){
 
 const ink='#132e2a', green='#05644f', muted='#576961',rule='#e2e8e4',white='#ffffff',gold='#e87b10',sea='#018f89'
 const icons={
+ rainCloud:'M6 15a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 18 8a3.5 3.5 0 1 1 .5 7H18M8 14l-2 5m7-5-3 8m8-8-2 5',
+ sunlight:'M16.5 12a4.5 4.5 0 1 0-9 0 4.5 4.5 0 1 0 9 0M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1',
  arrow:'M4 12h16m-6-6 6 6-6 6',
  warning:'M12 3 2 21H22ZM12 9V14M12 17V17.3',
  shield:'M12 2L21 6V12C21 17 17 20 12 22C7 20 3 17 3 12V6ZM9 12h6M12 9v6',
@@ -2657,6 +2833,7 @@ function prepareTrees(){
  }
 }
 function tree(x,y,r){
+ if(meshBuilder)return meshBuilder.tree(x,y,r)
  const [a,b]=move(x,y)
  const size=sc*r/54
  const sprite=treeSprites[Math.floor(rnd()*treeSprites.length)]
@@ -2797,7 +2974,10 @@ function campGround(k){
   }
   if(['erum','kala','sabari'].includes(k))shrine(-width+2,6,12,12,0,false)
   else if(k==='road'){
-   for(let j=0;j<3;j++)busAt(...move(j*24-26,-8,0),.37,.88*sc)
+   for(let j=0;j<3;j++){
+    if(meshBuilder)parkedBus(j*24-33,-10,false,j)
+    else busAt(...move(j*24-26,-8,0),.37,.88*sc)
+   }
   }else if(['perur','appa','neeli','swamy','kari'].includes(k)){
    hall(-width+3,7,13,10,4,roofs[(n+2)%roofs.length])
   }
@@ -2850,7 +3030,7 @@ function stationGroups(k,visit){
   visit(kind,d.q,d.active)
  }
 }
-function positionInQueue(k,kind,rank,count,out=0,shift=0){
+function localQueuePoint(k,kind,rank,count,out=0,shift=0){
  const [x,y,w,d,z=0]=queuePlans[k][kind]
  const bays=(k==='mar'||k==='sara')&&kind==='gate'
  const cols=Math.max(1,Math.floor((bays?11:w)/1.1))
@@ -2860,6 +3040,10 @@ function positionInQueue(k,kind,rank,count,out=0,shift=0){
  const depth=Math.min(1.12,d/rows)
  const u=x+(bays?1+bay*14:0)+((local+out)%cols+.5)*(bays?11:w)/cols
  const v=y+Math.min(d-.15,(Math.floor(local/cols)+.5+shift/cols)*depth)
+ return [u,v,z]
+}
+function positionInQueue(k,...args){
+ const [u,v,z]=localQueuePoint(k,...args)
  const site=siteFor[k],s=site?sc/sites[site].level:camps[k].scale
  const [a,b]=site?[sites[site].x,sites[site].y]:xy[k]
  return [a+s*(cos(rotation)*u-sin(rotation)*v),b+s*(tilt*(sin(rotation)*u+cos(rotation)*v)-sqrt(1-tilt*tilt)*z),s]
@@ -3015,6 +3199,7 @@ function showTracker(phase){
 function centreTracker(){
  const p=sim.traces.get(focusTrace)
  if(!p)return
+ if(mountain.enabled)return mountainTarget(personPoint3D(p,1),36,p.path?pathStart(p.path):p.ride?.from||p.at)
  const [x,y]=personPoint(p,1)
  flyTo(x,y,Math.max(camera.zoom,24))
 }
@@ -3224,7 +3409,7 @@ const nearbyText={
 }
 function drawNames(){
  boxes=[];markers=[];reserved=[]
- for(const id of ['zoom','layers','tracked','locator']){
+ for(const id of ['zoom','layers','tracked','locator','mapTools']){
   const node=$(id)
   if(node.hidden)continue
   reserved.push({x:node.offsetLeft,y:node.offsetTop,w:node.offsetWidth,h:node.offsetHeight})
@@ -3275,6 +3460,7 @@ function drawLocator(){
  ctx.restore();ctx=old
 }
 function draw(){
+ if(mountain.enabled)return drawMountain()
  viewBounds=[...worldPoint(0,0),...worldPoint(viewport.width,viewport.height)]
  ctx=canvas.getContext('2d')
  paintBackground()
@@ -3285,7 +3471,7 @@ function draw(){
  const phase=running||frac>0?frac:1
  drawPopulation(phase)
  ctx.restore()
- drawLocator();drawNames();drawIncidents();showTracker(phase)
+ paintRain(localRain());drawLocator();drawNames();drawIncidents();showTracker(phase)
  ctx.restore()
  const amount=(Math.round(camera.zoom*10)/10)+'×'
  if($('scaleValue').textContent!==amount)$('scaleValue').textContent=amount
@@ -3314,10 +3500,11 @@ const visibleIds=()=>ids.filter(k=>k!=='up'||altVisible())
 const keyList=()=>{let a=visibleIds().filter(x=>x!=='up');if(altVisible())a.splice(5,0,'up');return a}
 function showToast(t){$('msg').innerText=t;$('msg').style.display='block';clearTimeout(tipTimer);tipTimer=setTimeout(()=>$('msg').style.display='none',4300)}
 function activeButtons(){
- $('pages').innerHTML=Object.entries(views).map(([k,t])=>but('view-'+k,t,k==='all'?'sel':'',k==='all'?'route':k==='temple'?'temple':'')).join('')
+ const page=mountain.enabled?mountain.focused||'':camera.zoom<=1.01&&!detail?'all':detail?current:'all'
+ $('pages').innerHTML=Object.entries(views).map(([k,t])=>but('view-'+k,t,k===page?'sel':'',k==='all'?'route':k==='temple'?'temple':'')).join('')
  $('layers').innerHTML=but('labels','Labels',labelsOn?'sel':'')+but('people','Pilgrims',peopleOn?'sel':'')+but('paths','Routes',routeOn?'sel':'')+but('heat','Crowding',heat?'sel':'')+but('guards','Police',guards?'sel':'')
  $('legend').innerHTML=routeOn?[[blue,'Shuttle & road'],[amber,'Ascent'],[pine,'Return'],[violet,'Forest trails']].map(([c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join(''):'<span>Route overlay hidden</span>'
- $('legend').innerHTML+='<span class="note">'+(guards?'Shield = officers assigned':heat?'Stops show occupancy · red paths have stopped walkers':'Scroll or pinch to zoom · Drag to pan')+'</span>'
+ $('legend').innerHTML+='<span class="note">'+(guards?'Shield = officers assigned':heat?'Stops show occupancy · red paths have stopped walkers':mountain.enabled?tr('Drag to orbit or pan · Pinch to zoom · Height is approximate','കാഴ്ച തിരിക്കാനോ നീക്കാനോ വലിക്കുക · ഉയരം ഏകദേശമാണ്'):'Scroll or pinch to zoom · Drag to pan')+'</span>'
 }
 function sideList(){
  let code='<div class="mapSearch"><input type="search" aria-label="Find a place" id="findPlace" placeholder="Find a place…"></div><div class="sidehead"><span>Place</span><span>People now</span></div>'
@@ -3368,6 +3555,7 @@ function playbackClock(){
 }
 $('speed').onchange=playbackClock
 function refresh(){
+ weatherIndicator()
  const M=sim
  const followed=sim.traces.get(focusTrace)
  $('tracked').hidden=!followed
@@ -3405,6 +3593,7 @@ function advance(n){
  if(sim.ended)showToast(sim.complete?'Finished · '+fmt(sim.done)+' people departed.':'Horizon reached. Open Results to see outstanding queues.')
 }
 function focusPlace(k){
+ if(mountain.enabled)return mountainFocus(k)
  if(sites[k]){
   const {x,y,level}=sites[k]
   flyTo(x,y+48/level,level)
@@ -3415,8 +3604,10 @@ function focusPlace(k){
 }
 function selectView(k){
  if(k==='all'){
-  detail=false;sideDraw();$('side').scrollTop=0;fitRoute()
+  detail=false;sideDraw();$('side').scrollTop=0
+  if(mountain.enabled)mountainFull();else fitRoute()
  }else selectPlace(k)
+ activeButtons()
  bufferDirty=true
 }
 function invalidate(){backdropKey='';bufferDirty=true}
@@ -3583,7 +3774,7 @@ function modal(title,html,buttons=''){
  dialog.scrollTop=0
 }
 function issue(txt){$('problem').innerText=txt;return false}
-function closeModal(){stopQueueUpdates();dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
+function closeModal(){cancelWeather();stopQueueUpdates();dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
 function address(c,path){const a=path.split('.'),key=a.pop();return [a.reduce((s,n)=>s[n],c),key]}
 function inp(path,name,min=0,max=200000,step=1){
  const [p,k]=address(draft,path)
@@ -3636,7 +3827,7 @@ function editPage(t){
   body+=scheduleTable(c)
   body+=grid(inp('spotRate','Spot bookings per minute',0,1000))
  }else if(t==='pathsEdit'){
-  body+=note('Edit the walking distance and number of parallel lines on each route. Every line uses 0.8 m of width and 0.75 m between walkers. These test values include the approaches to each gate. New dimensions require a restart.')
+  body+=note('Edit the walking distance and number of parallel lines on each route. Every line uses 0.8 m of width and 0.75 m between walkers in dry conditions. These test values include the approaches to each gate. New dimensions require a restart.')
   body+=tabular(['From','To','Metres','Lines','Base min'],pathKeys.map(id=>{
    const k=pathStart(id)
    return [names(k),names(pathEnd(id)),inp('paths.'+id+'.metres','',5,50000),inp('paths.'+id+'.lanes','',1,20),inp(id==='alt'?'altMinutes':p(k,'minutes'),'',1,600)]
@@ -3714,6 +3905,7 @@ function saveFile(name,body,mime='text/plain'){
 }
 function sanitizeSettings(x,ref=preset()){
  const out=clone(ref)
+ delete out.weather
  // Older settings grouped the new checkpoints into the preceding trail legs.
  if(!x.places||typeof x.places!=='object')throw Error('Missing places')
  x.paths??=clone(ref.paths);x.altMinutes??=ref.altMinutes
@@ -3748,6 +3940,7 @@ function sanitizeSettings(x,ref=preset()){
   }
  }
  restore(out,x)
+ if(x.weather!==undefined)out.weather=validateRain(x.weather)
  if(![720,780].includes(out.forestClose)||!['flat','waves','rush'].includes(out.profile)||out.speeds.some(n=>n<30||n>180)||out.places.home.minutes!==0)throw Error('Invalid settings.')
  out.mode='custom';return out
 }
@@ -3884,6 +4077,8 @@ function localDetails(k){
  for(const l of s.link){
   if(!l.lanes||!edgeVisible(l.id))continue
   h+='<div class="pathCard"><strong>To '+names(l.dest)+'</strong>'+barFor(l)+'<div class="small">'+fmt(l.count)+' walking or waiting · '+fmt(l.stopped)+' stopped'
+  const weather=walkwayWeather(sim,l.id)
+  if(weather.factor<1)h+='<br>'+ic('rainCloud',14)+' '+(weather.incident?tr('Rain incident','മഴ തടസ്സം'):wetLabel(weather.rate))+' · '+fmt(weather.factor*100)+'% '+tr('pace','വേഗം')+' · '+num(weather.spacing,2)+' m '+tr('spacing','അകലം')
   if(l.stopped)h+='<br>Queue reaches '+fmt(l.queueM)+' m back'
   h+='<br>'+fmt(l.length)+' m · '+l.lanes.length+' lines'
   if(l.count)h+='<br>Densest section '+segmentRange(l,l.maxBin)+'<br>'+num(l.density,2)+' people/m²'
@@ -3898,6 +4093,7 @@ function focusWalk(id){
  selectPlace(l.from,false)
  heat=true;activeButtons()
  const fraction=incidentAt(sim,'block',id)?.5:l.count?(l.maxBin+.5)/l.bins.length:.5
+ if(mountain.enabled)return mountainTarget(mountain.paths[id].at(fraction),84,id)
  const [x,y]=edges[id].at(fraction)
  flyTo(x,y,Math.max(camera.zoom,18,Math.ceil(11/viewport.fit)))
  if(window.innerWidth<=920)$('board').scrollIntoView({block:'nearest'})
@@ -3911,7 +4107,7 @@ function segmentPanel(){
  '<h3>Roads and shuttles</h3>'+tabular(['From','To','Groups','Riders','Delayed'],roadKeys.map(k=>{
   const s=sim.places[k]
   return [names(k),names(loc[k][2]),fmt(s.link.length),fmt(s.onLink),fmt(s.link.reduce((n,v)=>n+(v.held?v.count:0),0))]
- }))+'<p class="small">Estimated lengths and line counts are adjustable. Spacing is a fixed assumption. Waiting at stops appears separately in the forecast.</p>'
+ }))+'<p class="small">Estimated lengths and line counts are adjustable. Rain increases the target spacing. Waiting at stops appears separately in the forecast.</p>'
  modal('Path queues · '+clockFmt(sim.minute)+' IST',h,but('pathsEdit','Edit paths')+but('segmentCSV','Export sections')+but('close','Close','primary'))
 }
 function segmentCSV(){
@@ -3984,8 +4180,8 @@ function scheduleEvent(){
  else if(e.where!=='all')selectPlace(pathStart(e.where))
  showToast(incidentTypes[e.type]+' · '+moment(e.start)+' to '+moment(e.end)+' IST')
 }
-function pathBarrier(x,y,angle){
- const length=clamp(mapScale()*1.54,12,100)
+function pathBarrier(x,y,angle,width=mapScale()*1.54){
+ const length=clamp(width,12,100)
  ctx.save();ctx.translate(x,y);ctx.rotate(angle)
  for(const y0 of [-length,length]){
   dot(0,y0,5,'#472213');dot(0,y0,3,'#ffd05a')
@@ -3995,22 +4191,28 @@ function pathBarrier(x,y,angle){
  for(let y0=-length;y0<length+9;y0+=14)line([[-4,y0],[4,y0-6]],'#c84321',6)
  ctx.restore();ctx.restore()
 }
-function drawIncidents(){
+function drawIncidents(frame=null){
  for(const e of activeIncidents(sim)){
   if(e.where==='all')continue
   const k=pathStart(e.where)
-  let pos=xy[k]
-  if(e.type==='block'||e.type==='rain')pos=edges[e.where].at(.5)
+  const routes=frame?mountain.paths:edges
+  let pos=frame?mountain.stops[k]:xy[k]
+  if(e.type==='block'||e.type==='rain')pos=routes[e.where].at(.5)
   if(e.type==='breakdown'){
    const v=sim.places[k].link.find(t=>t.id===e.tripId)
-   pos=v?vehiclePoint(v,1):edges[k].at(.5)
+   pos=v?(frame?ride3D(v,1):vehiclePoint(v,1)):routes[k].at(.5)
   }
-  const [x,y]=projectScreen(...pos)
+  const p=frame?frame.project(pos):null
+  if(frame&&!frame.visible(p,0))continue
+  const [x,y]=frame?[p[0]/frame.scale,p[1]/frame.scale]:projectScreen(...pos)
   if(x<0||y<0||x>viewport.width||y>viewport.height)continue
-  if(e.type==='block'&&mapScale()>2)pathBarrier(x,y,pos[2])
+  if(e.type==='block'&&frame&&mountain.distance<520){
+   const end=frame.project(routes[e.where].at(.5,1))
+   pathBarrier(x,y,Math.atan2(end[1]-p[1],end[0]-p[0])-Math.PI/2,p[3]*3/frame.scale)
+  }else if(e.type==='block'&&!frame&&mapScale()>2)pathBarrier(x,y,pos[2])
   const u=x+13,v=y-19
   dot(u,v,13,white);dot(u,v,11,e.type==='rain'?'#205b83':'#ac3314');icon('warning',u,v,15,white,2.3)
-  if(labelsOn&&camera.zoom>5){
+  if(labelsOn&&(frame?mountain.distance<900:camera.zoom>5)){
    const title=translate(incidentTypes[e.type]+' · '+durationText(e.end-sim.t)+' left')
    font(12,650)
    const w=ctx.measureText(title).width+18
@@ -4158,7 +4360,7 @@ let journeyInput=null
 const tripDay=(base,t)=>1+Math.floor((base+t)/1440)
 const tripStamp=(base,t)=>'Day '+tripDay(base,t)+' · '+clockFmt(base+t)
 let arrivalGap=60
-const tripNotice='<p class="tripNotice">Simulation only · No live data. These estimates depend on the scenario and have not been validated for real travel.</p>'
+const tripNotice='<p class="tripNotice">Simulation only · No live crowd data. These estimates depend on the scenario and have not been validated for real travel.</p>'
 
 function journeyForm(revise=false){
  const allowed=journeyOrigins.filter(k=>k!=='up'||altVisible())
@@ -4172,6 +4374,7 @@ function journeyForm(revise=false){
   ['Forest checkpoints',trail.filter(forest)]]
  const form='<form id="tripForm" class="trip">'+
   '<div class="tripIntro"><strong>'+scenarioName(sim.cfg)+'</strong><span>Clock · '+tripStamp(sim.cfg.start,sim.t)+' IST</span></div>'+
+  (weatherNote()?note(weatherNote()):'')+
   '<div class="tripCard tripLine"><span id="tripFrom"></span><i></i><span>'+ic('temple',23)+'Sannidhanam</span><i></i><span>'+ic('bus',23)+'Nilakkal return</span></div>'+
   '<div class="tripFields">'+
   '<label for="tripOrigin">Starting location<select id="tripOrigin" required>'+groups.map(([name,keys])=>'<optgroup label="'+name+'">'+options(keys)+'</optgroup>').join('')+'</select></label>'+
@@ -4625,8 +4828,1231 @@ async function refreshQueue(){
 }
 
 
+// Open-Meteo stamps a total at the END of its hour. Request 4 IST calendar
+// days to cover tomorrow's start, 24 hours, and a possible partial last hour.
+function forecastURL(){
+ const sites=Object.keys(rainZones).map(k=>geo[k])
+ const point=i=>sites.map(p=>p[i].toFixed(5)).join(',')
+ return 'https://api.open-meteo.com/v1/forecast?latitude='+point(0)+'&longitude='+point(1)+
+  '&hourly=rain,showers&forecast_days=4&timezone=Asia%2FKolkata&precipitation_unit=mm'
+}
+function forecastRain(data,r,now=Date.now()){
+ const zones=Object.keys(rainZones)
+ if(!Array.isArray(data)||data.length!==zones.length)throw Error('Missing locations')
+ const ist=new Date(now+330*60000)
+ const midnight=Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate())
+ const startHour=midnight+(r.minute<ist.getUTCHours()*60+ist.getUTCMinutes()?86400000:0)+Math.floor(r.minute/60)*3600000
+ const stamp=h=>new Date(startHour+h*3600000).toISOString().slice(0,16)
+ const values={}
+ data.forEach(({hourly,utc_offset_seconds,hourly_units,latitude,longitude},i)=>{
+  const zone=zones[i],p=geo[zone]
+  if(utc_offset_seconds!==19800||hourly_units?.rain!=='mm'||hourly_units?.showers!=='mm'||
+    !Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.hypot(latitude-p[0],longitude-p[1])>.5)throw Error('Forecast metadata')
+  const j=hourly.time.indexOf(stamp(1))
+  values[zone]=Array.from({length:25},(_,h)=>{
+   if(j<0||hourly.time[j+h]!==stamp(h+1))throw Error('Forecast gap')
+   const a=hourly.rain[j+h],b=hourly.showers[j+h]
+   if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0)throw Error('Missing rainfall')
+   return Math.round((a+b)*100)/100
+  })
+ })
+ return validateRain({type:'forecast',date:stamp(0),offset:r.minute%60,values,start:r.t,duration:1440})
+}
+const rainyNames=()=>({all:tr('All walking paths','എല്ലാ നടപ്പാതകളും'),pamba:tr('Pamba & lower slopes','പമ്പയും താഴത്തെ കയറ്റവും'),
+ temple:tr('Upper trail & Sannidhanam','മുകൾപാതയും സന്നിധാനവും'),erum:tr('Erumeli forest trail','എരുമേലി കാനനപാത'),sath:tr('Sathram forest trail','സത്രം കാനനപാത')})
+const wetLabel=n=>Number(n.toFixed(2))+' mm/h'
+const weatherActive=(w,t)=>w&&t>=w.start&&t<w.start+w.duration
+function rainSummary(r){
+ const w=r.cfg.weather,values=Object.keys(rainZones).map(z=>rainRate(w,r.t,z))
+ const max=Math.max(...values)
+ const incident=r.incidents.some(e=>e.type==='rain'&&e.start<=r.t&&r.t<e.end)
+ const label=max?wetLabel(max):tr('Dry','മഴയില്ല')
+ return {max,incident,label:(incident?tr('Rain incident','മഴ തടസ്സം'):label),forecast:w?.type==='forecast'&&weatherActive(w,r.t)}
+}
+function weatherIndicator(){
+ const {max,label,incident,forecast}=rainSummary(sim)
+ const badge=$('weatherBtn')
+ const key=[language,label,forecast,incident].join(':')
+ if(badge.dataset.state===key)return
+ badge.dataset.state=key
+ badge.dataset.rain=String(!!max||incident)
+ badge.innerHTML=ic(max||incident?'rainCloud':'sunlight',17)+'<span>'+tr('Weather','കാലാവസ്ഥ')+'</span><b>'+label+'</b>'+(forecast?ic('clock',14):'')
+ badge.title=tr('Rainfall scenario · highest rate along the route','മഴയുടെ സിമുലേഷൻ · വഴിയിലെ പരമാവധി നിരക്ക്')
+}
+function weatherNote(w=sim.cfg.weather,t=sim.t){
+ if(!w||!weatherActive(w,t))return ''
+ const origin=w.type==='forecast'?tr('Forecast scenario','പ്രവചന പരീക്ഷണം')+' · '+w.date.slice(0,10):tr('Simulated rain','മഴ പരീക്ഷണം')+' · '+wetLabel(w.rate)
+ return origin+' · '+(w.type==='manual'?rainyNames()[w.zone]:tr('4 zones','4 മേഖലകൾ'))
+}
+function zoneReport(w){
+ const t=sim.t
+ let html='<div class="wxMetrics">'
+ for(const [z,paths] of Object.entries(rainZones)){
+  const rate=rainRate(w,t,z),factor=rainFactor(rate)
+  const waiting=paths.reduce((a,k)=>a+sim.paths[k].stopped,0)
+  const incident=paths.some(k=>incidentAt(sim,'rain',k))
+  const pace=Math.round(factor*100)
+  const lower=incident?Math.min(60,pace):pace
+  const range=lower===pace||paths.every(k=>incidentAt(sim,'rain',k))?lower:lower+'–'+pace
+  html+='<article><small>'+rainyNames()[z]+'</small><b>'+wetLabel(rate)+'</b><span>'+range+'% '+tr('pace','വേഗം')+' · '+fmt(waiting)+' '+tr('stopped','നിൽക്കുന്നു')+'</span>'+
+   (incident?'<strong>'+tr('Rain incident on path','വഴിയിൽ മഴ തടസ്സം')+'</strong>':'')+'</article>'
+ }
+ return html+'</div>'
+}
+let weatherRequest=null,rainPreview=null
+function cancelWeather(){weatherRequest?.abort();weatherRequest=null}
+function weatherPanel(){
+ cancelWeather()
+ const w=sim.cfg.weather,a=weatherActive(w,sim.t)
+ const manual=a&&w.type==='manual'
+ const currentRate=manual?w.rate:12
+ const end=a&&w.start+w.duration<10080?tr('until','വരെ')+' '+tripStamp(sim.cfg.start,w.start+w.duration)+' IST':''
+ const current=a?weatherNote()+' '+end:tr('No weather profile applied','മഴ ക്രമീകരിച്ചിട്ടില്ല')
+ const controls=[0,2,12,32].map((n,i)=>'<button type="button" data-do="rainRate-'+n+'">'+[tr('Dry','മഴയില്ല'),tr('Light','ചെറിയ മഴ'),tr('Steady','തുടർച്ച'),tr('Heavy','കനത്ത മഴ')][i]+'</button>').join('')
+ const body='<div class="tripIntro"><strong>'+current+'</strong><span>'+tripStamp(sim.cfg.start,sim.t)+' IST</span></div>'+
+  zoneReport(w)+'<p class="small">'+tr('Pace shows the rain adjustment. Stopped counts come from the last simulated minute. Buses are unaffected.',
+   'വേഗം മഴ മൂലമുള്ള മാറ്റമാണ്. നിൽക്കുന്നവരുടെ എണ്ണം കഴിഞ്ഞ മിനിറ്റിലേതാണ്. ബസുകളുടെ വേഗം മാറില്ല.')+'</p>'+
+  '<div class="wxEdit"><div class="row"><h3>'+tr('Try rainfall','മഴ പരീക്ഷിക്കുക')+'</h3><div class="wxPresets">'+controls+'</div></div>'+
+  '<div class="wxFields"><label>'+tr('Rain rate · mm/h','മഴ · മി.മീ./മണിക്കൂർ')+'<input type="number" id="rainInput" min="0" max="150" value="'+currentRate+'" step="0.1" required></label>'+
+  '<label>'+tr('Area','മേഖല')+'<select id="rainZone">'+selectHTML(rainyNames(),manual?w.zone:'all')+'</select></label>'+
+  '<label>'+tr('Duration','ദൈർഘ്യം')+'<select id="rainTime">'+selectHTML({30:'30 min',60:'1 h',180:'3 h',360:'6 h',1440:'24 h',10080:tr('Until end','അവസാനം വരെ')},manual&&w.duration===10080?10080:180)+'</select></label></div>'+
+  '<div id="wxEffect" role="status"></div></div>'+
+  '<div class="wxSource"><div><strong>'+tr('24-hour forecast','24 മണിക്കൂർ പ്രവചനം')+'</strong><p class="small">'+tr('Match this simulated IST time to its next occurrence today or tomorrow. Only four fixed route locations are sent to','സിമുലേഷനിലെ ഈ സമയം ഇന്നോ നാളെയോ അടുത്തതായി വരുമ്പോഴുള്ള മഴ. വഴിയിലെ നാല് സ്ഥലങ്ങളുടെ വിവരങ്ങൾ മാത്രം അയയ്ക്കുന്നു.')+' '+officialLink('https://open-meteo.com/','Open-Meteo')+'.</p></div>'+
+   but('loadWeather',tr('Get forecast','പ്രവചനം നേടുക'),'','refresh')+'</div><div id="weatherData" role="status"></div>'+
+   '<p class="tripNotice">'+tr('Rain changes walking speed and spacing in the model. Slower paths can hold people at upstream gates. The model uses the stronger effect if a rain incident overlaps. Applying replaces the weather profile, including on restart. These effects are experimental.',
+   'മഴയിൽ നടത്തത്തിന്റെ വേഗവും ആളുകൾക്കിടയിലെ അകലവും മാറും. മുൻ കവാടങ്ങളിൽ ക്യൂ കൂടാം. മഴ തടസ്സവും ഉണ്ടെങ്കിൽ കൂടിയ പ്രഭാവം മാത്രം ഉപയോഗിക്കുന്നു. പുതിയ ക്രമീകരണം പഴയതിന് പകരം വരും. ഇവ പരീക്ഷണ കണക്കുകളാണ്.')+'</p>'
+ modal(tr('Weather & walking pace','കാലാവസ്ഥയും നടത്തത്തിന്റെ വേഗവും'),body,but('close','Close')+but('testWeather',tr('Compare 1 hour','ഒരു മണിക്കൂർ താരതമ്യം'),'','chart')+but('applyWeather',tr('Apply weather','മാറ്റം പ്രയോഗിക്കുക'),'primary'))
+ for(const id of ['rainInput','rainZone','rainTime'])$(id).oninput=previewManualRain
+ previewManualRain()
+ if(a&&w.type==='forecast')showRainSeries(w)
+}
+function previewManualRain(){
+ cancelWeather()
+ $('weatherData').innerHTML='';$('problem').innerText=''
+ const input=$('rainInput'),v=Number(input.value)
+ if(!input.validity.valid){rainPreview=null;$('wxEffect').textContent='';return}
+ for(const b of $('content').querySelectorAll('.wxPresets button'))b.setAttribute('aria-pressed',String(Number(b.dataset.do.slice(9))===v))
+ const factor=rainFactor(v)
+ rainPreview={type:'manual',rate:v,start:sim.t,duration:+$('rainTime').value,zone:$('rainZone').value}
+ $('wxEffect').innerHTML='<b>'+Math.round(100*factor)+'% '+tr('walking pace','നടത്ത വേഗം')+'</b> · '+
+  tr('10 min of walking becomes about ','10 മിനിറ്റിലെ നടത്തം ഏകദേശം ')+num(10/factor,1)+' '+tr('min before queues','മിനിറ്റ് (ക്യൂ ഇല്ലാതെ)')+
+  (v===0?' · '+tr('Clears the weather profile','മഴ ക്രമീകരണം നീക്കും'):'')
+}
+async function loadWeather(){
+ cancelWeather()
+ const req=new AbortController(),el=$('weatherData')
+ weatherRequest=req
+ rainPreview=null
+ $('problem').innerText=''
+ el.innerHTML=note(tr('Loading hourly rain…','മഴ പ്രവചനം ലഭ്യമാക്കുന്നു…'))
+ const timeout=setTimeout(()=>req.abort(),12000)
+ try{
+  const response=await fetch(forecastURL(),{credentials:'omit',referrerPolicy:'no-referrer',signal:req.signal})
+  if(!response.ok)throw Error('Unavailable')
+  const w=forecastRain(await response.json(),sim)
+  if(weatherRequest===req&&dialog.open&&el===$('weatherData'))showRainSeries(w)
+ }catch{
+  if(weatherRequest===req&&dialog.open&&el===$('weatherData')){
+   el.innerHTML=note(tr('No complete forecast is available. Your run is unchanged. Choose a rain rate above to try a manual scenario.',
+    'മുഴുവൻ പ്രവചനവും ലഭ്യമായില്ല. നിലവിലെ സിമുലേഷൻ മാറ്റിയിട്ടില്ല. മുകളിൽ മഴയുടെ അളവ് തിരഞ്ഞെടുക്കാം.'),'caution')
+  }
+ }finally{clearTimeout(timeout);if(weatherRequest===req)weatherRequest=null}
+}
+function showRainSeries(w){
+ rainPreview=w
+ for(const b of $('content').querySelectorAll('.wxPresets button'))b.setAttribute('aria-pressed','false')
+ const at=w.date.slice(0,14)+pd(w.offset)
+ const first=Math.floor((w.offset+sim.t-w.start)/60)
+ const last=w.offset?25:24
+ const max=Math.max(1,...Object.values(w.values).map(a=>Math.max(...a.slice(first,last))))
+ const zones=Object.keys(rainZones)
+ const hours=Array.from({length:last-first},(_,i)=>first+i)
+ $('wxEffect').innerHTML=tr('Forecast selected below. Change a manual setting to switch back.','താഴെയുള്ള പ്രവചനം തിരഞ്ഞെടുത്തു. മാറ്റാൻ മുകളിലെ അളവ് ക്രമീകരിക്കുക.')
+ const stamp=i=>new Date(Date.parse(w.date+'Z')+i*3600000).toISOString().slice(5,16).replace('T',' · ')
+ $('weatherData').innerHTML=note('<strong>'+tr('Selected forecast','തിരഞ്ഞെടുത്ത പ്രവചനം')+' · '+at.replace('T',' ')+' IST</strong> · '+tr('Peak','പരമാവധി')+' '+wetLabel(Math.max(...zones.map(z=>Math.max(...w.values[z].slice(first,last))))))+
+  zones.map(z=>'<div class="wxGraph"><small>'+rainyNames()[z]+'</small><div>'+hours.map(i=>'<i title="'+stamp(i)+' · '+wetLabel(w.values[z][i])+'" style="height:'+Math.max(4,w.values[z][i]/max*100)+'%;background:'+(w.values[z][i]?'#287eaa':'#afc3c9')+'"></i>').join('')+'</div></div>').join('')+
+  '<details><summary>'+tr('Hourly rates · mm/h (IST)','മണിക്കൂർ തിരിച്ചുള്ള മഴ (IST)')+'</summary>'+tabular(['IST',...zones.map(names)],hours.map(i=>[stamp(i),...zones.map(z=>w.values[z][i])]))+'</details>'
+}
+function selectedWeather(){
+ if(!rainPreview){issue(tr('Choose a valid rate or load a forecast.','മഴയുടെ അളവ് നൽകുക അല്ലെങ്കിൽ പ്രവചനം നേടുക.'));return}
+ return validateRain(rainPreview)
+}
+function applyWeather(){
+ const w=selectedWeather()
+ if(!w)return
+ const c=clone(sim.cfg)
+ if(w.type==='manual'&&!w.rate)delete c.weather
+ else c.weather=w
+ if(c.mode==='rain')c.mode='custom'
+ cfg=c;sim.cfg=clone(c);sim.revision++
+ outlook.invalidate();refresh();closeModal()
+ showToast(weatherNote()||tr('Weather profile cleared','മഴ ക്രമീകരണം നീക്കി'))
+}
+function rainTrial(live,weather){
+ const job=new StaffingTrial(live,60)
+ delete job.run.cfg.weather
+ if(weather)job.run.cfg.weather=clone(weather)
+ else job.run.incidents=job.run.incidents.filter(e=>e.type!=='rain')
+ return job
+}
+function testWeather(){
+ const w=selectedWeather()
+ if(!w)return
+ if(sim.ended)return issue(tr('Start an active scenario first.','ആദ്യം സിമുലേഷൻ തുടങ്ങുക.'))
+ const labels=[tr('Dry reference','മഴയില്ലാതെ'),tr('Selected weather','തിരഞ്ഞെടുത്ത മഴ')]
+ const options=[null,w]
+ runCopies(tr('Comparing rainfall','മഴ താരതമ്യം'),spec=>rainTrial(sim,spec.data),
+  i=>i<2&&{label:labels[i],data:options[i]},([base,wet])=>{
+   const delta=n=>(n>0?'+':'')+fmt(n)
+   const metrics=[['delay',tr('Waiting · person-min','ആകെ കാത്തിരിപ്പ് · വ്യക്തി മിനിറ്റ്')],
+    ['peakStopped',tr('Peak stopped on paths','വഴിയിൽ തടഞ്ഞവർ പരമാവധി')],['seen',tr('Darshans','ദർശനം')],['done',tr('Departures','പുറപ്പെട്ടവർ')]]
+   const rows=metrics.map(([key,label])=>[label,fmt(base[key]),fmt(wet[key]),delta(wet[key]-base[key])])
+   const changes=ids.map(k=>[k,wet.pressure[k]-base.pressure[k]]).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6)
+   const scope=weatherNote(w)||tr('Dry','മഴയില്ല')
+   modal(tr('Effect of rain','മഴയുടെ സ്വാധീനം'),note(scope+' · '+tripStamp(sim.cfg.start,sim.t)+' IST · '+durationText(Math.min(60,10080-sim.t)))+
+    tabular([tr('Measure','അളവ്'),...labels,tr('Change','മാറ്റം')],rows)+
+    '<h3>'+tr('Biggest changes in queue time','ക്യൂ സമയത്തിലെ വലിയ മാറ്റങ്ങൾ')+'</h3>'+
+    (changes.length?tabular([tr('Place','സ്ഥലം'),tr('Change · person-min','മാറ്റം · വ്യക്തി മിനിറ്റ്')],changes.map(([k,d])=>[names(k),delta(d)])):
+     note(tr('No difference in stop queues over this interval.','ഈ സമയത്ത് ക്യൂകളിൽ വ്യത്യാസമില്ല.')))+
+    '<p class="small">'+tr('Two copies start with the same people. The dry run removes all rain. Slower arrivals can reduce waiting at a later gate while increasing time on the path. This is a model experiment.',
+    'ഒരേ ആളുകളുമായി രണ്ട് പരീക്ഷണങ്ങൾ. ആദ്യത്തേതിൽ മഴയില്ല. ആളുകൾ പതുക്കെ വന്നാൽ ക്യൂ കുറയുമ്പോഴും യാത്ര നീളാം. ഇത് പരീക്ഷണം മാത്രമാണ്.')+'</p>',
+    but('weather','Change details')+but('close','Close')+but('applyWeather',tr('Apply weather','മാറ്റം പ്രയോഗിക്കുക'),'primary'))
+  },'weather')
+}
+function paintRain(rate){
+ if(!rate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+ const {width:w,height:h}=viewport
+ const t=performance.now()*.001
+ ctx.save()
+ ctx.fillStyle='rgba(43,68,84,'+Math.min(.16,.035+rate*.004)+')'
+ ctx.fillRect(0,0,w,h)
+ if(running){
+  ctx.strokeStyle='#d3eef985';ctx.lineWidth=.9;ctx.beginPath()
+  const n=Math.min(390,Math.round(w*h*(.00003+.00045*rate/(rate+17))))
+  for(let i=0;i<n;i++){
+   const v=1+luck(i,5),x=(luck(i,1)*w+t*70*v)%w,y=(luck(i,3)*h+t*340*v)%(h+30)-30
+   ctx.moveTo(x,y);ctx.lineTo(x+1.7*v,y+8*v)
+  }
+  ctx.stroke()
+ }
+ ctx.restore()
+}
+// Only tint a wide view when the whole route has rain. For local scenes
+// follow the nearest stop, including after panning away from a selection.
+function localRain(){
+ const w=sim.cfg.weather
+ if(!w&&!sim.incidents.length)return 0
+ if(incidentAt(sim,'rain','all'))return Math.max(16,...Object.keys(rainZones).map(z=>rainRate(w,sim.t,z)))
+ if(mountain.enabled?mountain.distance>4900:camera.zoom<2){
+  return Math.min(...Object.keys(rainZones).map(z=>rainRate(w,sim.t,z)))
+ }
+ let nearest=Infinity,zone
+ for(const k of visibleIds()){
+  const [x,y]=mountain.enabled?mountain.stops[k]:xy[k]
+  const origin=mountain.enabled?mountain:camera
+  const d=(origin.x-x)**2+(origin.y-y)**2
+  if(d<nearest){nearest=d;zone=k}
+ }
+ return incidentAt(sim,'rain',zone)?Math.max(16,rainRate(w,sim.t,zoneFor[zone])):rainRate(w,sim.t,zoneFor[zone]||'pamba')
+}
+
+
+// Local metric frame, x east, y south, z up. The route lines connect
+// landmarks schematically. Distances in the simulation remain independent.
+const mountain={
+ x:0,y:0,z:0,distance:260,yaw:.36,pitch:.61,enabled:false,tiles:null,status:'idle',
+ focused:'temple',cache:null,anchors:{},stops:{},paths:{},meshes:{},revision:0,mode:'orbit'
+}
+const metreLon=111320*Math.cos(9.43*Math.PI/180),metreLat=110600
+const groundXY=(lat,lon)=>[(lon-77.08)*metreLon,(9.43-lat)*metreLat]
+// Unsurveyed waypoints and fallback contour heights for offline use. The
+// broad valley/ridge sequence follows the NTCA landscape profiles, figs 3–5.
+const hillGuides={
+ road:[9.368,76.974,235],nil:[...geo.nil.slice(0,2),325],check:[9.392,77.054,207],
+ pamba:[...geo.ghat.slice(0,2),205],neeli:[...geo.neeli.slice(0,2),312],appa:[...geo.appa.slice(0,2),411],
+ sabari:[...geo.sabari.slice(0,2),421],mar:[...geo.mar.slice(0,2),393],sara:[...geo.sara.slice(0,2),436],
+ temple:[...geo.temple.slice(0,2),470],swamy:[9.417,77.078,290],up:[9.421,77.074,347],
+ erum:[...geo.erum.slice(0,2),70],perur:[9.456,76.88,131],koyi:[9.451,76.898,160],
+ kala:[9.444,76.918,221],azh:[9.438,76.932,160],inchi:[9.432,76.95,502],
+ mukku:[9.431,76.973,285],kari:[9.435,77.011,625],sath:[...geo.sath.slice(0,2),865],pul:[...geo.pul.slice(0,2),1065]
+}
+const hillBases=Object.fromEntries(Object.entries(hillGuides).map(([k,[lat,lon,z]])=>[k,[...groundXY(lat,lon),z]]))
+const hillKnots=[...Object.values(hillBases),[-5000,1300,520],[1300,1200,605],[2850,-2200,870],
+ [-2200,-2800,746],[-10500,-3200,820],[-16500,-5500,580],[-11500,1200,225],[400,3100,184]]
+function hillNoise(x,y,unit,offset){
+ x=x/unit+offset;y=y/unit-offset
+ const a=Math.floor(x),b=Math.floor(y),fx=x-a,fy=y-b
+ const u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy)
+ return (luck(a,b)*(1-u)+luck(a+1,b)*u)*(1-v)+(luck(a,b+1)*(1-u)+luck(a+1,b+1)*u)*v
+}
+function profileHeight(x,y){
+ let sum=0,weight=0,nearest=Infinity
+ for(const p of hillKnots){
+  const d=(p[0]-x)**2+(p[1]-y)**2
+  const w=1/((d+48000)*(d+48000))
+  nearest=Math.min(nearest,d);weight+=w;sum+=w*p[2]
+ }
+ const hills=hillNoise(x,y,2150,35)*530+hillNoise(x,y,670,16)*185+hillNoise(x,y,246,9)*67-275
+ return Math.max(38,sum/weight+hills*Math.min(1,nearest/700000))
+}
+// Terrarium PNGs in Web Mercator, z11. Six tiles span the entire study
+// area. Keep the profile terrain until every pixel grid is available.
+const tileSpan=256*2048
+const tilePixel=(lat,lon)=>[(lon+180)/360*tileSpan-1461*256-.5,
+ (1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*tileSpan-969*256-.5]
+function decodeTerrarium(red,green,blue){return red*256+green+blue/256-32768}
+function gridHeight(grid,x,y){
+ const a=Math.floor(x),b=Math.floor(y),fx=x-a,fy=y-b,i=b*768+a
+ return (grid[i]*(1-fx)+grid[i+1]*fx)*(1-fy)+(grid[i+768]*(1-fx)+grid[i+769]*fx)*fy
+}
+function landHeight(x,y){
+ if(!mountain.tiles)return profileHeight(x,y)
+ const [u,v]=tilePixel(9.43-y/metreLat,77.08+x/metreLon)
+ const edge=Math.min(u,v,766-u,510-v)
+ if(edge<=0)return profileHeight(x,y)
+ const z=gridHeight(mountain.tiles,u,v)
+ return edge>=18?z:z*edge/18+profileHeight(x,y)*(1-edge/18)
+}
+function platformRadius(k){return k==='temple'?246:k==='pamba'?184:k==='nil'?185:53}
+function terrainHeight(x,y){
+ let z=landHeight(x,y)
+ for(const k in mountain.anchors){
+  const p=mountain.anchors[k],r=platformRadius(k),a=Math.abs(x-p[0]),b=Math.abs(y-p[1])
+  if(a>r*1.9||b>r*1.9)continue
+  const d=Math.max(a,b,(a+b)*.62)/r
+  if(d<=1)return p[2]
+  if(d<1.85){
+   const f=(d-1)/.85
+   z=p[2]+(z-p[2])*f*f*(3-2*f)
+  }
+ }
+ return z
+}
+async function loadRelief(){
+ if(mountain.status==='loading'||mountain.tiles)return
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),15000)
+ mountain.status='loading';terrainBadge()
+ try{
+  const grid=new Float32Array(768*512)
+  await Promise.all(Array.from({length:6},async(_,i)=>{
+   const a=i%3,b=Math.floor(i/3)
+   const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/'+(1461+a)+'/'+(969+b)+'.png'
+   const r=await fetch(url,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!r.ok)throw Error('Elevation tile unavailable')
+   const bitmap=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none'})
+   if(bitmap.width!==256||bitmap.height!==256){bitmap.close();throw Error('Tile dimensions')}
+   const tile=document.createElement('canvas')
+   tile.width=256;tile.height=256
+   const context=tile.getContext('2d')
+   context.drawImage(bitmap,0,0);bitmap.close()
+   const pixels=context.getImageData(0,0,256,256).data
+   for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+    const j=4*(y*256+x)
+    const h=decodeTerrarium(pixels[j],pixels[j+1],pixels[j+2])
+    if(pixels[j+3]!==255||h< -150||h>4000)throw Error('Invalid terrain sample')
+    grid[(b*256+y)*768+a*256+x]=h
+   }
+  }))
+  const above=mountain.z-terrainHeight(mountain.x,mountain.y)
+  mountain.tiles=grid;mountain.status='ready'
+  buildMountain()
+  mountain.z=terrainHeight(mountain.x,mountain.y)+above
+ }catch{ctl.abort();mountain.status='offline'}
+ finally{clearTimeout(timeout);terrainBadge();bufferDirty=true}
+}
+function atBase(k,x,y,z=0){
+ const p=mountain.anchors[k]
+ return [p[0]+x,p[1]+y,p[2]+z]
+}
+function routeDeck(k){
+ const at=(site,...points)=>points.map(p=>atBase(site,...p))
+ const ground=(...points)=>points.map(([x,y])=>[x,y,null])
+ // Separate the approach and return lanes and route people over the
+ // raised footbridges, through the waiting hall and up the 18 steps.
+ const shape={
+  road:[...ground([-8950,6530],[-8550,5960],[-8100,6210],[-7780,5100]),...at('nil',[-210,68],[-138,54],[-84,33],[2,33])],
+  nil:[...at('nil',[4,33],[72,33],[100,-29],[92,-137],[113,-271]),...ground([-6520,4040],[-6200,4390],[-5100,4020],[-4230,4650],[-3730,4300])],
+  check:[...ground([-2520,3500],[-1930,3570],[-1550,2990],[-1230,2870]),...at('pamba',[35,304],[12,140],[-51,111],[-74,73],[-29,43])],
+  pamba:at('pamba',[-41,25],[-41,-12]),
+  ghat:[...at('pamba',[-79,3],[-87,-7,6],[-87,-117,6],[-19,-208]),...ground([-1240,1430],[-1090,1340],[-1270,1200])],
+  neeli:ground([-1210,1060],[-1470,985],[-1220,872]),
+  appa:ground([-1170,617],[-995,616],[-1080,440]),sabari:ground([-869,211],[-853,306]),
+  mar:ground([-534,144],[-443,139],[-367,-92]),sara:at('temple',[-16,346],[0,268],[0,136]),
+  hall:at('temple',[0,84],[0,70]),steps:at('temple',[0,53,8.55],[0,30,8.55]),
+  temple:at('temple',[33,31,8.6],[38,-38,8.6],[56,-58,8],[56,-102,8]),
+  malik:at('temple',[24,-96,2.4],[-53,-89],[-55,34],[-57,51],[-57,68]),
+  prasad:at('temple',[-26,64,1],[-16,48,8.6],[18,47,8.6],[38,37,8],[53,50,7],[53,85,7]),
+  chan:[...at('temple',[44,143,7],[45,306,7]),...ground([354,89],[164,440],[240,730],[-143,950],[-12,1190])],
+  swamy:[...ground([-334,1592],[-521,1524],[-576,1850]),...at('pamba',[226,158],[114,43],[32,43])],
+  back:[...at('pamba',[12,140],[35,304]),...ground([-1470,2870],[-1820,3650],[-3060,4500],[-4310,4810],[-5490,4420],[-5840,4780]),...at('nil',[78,240],[56,150],[63,33],[-84,33])],
+  alt:[...at('pamba',[45,-27,5],[30,-128,5]),...ground([-745,1460],[-923,1250])],
+  up:ground([-507,793],[-869,587],[-495,420]),sath:ground([1240,-7930],[675,-6610],[1550,-6350],[1120,-5770]),
+  pul:[...ground([1260,-4300],[1770,-3730],[946,-2720],[1315,-2120],[625,-1520],[587,-645]),...at('temple',[244,141],[30,199])],
+  erum:ground([-24800,-4920],[-23620,-3550],[-22900,-3720]),
+  perur:ground([-21150,-2900],[-20650,-2260]),koyi:ground([-18640,-2210],[-18580,-1570]),
+  kala:ground([-16900,-1460],[-16725,-950]),azh:ground([-15775,-510],[-14700,-709]),
+  inchi:ground([-12960,150],[-12570,-419]),mukku:ground([-10730,-328],[-9860,65],[-9210,-712]),
+  kari:[...ground([-7080,-166],[-6490,453],[-5310,171],[-4620,1310],[-3190,955],[-2900,1340],[-1900,1580]),...at('pamba',[-163,14],[-79,14])]
+ }
+ return [mountain.stops[pathStart(k)],...shape[k],mountain.stops[pathEnd(k)]]
+}
+function buildTrail(k){
+ const knots=routeDeck(k),points=[],distances=[0]
+ const start=pathStart(k),end=pathEnd(k)
+ const local=siteFor[start]&&siteFor[start]===siteFor[end]
+ for(let j=1;j<knots.length;j++){
+  const a=knots[j-1],b=knots[j]
+  const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/(local?2:14)))
+  for(let i=points.length?1:0;i<=n;i++){
+   const f=i/n,x=a[0]+f*(b[0]-a[0]),y=a[1]+f*(b[1]-a[1])
+   const h=terrainHeight(x,y)
+   let z=a[2]!==null&&b[2]!==null&&Math.hypot(b[0]-a[0],b[1]-a[1])<335?
+    a[2]*(1-f)+b[2]*f:h
+   if(k==='steps'&&j===1)z=mountain.anchors.temple[2]+Math.min(18,Math.floor(18*f)+1)*8.5/18
+   const prev=points.at(-1)
+   if(prev)distances.push(distances.at(-1)+Math.hypot(x-prev[0],y-prev[1],z-prev[2]))
+   points.push([x,y,z+.17])
+  }
+ }
+ const length=distances.at(-1)
+ return {points,length,at(f,lateral=0){
+  const d=clamp(f,0,1)*length
+  let i=1,hi=distances.length-1
+  while(i<hi){const m=(i+hi)>>1;if(distances[m]<d)i=m+1;else hi=m}
+  const a=points[i-1],b=points[i],t=(d-distances[i-1])/(distances[i]-distances[i-1]||1)
+  const angle=Math.atan2(b[1]-a[1],b[0]-a[0])
+  return [a[0]+(b[0]-a[0])*t-Math.sin(angle)*lateral,a[1]+(b[1]-a[1])*t+Math.cos(angle)*lateral,a[2]+(b[2]-a[2])*t,angle]
+ }}
+}
+function buildMountain(){
+ const m=mountain
+ for(const [k,[x,y]] of Object.entries(hillBases))m.anchors[k]=[x,y,landHeight(x,y)]
+ for(const k of ids){
+  const site=siteFor[k]
+  const coord=site?hubMarks[site][k]:[0,0,0]
+  const z={home:0,pamba:0,ghat:0,temple:8.55,malik:2.4,steps:0,hall:0,chan:7}[k]||0
+  m.stops[k]=atBase(site||k,coord[0],coord[1],z)
+ }
+ for(const k of Object.keys(edges))m.paths[k]=buildTrail(k)
+ m.corridors=new Map()
+ for(const {points} of Object.values(m.paths))for(const p of points){
+  for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){
+   const key=(Math.floor(p[0]/30)+u)*100000+Math.floor(p[1]/30)+v
+   if(!m.corridors.has(key))m.corridors.set(key,[])
+   m.corridors.get(key).push(p)
+  }
+ }
+ m.meshes={};m.cache=null;m.revision++
+}
+
+
+// A small perspective renderer. Camera space is in metres. Reciprocal depth
+// is linear over the projected triangle and resolves occlusion per pixel.
+// Keep the static terrain, structures and their depth between animated frames.
+function rgb(r,g,b){return (255<<24)|(clamp(b,0,255)<<16)|(clamp(g,0,255)<<8)|clamp(r,0,255)}
+const pigmentCache=new Map()
+function pigment(hex){
+ if(typeof hex==='number')return hex
+ if(!pigmentCache.has(hex))pigmentCache.set(hex,rgb(parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)))
+ return pigmentCache.get(hex)
+}
+function tint(color,brightness=1,mist=0){
+ const c=pigment(color),shade=brightness*(1-mist)
+ return rgb((c&255)*shade+187*mist,((c>>8)&255)*shade+205*mist,((c>>16)&255)*shade+203*mist)
+}
+function cameraLens(m,w,h){
+ const sy=sin(m.yaw),cy=cos(m.yaw),sp=sin(m.pitch),cp=cos(m.pitch)
+ const focal=Math.min(h*1.17,w*1.35),mx=w*.5,my=h*.46
+ const D=m.distance,near=Math.max(.65,D*.012)
+ function project(p){
+  const x=p[0]-m.x,y=p[1]-m.y,z=p[2]-m.z
+  const across=cy*x-sy*y,along=sy*x+cy*y,d=D-cp*along-sp*z
+  const k=focal/Math.max(near,d)
+  return [mx+k*across,my+k*(sp*along-cp*z),d,k]
+ }
+ // Intersect the view ray with the horizontal plane at the focus.
+ function planePoint(x,y){
+  const v=(y-my)/focal,u=(x-mx)/focal
+  const b=v*D/Math.max(.12,sp+v*cp),a=u*(D-cp*b)
+  return [m.x+a*cy+b*sy,m.y-a*sy+b*cy]
+ }
+ return {project,planePoint,focal,mx,my,near,sp,cp,sy,cy}
+}
+class MountainFrame{
+ constructor(width,height,scale){
+  this.w=width;this.h=height;this.scale=scale
+  this.surface=document.createElement('canvas')
+  this.surface.width=width;this.surface.height=height
+  this.brush=this.surface.getContext('2d')
+  this.image=this.brush.createImageData(width,height)
+  this.color=new Uint32Array(this.image.data.buffer)
+  this.depth=new Float32Array(width*height)
+  this.baseColor=new Uint32Array(width*height)
+  this.baseDepth=new Float32Array(width*height)
+  this.key=''
+ }
+ start(m){
+  this.lens=cameraLens(m,this.w,this.h)
+  this.project=this.lens.project
+  this.haze=1/(850+m.distance*1.42)
+  this.eyeDistance=m.distance
+ }
+ sky(){
+  this.depth.fill(0)
+  for(let y=0;y<this.h;y++){
+   const f=Math.min(1,y/this.h*2.2)
+   this.color.fill(rgb(134+85*f,186+43*f,204+21*f),y*this.w,(y+1)*this.w)
+  }
+ }
+ store(){
+  this.baseColor.set(this.color);this.baseDepth.set(this.depth)
+ }
+ restore(){
+  this.color.set(this.baseColor);this.depth.set(this.baseDepth)
+ }
+ fog(d){return Math.min(.91,Math.max(0,(d-this.eyeDistance*.77)*this.haze*.71))}
+ // Scan convert at pixel centres. The two halves share the longest edge.
+ triangle(a,b,c,color,bias=0){
+  const near=this.lens.near
+  if(a[2]<near||b[2]<near||c[2]<near){
+   // Clip against the eye plane. A single corner behind the camera must
+   // not make the whole forecourt disappear on a close orbit.
+   if(a[2]<near&&b[2]<near&&c[2]<near)return
+   const points=[],{mx,my}=this.lens
+   let u=c
+   for(const v of [a,b,c]){
+    if((u[2]<near)!==(v[2]<near)){
+     const t=(near-u[2])/(v[2]-u[2])
+     const l=(1-t)*Math.max(near,u[2])/near,r=t*Math.max(near,v[2])/near
+     points.push([mx+(u[0]-mx)*l+(v[0]-mx)*r,my+(u[1]-my)*l+(v[1]-my)*r,near])
+    }
+    if(v[2]>=near)points.push(v)
+    u=v
+   }
+   for(let i=2;i<points.length;i++)this.triangle(points[0],points[i-1],points[i],color,bias)
+   return
+  }
+  if(a[1]>b[1]){const t=b;b=a;a=t}
+  if(b[1]>c[1]){const t=b;b=c;c=t}
+  if(a[1]>b[1]){const t=b;b=a;a=t}
+  const w=this.w,h=this.h
+  if(c[1]<0||a[1]>=h||Math.max(a[0],b[0],c[0])<0||Math.min(a[0],b[0],c[0])>=w)return
+  const first=Math.max(0,Math.ceil(a[1]-.5)),last=Math.min(h,Math.ceil(c[1]-.5))
+  if(first>=last)return
+  const az=1/a[2],bz=1/b[2],cz=1/c[2]
+  const dx=(c[0]-a[0])/(c[1]-a[1]),dz=(cz-az)/(c[1]-a[1])
+  const cross=b[0]-a[0]-dx*(b[1]-a[1])
+  if(Math.abs(cross)<1e-7)return
+  const across=(bz-az-dz*(b[1]-a[1]))/cross
+  const depth=this.depth,buffer=this.color
+  for(let half=0;half<2;half++){
+   const p=half?b:a,q=half?c:b
+   const start=Math.max(first,Math.ceil(p[1]-.5)),end=Math.min(last,Math.ceil(q[1]-.5))
+   if(start>=end)continue
+   const step=(q[0]-p[0])/(q[1]-p[1])
+   for(let row=start;row<end;row++){
+    const dy=row+.5-a[1],u=a[0]+dx*dy,v=p[0]+step*(row+.5-p[1])
+    const lo=Math.max(0,Math.ceil(Math.min(u,v)-.5)),hi=Math.min(w,Math.ceil(Math.max(u,v)-.5))
+    let z=az+dy*dz+(lo+.5-u)*across
+    const limit=row*w+hi
+    for(let i=row*w+lo;i<limit;i++,z+=across){
+     const test=z+bias*z*z
+    if(depth[i]<=test){depth[i]=test;buffer[i]=color}
+    }
+   }
+  }
+ }
+ face(a,b,c,color,bias=0){
+  this.triangle(this.project(a),this.project(b),this.project(c),color,bias)
+ }
+ // Project thin rails, foliage and limbs with depth at both endpoints.
+ beam(a,b,size,color,bias=0){
+  if(a[2]<this.lens.near||b[2]<this.lens.near)return
+  const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)
+  if(len<.5){this.disc(a,size*.5,size*.5,color,bias);return}
+  const x=-dy/len*size*.5,y=dx/len*size*.5
+  const u=[a[0]-x,a[1]-y,a[2]],v=[a[0]+x,a[1]+y,a[2]]
+  const p=[b[0]+x,b[1]+y,b[2]],q=[b[0]-x,b[1]-y,b[2]]
+  this.triangle(u,v,p,color,bias);this.triangle(u,p,q,color,bias)
+ }
+ disc(a,rx,ry,color,bias=0){
+  if(a[2]<this.lens.near||rx<=0||ry<=0)return
+  const x=a[0],y=a[1],z=1/(a[2]-bias),w=this.w
+  for(let j=Math.max(0,Math.ceil(y-ry-.5));j<Math.min(this.h,y+ry-.5);j++){
+   const r=rx*Math.sqrt(Math.max(0,1-((j+.5-y)/ry)**2))
+   const end=j*w+Math.min(w,Math.ceil(x+r-.5))
+   for(let i=j*w+Math.max(0,Math.ceil(x-r-.5));i<end;i++){
+    if(this.depth[i]<=z){this.depth[i]=z;this.color[i]=color}
+   }
+  }
+ }
+ visible(p,pad){
+  return p[2]>this.lens.near&&p[0]>-pad&&p[1]>-pad&&p[0]<this.w+pad&&p[1]<this.h+pad
+ }
+ finish(){
+  this.brush.putImageData(this.image,0,0)
+  ctx.drawImage(this.surface,0,0,viewport.width,viewport.height)
+ }
+}
+
+// Building plans have their own metre-scale coordinates. Capture their
+// original vertices before any isometric transform. All four walls, roof
+// pitches, stairs, queue rails, bridge decks and columns have true depth.
+class SiteGeometry{
+ constructor(origin){
+  this.origin=origin;this.vertices=[];this.faces=[];this.lines=[];this.trees=[];this.layer=0
+ }
+ vertex(p){
+  const o=this.origin
+  return this.vertices.push([p[0]+o[0],p[1]+o[1],(p[2]||0)+o[2]])-1
+ }
+ polygon(points,color,bias=.025){
+  if(!color||color.length===9&&parseInt(color.slice(7),16)<80)return
+  const indices=points.map(p=>this.vertex(p))
+  const c=pigment(color)
+  if(points.every(p=>!p[2]))bias+=Math.min(.018,this.layer++*.000065)
+  for(let i=2;i<indices.length;i++)this.faces.push([indices[0],indices[i-1],indices[i],c,bias])
+ }
+ box(x,y,w,d,h,c,b){
+  const base=block(x,y,w,d,b),top=block(x,y,w,d,b+h)
+  const colors=[.91,.68,.84,1.02]
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4
+   this.polygon([base[i],base[j],top[j],top[i]],tint(c,colors[i]),0)
+  }
+  this.polygon(top,c,.01)
+ }
+ line(points,c,width){
+  if(c.length===9&&parseInt(c.slice(7),16)<80)return
+  const col=pigment(c)
+  if(width<2){
+   for(let i=1;i<points.length;i++)this.lines.push([this.vertex(points[i-1]),this.vertex(points[i]),width,col])
+   return
+  }
+  // A continuous strip with a shared join at every turn. Roads and
+  // riverbanks use several concentric strips in a defined paint order.
+  const bias=.042+.00009*this.layer++
+  let prior=null
+  for(let i=0;i<points.length;i++){
+   const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],p=points[i]
+   const dx=b[0]-a[0],dy=b[1]-a[1],s=width*.5/(Math.hypot(dx,dy)||1)
+   const pair=[-1,1].map(sign=>[p[0]-sign*dy*s,p[1]+sign*dx*s,(p[2]||0)+.06])
+   if(prior)this.polygon([prior[0],prior[1],pair[1],pair[0]],col,bias)
+   prior=pair
+  }
+ }
+ tree(x,y,r){
+  this.trees.push([this.vertex([x,y,0]),r,Math.floor(rnd()*11)])
+ }
+ draw(frame,distance){
+  const p=this.vertices.map(frame.project),fog=frame.fog(distance)
+  const shades=new Map()
+  const shade=c=>{
+   let value=shades.get(c)
+   if(value===undefined){value=tint(c,1,fog);shades.set(c,value)}
+   return value
+  }
+  for(const t of this.faces)frame.triangle(p[t[0]],p[t[1]],p[t[2]],shade(t[3]),t[4])
+  for(const [i,j,width,c] of this.lines){
+   const a=p[i],b=p[j],s=a[3]*width
+   if(s>.4&&distance<2200)frame.beam(a,b,Math.max(.9,s),shade(c),.085)
+  }
+  for(const [i,r,j] of this.trees)forestCrown(frame,p[i],r,j)
+ }
+}
+function makeSiteGeometry(k){
+ const savedSeed=seed,builder=new SiteGeometry(mountain.anchors[k])
+ const old=peopleOn
+ try{
+  meshBuilder=builder;peopleOn=false
+  if(k==='temple')precinct()
+  else if(sites[k])hubGround(k)
+  else campGround(k)
+ }finally{meshBuilder=null;peopleOn=old;seed=savedSeed}
+ return builder
+}
+
+
+// Terrain is sampled in progressively larger cells away from the camera
+// target. The ground is graded into small level pads for the built areas.
+function forestCrown(frame,p,r,index){
+ const w=r*p[3]
+ if(w<.72||!frame.visible(p,w*4))return
+ const s=frame.lens.sp,k=frame.lens.cp
+ const c=['#356643','#446e38','#587f44','#38654b','#608344','#335f3b','#477449','#568642','#6c8b45','#396242','#487550'][index%11]
+ const fog=frame.fog(p[2]),height=r*1.74
+ const crown=[p[0],p[1]-height*p[3]*k,p[2]-height*s]
+ const d=w*(.77+.2*s)
+ if(w>4){
+  frame.disc([p[0]+w*.6,p[1]+w*.26*s,p[2]],w*1.11,w*.65*s,tint('#2d5035',.86,fog),.04)
+  frame.beam(p,crown,w*.2,tint('#61412b',.89,fog))
+ }
+ frame.disc(crown,w,d,tint(c,.7,fog),r*.29)
+ frame.disc([crown[0]-w*.13,crown[1]-d*.22,crown[2]],w*.88,d*.83,tint(c,1.04,fog),r*.38)
+ if(w<2.4)return
+ const n=w<7?4:w<18?9:17
+ for(let i=0;i<n;i++){
+  const a=i*2.39+index*5.37,t=Math.sqrt((i+.6)/n)
+  const dx=.78*t*cos(a),dy=.8*t*sin(a)-.14
+  const rad=(.45-.14*t)*(.78+.31*luck(index,i))
+  frame.disc([crown[0]+dx*w,crown[1]+dy*d,crown[2]],rad*w,rad*d,tint(c,1.09-.23*dx-.25*dy+luck(i,index)*.26,fog),(.48-.09*t)*r)
+ }
+}
+function hillside(frame){
+ const m=mountain,D=m.distance
+ const widthFactor=frame.w/frame.lens.focal
+ const detail=terrainMoving()?.58:D>6000?1.85:1
+ const density=Math.round((viewport.width<610?51:70)*detail)
+ const step=D/density*.84,span=Math.ceil(density*1.26)
+ const spacing=i=>step*i*(1+2.55*Math.pow(Math.abs(i)/span,5))
+ const centerX=Math.round(m.x/step)*step,centerY=Math.round(m.y/step)*step
+ const grid=[]
+ const trees=[]
+ for(let j=-span;j<=span;j++){
+  const row=[],y=centerY+spacing(j)*1.12
+  for(let i=-span;i<=span;i++){
+   const x=centerX+spacing(i)*Math.max(1,widthFactor*.78)
+   const height=terrainHeight(x,y)
+   const p=frame.project([x,y,height])
+   row.push({x,y,height,p})
+  }
+  grid.push(row)
+ }
+ for(let j=1;j<grid.length;j++)for(let i=1;i<grid[j].length;i++){
+  const a=grid[j-1][i-1],b=grid[j-1][i],c=grid[j][i],d=grid[j][i-1]
+  const px=a.p,py=c.p
+  const x=a.x,y=a.y,z=a.height
+  const sx=b.x-x,sy=d.y-y
+  if(!frame.visible(px,(sx+sy)*px[3]*1.8)&&!frame.visible(py,(sx+sy)*py[3]*1.8))continue
+  const slopeX=((b.height+d.height*-1)+(c.height-a.height))/(2*sx)
+  const slopeY=(d.height+c.height-a.height-b.height)/(2*sy)
+  const light=(.71+.62*slopeX+.3*slopeY)/Math.sqrt(1+slopeX*slopeX+slopeY*slopeY)
+  const texture=hillNoise(x,y,421,4)*.43+hillNoise(x,y,128,321)*.29+hillNoise(x,y,38,71)*.23
+  const n=luck(Math.floor(x*.49),Math.floor(y*.49))
+  const grass=z>730&&hillNoise(x,y,590,35)>.47
+  const base=grass?rgb(115+63*texture,143+41*texture,66+60*texture):rgb(42+66*texture,87+60*texture,63+27*texture)
+  const fog=frame.fog(px[2])
+  const shade=.45+.73*light+.03*n
+  frame.triangle(px,b.p,py,tint(base,shade,fog))
+  frame.triangle(px,py,d.p,tint(base,shade+(n-.5)*.028,fog))
+  if(grass||step>145||sx<4.2||n<.21||px[3]*6<.6)continue
+  const u=luck(i,j),v=luck(j,i+814)
+  const tx=x+u*sx,ty=y+v*sy
+  if(inClearing(tx,ty))continue
+  const g=frame.project([tx,ty,z+slopeX*(tx-x)+slopeY*(ty-y)])
+  if(!frame.visible(g,g[3]*18))continue
+  trees.push([g,Math.min(sx*.83,13)*(n*.55+.52),Math.floor(n*378)])
+ }
+ for(const tree of trees)forestCrown(frame,...tree)
+ // Fill very close views with stable, world-anchored groves.
+ if(step<7){
+  const r=Math.min(780,Math.max(120,D*1.78)),cell=9
+  for(let j=Math.floor((m.y-r)/cell);j<=(m.y+r)/cell;j++)for(let i=Math.floor((m.x-r)/cell);i<=(m.x+r)/cell;i++){
+   const x=(i+.96*luck(i,j))*cell,y=(j+.96*luck(j,i))*cell
+   if(inClearing(x,y))continue
+   const p=frame.project([x,y,terrainHeight(x,y)])
+   forestCrown(frame,p,3.5+3.6*luck(i+73,j),Math.floor(luck(j,i+91)*55))
+  }
+ }
+}
+function inClearing(x,y){
+ for(const k in mountain.anchors){
+  const p=mountain.anchors[k],pad=platformRadius(k)
+  if(Math.abs(x-p[0])<pad&&Math.abs(y-p[1])<pad)return true
+ }
+ const nearby=mountain.corridors.get(Math.floor(x/30)*100000+Math.floor(y/30))
+ return !!nearby&&nearby.some(p=>(p[0]-x)**2+(p[1]-y)**2<155)
+}
+function mountainTrails(frame){
+ for(const [k,trail] of Object.entries(mountain.paths)){
+  if(!edgeVisible(k))continue
+  const road=vehicleLink(k),points=trail.points
+  let a=frame.project(points[0])
+  const local=siteFor[pathStart(k)]&&siteFor[pathStart(k)]===siteFor[pathEnd(k)]
+  if(k==='steps')continue
+  for(let i=1;i<points.length;i++){
+   const b=frame.project(points[i])
+   const pad=26*Math.max(a[3],b[3])
+   if(frame.visible(a,pad)||frame.visible(b,pad)){
+    const width=road?10:local?3.7:5.3
+    const bias=Math.min(1.6,.045+mountain.distance*.00018)
+    const w=Math.max(.7,a[3]*width)
+    if(!local){
+     frame.beam(a,b,w*1.28,tint('#786549',1,frame.fog(a[2])),bias)
+     frame.beam(a,b,w,tint(road?'#7b7e79':'#d3b68c',1,frame.fog(a[2])),bias+.035)
+     if(road&&w>6&&i%2)frame.beam(a,b,w*.028,pigment('#fff7da'),bias+.05)
+    }else if(k==='hall'||k==='pamba')frame.beam(a,b,w,pigment('#cfbc97'),.04)
+   }
+   a=b
+  }
+ }
+}
+function drawMountainStatic(frame){
+ frame.sky()
+ hillside(frame)
+ mountainTrails(frame)
+ for(const [k,p] of Object.entries(mountain.anchors)){
+  if(!edgeVisible(k))continue
+  const center=frame.project(p),scale=center[3]
+  const size=scale*platformRadius(k)
+  // A close camera can face away from the site's origin while still
+  // standing inside its grounds. Keep the visible buildings in that case.
+  const within=Math.hypot(mountain.x-p[0],mountain.y-p[1])<platformRadius(k)*1.55
+  if(!within&&(!frame.visible(center,size*2)||size<5))continue
+  if(scale<(sites[k]?.105:.29)){
+   frame.disc(center,size*.63,size*.48,pigment('#b7b29a'),platformRadius(k)*.72)
+   const n=sites[k]?22:4
+   for(let i=0;i<n;i++){
+    const x=(luck(i,492)-.5)*platformRadius(k),y=(luck(i,71)-.5)*platformRadius(k)
+    const a=frame.project([p[0]+x,p[1]+y,p[2]+5])
+    frame.beam(a,[a[0]+scale*15,a[1],a[2]],scale*11,pigment(roofs[i%roofs.length]),1.1)
+   }
+   continue
+  }
+  const site=mountain.meshes[k]??=makeSiteGeometry(k)
+  site.draw(frame,center[2])
+ }
+ frame.store()
+}
+function traceRoutes3D(frame){
+ const D=mountain.distance,r=frame.scale
+ if(!routeOn&&!heat||D<185&&!heat)return
+ for(const [k,trail] of Object.entries(mountain.paths)){
+  if(!edgeVisible(k))continue
+  const leg=sim.paths[k]
+  const width=clamp(1.3+Math.log2(D/750)*.56,1.35,4.7)
+  const local=siteFor[pathStart(k)]&&siteFor[pathStart(k)]===siteFor[pathEnd(k)]
+  if(local&&D>2800)continue
+  const alpha=clamp((D-185)/590,.18,1)
+  ctx.save();ctx.globalAlpha=heat?.93:alpha
+  const count=trail.points.length
+  for(let pass=0;pass<2;pass++){
+   const color=pass?edgeColor(k):'#f4f2de'
+   ctx.strokeStyle=color;ctx.lineWidth=pass?width:width+1.95
+   let previous=null
+   ctx.beginPath()
+   for(let i=0;i<count;i++){
+    const p=frame.project(trail.points[i])
+    if(!frame.visible(p,35)){previous=null;continue}
+    const x=p[0]/r,y=p[1]/r
+    if(previous)ctx.lineTo(x,y);else ctx.moveTo(x,y)
+    previous=p
+   }
+   ctx.stroke()
+  }
+  if(heat&&leg){
+   for(let j=0;j<leg.bins.length;j++){
+    if(!leg.bins[j])continue
+    const p=frame.project(trail.at(j/leg.bins.length)),q=frame.project(trail.at((j+1)/leg.bins.length))
+    if(frame.visible(p,12)&&q[2]>frame.lens.near)line([[p[0]/r,p[1]/r],[q[0]/r,q[1]/r]],pathColour(leg,j),width+1)
+   }
+  }
+  ctx.restore()
+ }
+}
+
+
+// Resolve a figure from its actual simulation state. Share the queue layout
+// with the plan view. Route distance is the fraction of the model path.
+function walk3D(p,f){
+ const l=sim.paths[p.path]
+ const progress=(p.prev+(p.pos-p.prev)*f)/l.length
+ const lateral=(p.lane-(l.lanes.length-1)/2)*Math.min(.85,4.8/l.lanes.length)
+ return mountain.paths[p.path].at(progress,lateral)
+}
+function ride3D(v,f){
+ return mountain.paths[v.from].at((v.prev+(v.progress-v.prev)*f)/v.minutes,1.8)
+}
+function queue3D(k,kind,i,n,q,f){
+ const p=atBase(siteFor[k]||k,...localQueuePoint(k,kind,i,n,q.out,queueShift(q,f)))
+ p[2]+=.13
+ return p
+}
+function personPoint3D(p,f){
+ if(p.path)return walk3D(p,f)
+ if(p.ride)return ride3D(p.ride,f)
+ if(p.at==='exit')return mountain.stops.home
+ let point
+ stationGroups(p.at,(kind,q,active)=>{
+  if(point)return
+  const size=active?.size||0
+  const i=q.a.indexOf(p,q.i)
+  const rank=i>=0?i-q.i+size:active?.has(p)?[...active].indexOf(p):-1
+  if(rank>=0)point=queue3D(p.at,kind,rank,q.n+size,q,f)
+ })
+ return point||mountain.stops[p.at]
+}
+function pilgrim3D(frame,p,pos,base,f,officer=false){
+ const [x,y,z,angle=-Math.PI/2]=pos
+ const scale=p.age===0?.76:p.age===3?.93:1
+ const unit=base[3]*scale
+ const body=officer?'#af8854':clothes[p.id%clothes.length]
+ const shadow=pigment('#705f46'),garment=pigment(body),hair=pigment('#242227')
+ const skin=pigment(['#8b462d','#bd7652','#995333','#87432c'][p.id%4])
+ const torso=frame.project([x,y,z+1.12*scale])
+ if(unit<3.4){
+  frame.disc(torso,Math.max(1,unit*.35),Math.max(1.3,unit*.65),garment,.11)
+  return
+ }
+ const depth=frame.baseDepth[Math.floor(torso[1])*frame.w+Math.floor(torso[0])]
+ if(depth&&depth>1/(torso[2]-.32))return
+ frame.disc(base,unit*.35,unit*.18,shadow,.09)
+ const forward=cos(angle)*scale,side=sin(angle)*scale
+ const joint=(a,b,h)=>frame.project([x+a*forward-b*side,y+a*side+b*forward,z+h*scale])
+ const stride=p.path&&!p.stopped?sin((sim.t-1+f)*8.87+p.id*3.3):0
+ const head=joint(.055,0,1.58+.035*Math.abs(stride))
+ if(unit>7.5){
+  for(const sign of [-1,1]){
+   const step=stride*sign
+   const foot=joint(.32*step,.11*sign,.06+Math.max(0,-step)*.14)
+   const knee=joint(.16*step+.085,.11*sign,.47)
+   frame.beam(foot,knee,.118*unit,skin)
+   frame.beam(knee,joint(0,.105*sign,.85),.205*unit,garment)
+   frame.beam(joint(.075,.2*sign,1.36),joint(.05-.22*step,.25*sign,.83),.112*unit,skin)
+  }
+ }else frame.beam(base,torso,unit*.25,skin)
+ frame.beam(joint(0,0,.55),joint(0,0,.96),unit*.435,garment)
+ frame.beam(joint(0,0,.89),joint(.055,0,1.4),unit*.415,officer?garment:p.id%3?garment:skin)
+ frame.disc(joint(.04,0,1.37),.235*unit,.122*unit,tint(body,1.36),.09)
+ if(unit>8&&!officer){
+  frame.beam(joint(.135,.16,1.4),joint(.17,-.15,.93),unit*.078,pigment(p.id%4?'#c77625':'#f2dcc0'),.1)
+ }
+ frame.disc(head,.135*unit,.16*unit,skin,.1)
+ frame.disc(joint(.025,0,1.68),unit*.14,unit*.11,officer?pigment('#715431'):hair,.13)
+ if(!officer&&p.id%3===1&&p.at!=='home'){
+  frame.disc(joint(.02,0,1.85),unit*.21,unit*.135,pigment(p.id%2?'#d58233':'#2a3948'),.14)
+ }
+ if(!officer&&unit/frame.scale>=3)personHits.push({p,k:p.path?pathStart(p.path):p.at,px:torso[0]/frame.scale,py:torso[1]/frame.scale,r:clamp(.38*unit/frame.scale,4,14)})
+}
+function shuttle3D(frame,point,k){
+ const [x,y,z,yaw]=point
+ const size=frame.project(point)[3]
+ const a=cos(yaw),b=sin(yaw)
+ const vertex=(u,v,h)=>frame.project([x+a*u-b*v,y+b*u+a*v,z+h])
+ const panel=(p,q,r,s,col)=>{
+  frame.triangle(p,q,r,pigment(col))
+  frame.triangle(r,s,p,pigment(col))
+ }
+ const L=k==='road'?2.4:5,W=L>3?1.24:1,H=L>3?3.1:1.8
+ for(const side of [-1,1]){
+  const face=(u,v,h)=>vertex(u*side,v*side,h)
+  const strip=(h,t,col)=>{
+   panel(face(-L,W,h),face(L,W,h),face(L,W,t),face(-L,W,t),col)
+   panel(face(L,W,h),face(L,-W,h),face(L,-W,t),face(L,W,t),col)
+  }
+  strip(.24,H*.48,L>3?'#a9412a':'#455e76')
+  strip(H*.48,H*.59,'#eee6c1')
+  strip(H*.59,H*.93,'#23424d')
+  strip(H*.93,H,'#bcbeb4')
+  if(size>2.6)for(let i=-L;i<=L;i+=1.32)frame.beam(face(i,W,.59*H),face(i,W,H),.13*size,pigment('#c9c0a8'),.02)
+ }
+ panel(vertex(-L,-W,H),vertex(-L,W,H),vertex(L,W,H),vertex(L,-W,H),'#faf4e7')
+}
+function parkedVehicles3D(frame){
+ for(const k of ['nil','pamba']){
+  const pos=mountain.anchors[k],a=frame.project(pos)
+  if(!frame.visible(a,160*a[3])&&Math.hypot(pos[0]-mountain.x,pos[1]-mountain.y)>220||a[3]<.29)continue
+  const key=k+'Parking',stamp=sim.parked+','+sim.cfg.parking+','+sim.cfg.buses
+  let mesh=mountain.meshes[key]
+  if(!mesh||mesh.stamp!==stamp){
+   mesh=new SiteGeometry(pos)
+   try{meshBuilder=mesh;localVehicles(k)}finally{meshBuilder=null}
+   mesh.stamp=stamp
+   mountain.meshes[key]=mesh
+  }
+  mesh.draw(frame,a[2])
+ }
+}
+function mountainPopulation(frame,f){
+ parkedVehicles3D(frame)
+ personHits.length=0
+ const occupied=new Set()
+ function drawOne(p,pos,officer=false){
+  const a=frame.project(pos)
+  if(!frame.visible(a,a[3]*2))return
+  const gap=Math.max(2.5,a[3]*.36)
+  const cell=Math.floor(a[0]/gap)*100000+Math.floor(a[1]/gap)
+  if(!officer&&occupied.has(cell))return
+  occupied.add(cell)
+  pilgrim3D(frame,p,pos,a,f,officer)
+ }
+ for(const k of visibleIds()){
+  const site=siteFor[k]||k,pos=mountain.stops[k],center=frame.project(pos)
+  const radius=platformRadius(site)*1.25
+  if(!frame.visible(center,center[3]*radius)&&Math.hypot(pos[0]-mountain.x,pos[1]-mountain.y)>radius)continue
+  if(guards)for(let i=0;i<Math.min(24,sim.cfg.places[k].police);i++){
+   drawOne({id:i,age:1},[pos[0]-8+i%12*1.3,pos[1]+5+Math.floor(i/12)*1.3,pos[2]+.12],true)
+  }
+  if(!peopleOn||!sim.places[k].here||center[3]<.22)continue
+  stationGroups(k,(kind,q,active)=>{
+   const size=active?.size||0,n=q.n+size
+   if(!n)return
+   const stride=Math.max(1,Math.ceil(n/clamp(130*center[3],30,1900)))
+   if(active){
+    let i=0
+    for(const p of active){if(i%stride===0)drawOne(p,queue3D(k,kind,i,n,q,f));i++}
+   }
+   for(let i=0;i<q.n;i+=stride)drawOne(q.a[q.i+i],queue3D(k,kind,i+size,n,q,f))
+  })
+ }
+ if(!peopleOn)return
+ for(const l of Object.values(sim.paths)){
+  if(!l.count||!edgeVisible(l.id))continue
+  const trail=mountain.paths[l.id]
+  const gap=2.4*mountain.distance/frame.lens.focal*l.length/trail.length
+  for(const lane of l.lanes){
+   let prev=Infinity
+   for(let i=lane.i;i<lane.a.length;i++){
+    const p=lane.a[i]
+    if(prev-p.pos<gap)continue
+    prev=p.pos
+    drawOne(p,walk3D(p,f))
+   }
+  }
+ }
+ for(const k of roadKeys){
+  let last=Infinity
+  for(const v of sim.places[k].link){
+   const pos=ride3D(v,f),p=frame.project(pos)
+   if(!frame.visible(p,p[3]*7)||Math.abs(last-v.progress)*mountain.paths[k].length/v.minutes<Math.max(11,5/p[3]))continue
+   last=v.progress
+   if(p[3]<.44)frame.disc(p,2.2,1.6,pigment('#e4ba68'),.6)
+   else shuttle3D(frame,pos,k)
+  }
+ }
+}
+
+
+// All map controls keep a single running population and clock.
+const mountainMin=12,mountainMax=56000
+const terrainMoving=()=>performance.now()-lastMove<110
+function terrainBadge(){
+ const m=mountain,el=$('terrainBadge')
+ const source={idle:tr('Profile','രേഖാചിത്രം'),loading:tr('Loading…','ലോഡ്…'),offline:tr('Offline profile','ഓഫ്‌ലൈൻ'),ready:tr('Elevation tiles','ഭൂപ്രകൃതി')}[m.status]
+ const label=source+' · ~'+fmt(terrainHeight(m.x,m.y))+' m'
+ const state=language+label
+ if(el.dataset.state===state)return
+ el.dataset.state=state;el.textContent=label
+ el.title=tr('Ground elevation at the centre · terrain sources and controls','മധ്യത്തിലെ ഏകദേശ ഉയരം · വിവരങ്ങളും നിയന്ത്രണങ്ങളും')
+}
+// Elevation is sampled along the displayed line. Distances are the same
+// configurable path lengths used to advance the walkers in the simulation.
+function routeProfile(start,end){
+ const samples=[],stops=[]
+ let distance=0,k=start
+ for(let i=0;i<ids.length;i++){
+  stops.push({k,distance,z:mountain.stops[k][2]})
+  if(k===end)break
+  const path=sim.paths[k],line=mountain.paths[k]
+  const steps=clamp(Math.ceil(path.length/36),4,150)
+  for(let j=0;j<steps;j++){
+   const f=j/steps
+   samples.push([distance+f*path.length,line.at(f)[2]])
+  }
+  distance+=path.length;k=path.dest
+ }
+ samples.push([distance,stops.at(-1).z])
+ const bottom=Math.floor(Math.min(...samples.map(p=>p[1]))/50)*50
+ const top=Math.max(bottom+50,Math.ceil(Math.max(...samples.map(p=>p[1]))/50)*50)
+ const x=d=>+(590*d/distance+12).toFixed(2),y=z=>+(104-95*(z-bottom)/(top-bottom)).toFixed(2)
+ const points=samples.map(([d,z])=>x(d)+','+y(z)).join(' ')
+ const title=translate(names(start))+' → '+translate(names(end))
+ const km=num(distance/1000,1)+' km'
+ const svg='<svg viewBox="0 0 614 112" role="img" aria-label="'+title+' · '+km+'">'+
+  '<path d="M12 104H602M12 56H602M12 9H602" fill="none" stroke="#d6e5dd" stroke-dasharray="4 4"/>'+
+  '<polygon fill="#cce7d8" points="12,104 '+points+' 602,104"/>'+
+  '<polyline fill="none" points="'+points+'" stroke="#09705b" stroke-width="3" stroke-linejoin="round"/>'+
+  stops.map(p=>'<circle r="4.6" fill="#fff" stroke="#075042" stroke-width="2.4" cx="'+x(p.distance)+'" cy="'+y(p.z)+'"><title>'+translate(names(p.k))+' · ~'+fmt(p.z)+' m</title></circle>').join('')+'</svg>'
+ return '<div class="altitudePanel"><div class="row"><strong>'+title+'</strong><span>'+km+'</span></div>'+
+  '<div class="altGraph"><div><small>'+top+' m</small><small>'+bottom+' m</small></div>'+svg+'</div>'+
+  '<div class="altStops">'+stops.map(p=>'<button data-do="locate-'+p.k+'">'+translate(lab[p.k][0])+' <b>~'+fmt(p.z)+' m</b></button>').join('')+'</div></div>'
+}
+const profileRoutes=[['pamba','temple'],['erum','ghat'],['sath','temple'],['temple','back']]
+function elevationProfiles(){
+ const focus=mountain.focused
+ const section=zoneFor[focus]==='erum'?1:zoneFor[focus]==='sath'?2:returns.includes(focus)||focus==='malik'?3:0
+ return '<div class="altProfiles"><label>'+tr('Elevation profile · model distances','ഉയരം · മാതൃകയിലെ ദൂരങ്ങൾ')+
+  '<select id="profileRoute">'+selectHTML(Object.fromEntries(profileRoutes.map(([a,b],i)=>[i,translate(names(a))+' → '+translate(names(b))])),section)+'</select></label>'+
+  '<div id="altChart">'+routeProfile(...profileRoutes[section])+'</div></div>'
+}
+function terrainInfo(){
+ const ready=mountain.status==='ready'
+ const state=ready?tr('Elevation tiles loaded','ഉയരത്തിന്റെ ഡാറ്റ ലഭിച്ചു'):tr('Illustrative elevation profile','ഏകദേശ ഉയരങ്ങൾ')
+ const description=tr('Drag to orbit and tilt. Choose Pan or hold Shift to move. Pinch or scroll to zoom. Pick a place or a path to go closer. Tap a pilgrim to inspect their journey.',
+  'കാഴ്ച തിരിക്കാൻ വലിക്കുക. നീക്കാൻ പാൻ തിരഞ്ഞെടുക്കുക. അടുത്തുകാണാൻ രണ്ട് വിരലുകൾ അകത്തുക. യാത്ര അറിയാൻ തീർഥാടകനെ തിരഞ്ഞെടുക്കുക.')
+ const limits=tr('The height is the approximate ground level at the centre. Routes, buildings, elevation between landmarks and individual positions are illustrative. The simulation uses its own path lengths and travel times. Do not use this view for navigation.',
+  'കേന്ദ്രത്തിലെ ഉയരം ഏകദേശമാണ്. വഴികളും കെട്ടിടങ്ങളും ആളുകളുടെ സ്ഥാനവും ഉദാഹരണങ്ങളാണ്. വഴി കണ്ടെത്താൻ ഉപയോഗിക്കരുത്.')
+ const source=officialLink('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','Mapzen Terrain Tiles')+' · SRTM data courtesy of the U.S. Geological Survey · © '+officialLink('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')
+ const connection=tr('Loading terrain requests six public tiles for this region from AWS. The built-in profile is available offline.','ഭൂപ്രകൃതി വിവരങ്ങൾക്ക് AWS-ൽ നിന്ന് ആറ് ചിത്രങ്ങൾ ലഭ്യമാക്കും. ഓഫ്‌ലൈനിലും മാതൃക ലഭ്യമാണ്.')
+ modal(tr('Terrain & controls','ഭൂപ്രകൃതിയും നിയന്ത്രണങ്ങളും'),'<h3>'+state+'</h3>'+elevationProfiles()+'<p>'+description+'</p>'+note(limits)+'<p class="small">'+connection+'</p><p class="small">'+source+'</p>',but('close','Close')+(ready||mountain.status==='loading'?'':but('loadTerrain',tr('Load terrain','ഭൂപ്രകൃതി ലഭ്യമാക്കുക'),'primary')))
+ $('profileRoute').onchange=e=>$('altChart').innerHTML=routeProfile(...profileRoutes[Number(e.target.value)])
+}
+function mountainControls(){
+ const m=mountain
+ $('terrainTools').hidden=$('terrainBadge').hidden=!m.enabled
+ for(const [id,enabled] of [['mapPlan',!m.enabled],['map3D',m.enabled],['orbitMode',m.mode==='orbit'],['panMode',m.mode==='pan']]){
+  $(id).setAttribute?.('aria-pressed',String(enabled))
+  $(id).className=enabled?'chosen':''
+ }
+ $('orbitMode').textContent=tr('Orbit','തിരിക്കുക')
+ $('panMode').textContent=tr('Pan','നീക്കുക')
+ $('trailView').textContent=tr('Ascent','കയറ്റം')
+ $('scaleValue').setAttribute?.('aria-label',m.enabled?tr('3D camera distance','ക്യാമറയുടെ ദൂരം'):tr('Map zoom','ഭൂപടത്തിന്റെ വലുപ്പം'))
+ const tips=m.enabled?tr('3D. Drag to orbit, Shift-drag to pan, scroll or pinch to zoom. Use arrow keys to move.','കാഴ്ച തിരിക്കാൻ വലിക്കുക. നീക്കാൻ പാൻ തിരഞ്ഞെടുക്കുക.'):'Full route. Scroll or pinch to zoom, drag to pan. Use plus, minus, arrows and 0 for the whole route.'
+ canvas.setAttribute?.('aria-label',tips)
+ if(m.enabled)terrainBadge()
+}
+function setMountain(enabled){
+ const m=mountain
+ if(enabled===m.enabled)return
+ flight=null;drag=null;gesture=null;lastTap=null;touches.clear()
+ m.enabled=enabled
+ if(enabled){
+  $('locator').hidden=true
+  if(!m.revision)buildMountain()
+  if(detail)mountainFocus(current)
+  else if(!m.visited)mountainFocus('temple')
+  else if(m.focused==='all')mountainFull()
+  m.visited=true
+  if(window.location?.origin==='https://techneram.github.io'&&m.status==='idle')loadRelief()
+ }else{
+  if(detail)focusPlace(current)
+  else fitRoute()
+  m.cache=null
+ }
+ mountainControls();activeButtons();invalidate()
+}
+function mountainTarget(point,distance,k,yaw=.31,pitch=.62){
+ const m=mountain
+ m.x=point[0];m.y=point[1];m.z=point[2];m.distance=distance
+ m.pitch=pitch;m.yaw=yaw;m.focused=k
+ lastMove=-200;bufferDirty=true
+ $('bubble').style.display='none'
+ activeButtons()
+}
+function mountainFocus(k){
+ const m=mountain
+ const close=m.focused===k&&m.distance<390&&m.visited
+ const p=m.stops[k]
+ if(k==='temple')return mountainTarget(atBase('temple',0,close?29:35,8),close?91:189,k,.34,.55)
+ if(k==='pamba')return mountainTarget(atBase('pamba',-12,close?15:-18,1),close?114:355,k,-.37,.8)
+ if(k==='nil')return mountainTarget(atBase('nil',0,close?38:3,2),close?132:369,k,.28,.86)
+ if(k==='steps')return mountainTarget(atBase('temple',0,60,5),close?27:64,k,.18,.47)
+ mountainTarget([p[0],p[1],p[2]+1],close?38:siteFor[k]?88:120,k)
+}
+function mountainFull(){
+ const fit=Math.min(viewport.height*1.17/viewport.width,1.35)
+ mountainTarget([-11900,-970,430],Math.max(24600,34200*fit),'all',0,1.17)
+}
+function mountainAscent(){
+ const fit=Math.min(viewport.height*1.17/viewport.width,1.35)
+ mountainTarget([-620,930,362],Math.max(3790,3210*fit),'ascent',.16,.9)
+}
+function mountainStart(x,y,distance=1){
+ const {yaw,pitch}=mountain
+ return {x,y,distance,yaw,pitch,range:mountain.distance,ground:terrainHeight(mountain.x,mountain.y),
+  origin:[mountain.x,mountain.y,mountain.z],lens:cameraLens(mountain,viewport.width,viewport.height)}
+}
+function moveMountain(action,x,y,factor=1,pan=false){
+ const m=mountain
+ if(pan){
+  const a=action.lens.planePoint(action.x,action.y)
+  m.distance=clamp(action.range/factor,mountainMin,mountainMax)
+  const b=cameraLens({...m,x:action.origin[0],y:action.origin[1]},viewport.width,viewport.height).planePoint(x,y)
+  m.x=clamp(action.origin[0]+a[0]-b[0],-28500,5350)
+  m.y=clamp(action.origin[1]+a[1]-b[1],-13500,10500)
+  m.z=terrainHeight(m.x,m.y)+clamp(action.origin[2]-action.ground,0,10)
+ }else{
+  m.yaw=action.yaw+(x-action.x)*.007
+  m.pitch=clamp(action.pitch+(y-action.y)*.006,.32,1.47)
+ }
+ if(m.focused==='all'||m.focused==='ascent'){m.focused=null;activeButtons()}
+ lastMove=performance.now();bufferDirty=true;$('bubble').style.display='none'
+}
+function mountainZoom(factor,x=viewport.width*.5,y=viewport.height*.46){
+ moveMountain(mountainStart(x,y),x,y,factor,true)
+}
+function mountainLabels(frame){
+ const m=mountain
+ boxes=[];markers=[];reserved=[]
+ for(const id of ['zoom','layers','tracked','mapTools','terrainTools','terrainBadge']){
+  const node=$(id)
+  if(!node.hidden)reserved.push({x:node.offsetLeft,y:node.offsetTop,w:node.offsetWidth,h:node.offsetHeight})
+ }
+ if(m.distance<230&&!heat&&!guards){
+  if(labelsOn){
+   let k,best=Math.min(m.distance,110)
+   for(const id of visibleIds()){
+    const p=m.stops[id],gap=Math.hypot(p[0]-m.x,p[1]-m.y)
+    if(gap<best){k=id;best=gap}
+   }
+   if(k){
+    const title=translate(lab[k][0])+' · '+fmt(sim.places[k].here)
+    font(12,650)
+    const w=Math.ceil(ctx.measureText(title).width)+22
+    const x=10,y=$('layers').offsetTop-37
+    if(labelSpace(x,y,w,28)){
+     card(x,y,w,28,7,'#0c423bea')
+     textAt(title,x+11,y+14,12,650,white)
+     boxes.push({x,y,k,w,h:28,px:x+w/2,py:y+14})
+    }
+   }
+  }
+  return
+ }
+ const priority=new Set([...(detail?[current]:[]),...largeNodes,'erum','sath','road','pul','check','mar','appa','ghat','swamy',...ids])
+ for(const k of priority){
+  if(!edgeVisible(k))continue
+  const p=frame.project(m.stops[k])
+  if(!frame.visible(p,0))continue
+  const x=p[0]/frame.scale,y=p[1]/frame.scale
+  if(markers.some(q=>Math.hypot(q.x-x,q.y-y)<(viewport.width<600?21:29)))continue
+  markers.push({k,x,y})
+ }
+ for(const {k,x,y} of markers)drawMarker(k,x,y)
+ for(const {k,x,y} of markers){
+  if(!labelsOn)continue
+  const value=heat?percent(sim.places[k].here,sim.cfg.places[k].cap):viewport.width<600&&!sites[k]?'':fmt(sim.places[k].here)
+  placeTag({k,px:x,py:y,title:lab[k][0],value,dx:0,dy:-36})
+ }
+}
+function drawMountain(){
+ const m=mountain,{width,height,dpr}=viewport
+ const scale=Math.min(Math.max(1.26,dpr),1.75,Math.sqrt(1550000/(width*height)))
+ const w=Math.round(width*scale),h=Math.round(height*scale)
+ if(!m.cache||m.cache.w!==w||m.cache.h!==h)m.cache=new MountainFrame(w,h,scale)
+ const frame=m.cache
+ ctx=canvas.getContext('2d')
+ ctx.save();ctx.scale(dpr,dpr);ctx.lineJoin='round';ctx.lineCap='round'
+ frame.start(m)
+ sharpen=terrainMoving()
+ const key=[m.revision,m.x,m.y,m.z,m.yaw,m.pitch,m.distance,sharpen,altVisible()].join(',')
+ if(frame.key!==key){drawMountainStatic(frame);frame.key=key}
+ else frame.restore()
+ const phase=running||frac>0?frac:1
+ mountainPopulation(frame,phase)
+ frame.finish()
+ traceRoutes3D(frame);paintRain(localRain());mountainLabels(frame);drawIncidents(frame)
+ const person=sim.traces.get(focusTrace)
+ if(person){
+  const p=frame.project(personPoint3D(person,phase))
+  if(frame.visible(p,12)){
+   const x=p[0]/scale,y=p[1]/scale
+   dot(x,y,13,'#ffad00ac');dot(x,y,9,'#94394d');icon('walk',x,y,14,white,2.4)
+  }
+ }
+ ctx.restore()
+ const amount=m.distance>=1000?num(m.distance/1000,1)+' km':fmt(m.distance)+' m'
+ if($('scaleValue').textContent!==amount)$('scaleValue').textContent=amount
+ $('zoomIn').disabled=m.distance<=mountainMin
+ $('zoomOut').disabled=m.distance>=mountainMax
+ terrainBadge()
+}
+
+
 function handle(a){
  if(!a)return
+ if(a.startsWith('rainRate-')){$('rainInput').value=a.slice(9);return previewManualRain()}
  if(/^tripResult-[0-3]$/.test(a))return journeyResults(comparedTrips[+a.slice(-1)],true)
  if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));refresh();return incidentPanel()}
  if(a.startsWith('walkway-'))return focusWalk(a.slice(8))
@@ -4644,6 +6070,17 @@ function handle(a){
  if(a in fields)return edit(a)
  if(/^add[0-9]+$/.test(a))return advance(Number(a.slice(3)))
  switch(a){
+  case 'planMode':return setMountain(false)
+  case 'reliefMode':return setMountain(true)
+  case 'orbitMode':mountain.mode='orbit';return mountainControls()
+  case 'panMode':mountain.mode='pan';return mountainControls()
+  case 'ascentView':return mountainAscent()
+  case 'terrainInfo':return terrainInfo()
+  case 'loadTerrain':closeModal();return loadRelief()
+  case 'weather':return weatherPanel()
+  case 'applyWeather':return applyWeather()
+  case 'testWeather':return testWeather()
+  case 'loadWeather':return loadWeather()
   case 'language':return switchLanguage()
   case 'history':return historyPanel()
   case 'useDay':return useDay()
@@ -4719,6 +6156,7 @@ function under(x,y){
  return hit||drawnPerson(x,y)
 }
 function zoomBy(factor,x=viewport.x,y=viewport.y){
+ if(mountain.enabled)return mountainZoom(factor)
  const z=(flight?.dest.zoom||camera.zoom)*factor
  const next=anchoredView(worldPoint(x,y),x,y,z)
  flyTo(next.x,next.y,next.zoom)
@@ -4726,6 +6164,7 @@ function zoomBy(factor,x=viewport.x,y=viewport.y){
 function inspect(item){
  if(item.p)return inspectPerson(item.p)
  if(item.incident)return incidentPanel()
+ if(mountain.enabled)return selectPlace(item.k)
  const {k,kind}=item
  const target=sites[k]?.level||(siteFor[k]?19:26)
  selectPlace(k,!kind&&camera.zoom<target*.85)
@@ -4735,7 +6174,7 @@ function inspect(item){
 }
 function hover(x,y){
  const item=under(x,y),tip=$('bubble')
- canvas.style.cursor=item?'pointer':camera.zoom>1?'grab':'zoom-in'
+ canvas.style.cursor=item?'pointer':(mountain.enabled||camera.zoom>1)?'grab':'zoom-in'
  tip.style.display=item?'block':'none'
  if(!item)return
  const s=sim.places[item.k],p=sim.cfg.places[item.k]
@@ -4759,10 +6198,10 @@ function startDrag(moved=false){
  if(!touches.size){drag=null;return}
  if(touches.size===1){
   const [[x,y]]=touches.values()
-  drag={x,y,anchor:worldPoint(x,y),moved}
+  drag=mountain.enabled?{...mountainStart(x,y),moved}:{x,y,anchor:worldPoint(x,y),moved}
  }else{
   const {x,y,distance}=pinchMeasure()
-  drag={anchor:worldPoint(x,y),distance,zoom:camera.zoom,moved:true}
+  drag=mountain.enabled?{...mountainStart(x,y,distance),moved:true}:{anchor:worldPoint(x,y),distance,zoom:camera.zoom,moved:true}
  }
 }
 canvas.onpointerdown=e=>{
@@ -4783,11 +6222,13 @@ canvas.onpointermove=e=>{
  if(gesture)return
  if(touches.size>1){
   const m=pinchMeasure()
+  if(mountain.enabled)return moveMountain(drag,m.x,m.y,m.distance/drag.distance,true)
   setCamera(anchoredView(drag.anchor,m.x,m.y,drag.zoom*m.distance/drag.distance))
  }else{
   if(Math.hypot(x-drag.x,y-drag.y)>4)drag.moved=true
   if(drag.moved){
    canvas.style.cursor='grabbing'
+   if(mountain.enabled)return moveMountain(drag,x,y,1,e.shiftKey||mountain.mode==='pan')
    setCamera(anchoredView(drag.anchor,x,y,camera.zoom))
   }
  }
@@ -4806,7 +6247,8 @@ canvas.onpointerup=e=>{
  const item=under(x,y),now=performance.now()
  if(item){lastTap=null;inspect(item);return}
  if(lastTap&&now-lastTap.time<340&&Math.hypot(x-lastTap.x,y-lastTap.y)<30){
-  zoomBy(2,x,y);lastTap=null
+  if(mountain.enabled)mountainZoom(2,x,y);else zoomBy(2,x,y)
+  lastTap=null
  }else lastTap={time:now,x,y}
 }
 let wheelAim=null
@@ -4817,6 +6259,7 @@ canvas.addEventListener('wheel',e=>{
  const unit=e.deltaMode===1?16:e.deltaMode===2?viewport.height:1
  const amount=clamp(-e.deltaY*unit*(e.ctrlKey?.009:.0025),-.6,.6)
  if(!amount)return
+ if(mountain.enabled)return mountainZoom(Math.exp(amount),x,y)
  // A label is offset from its landmark. Aim the first zoom at the landmark.
  const now=performance.now()
  if(!wheelAim||now-wheelAim.time>320||Math.hypot(wheelAim.x-x,wheelAim.y-y)>6){
@@ -4832,10 +6275,11 @@ canvas.addEventListener('gesturestart',e=>{
  if(touches.size>1)return
  flight=null
  const [x,y]=pointer(e)
- gesture={anchor:worldPoint(x,y),zoom:camera.zoom}
+ gesture=mountain.enabled?mountainStart(x,y):{anchor:worldPoint(x,y),zoom:camera.zoom}
 },{passive:false})
 canvas.addEventListener('gesturechange',e=>{
  e.preventDefault()
+ if(gesture&&mountain.enabled)return moveMountain(gesture,...pointer(e),e.scale,true)
  if(gesture)setCamera(anchoredView(gesture.anchor,...pointer(e),gesture.zoom*e.scale))
 },{passive:false})
 canvas.addEventListener('gestureend',e=>{e.preventDefault();gesture=null;startDrag(true)},{passive:false})
@@ -4854,6 +6298,7 @@ document.addEventListener('keydown',e=>{
  if(e.target===canvas&&e.key.startsWith('Arrow')){
   const [dx,dy]={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
   e.preventDefault();flight=null
+  if(mountain.enabled)return moveMountain(mountainStart(viewport.x,viewport.y),viewport.x-80*dx,viewport.y-80*dy,1,true)
   const step=90/mapScale()
   setCamera(boundedView(camera.x+dx*step,camera.y+dy*step,camera.zoom))
   return
@@ -4882,6 +6327,7 @@ $('scenario').onchange=e=>{
  if(mode==='midday')showToast('Temple gate closes at 13:00 IST · advance 15 min to see the hold')
 }
 startLanguage()
+mountainControls()
 activeButtons();sideDraw();resize();draw()
 new ResizeObserver(resize).observe($('board'))
 setRun(true)

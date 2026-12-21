@@ -1,5 +1,7 @@
 const ink='#132e2a', green='#05644f', muted='#576961',rule='#e2e8e4',white='#ffffff',gold='#e87b10',sea='#018f89'
 const icons={
+ rainCloud:'M6 15a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 18 8a3.5 3.5 0 1 1 .5 7H18M8 14l-2 5m7-5-3 8m8-8-2 5',
+ sunlight:'M16.5 12a4.5 4.5 0 1 0-9 0 4.5 4.5 0 1 0 9 0M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1',
  arrow:'M4 12h16m-6-6 6 6-6 6',
  warning:'M12 3 2 21H22ZM12 9V14M12 17V17.3',
  shield:'M12 2L21 6V12C21 17 17 20 12 22C7 20 3 17 3 12V6ZM9 12h6M12 9v6',

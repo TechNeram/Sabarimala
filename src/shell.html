@@ -269,6 +269,15 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 <section id="desk">
 <div class="stats" id="meters"></div>
 <div id="board"><canvas tabindex="0" id="scene" aria-label="Full route. Scroll or pinch to zoom, drag to pan. Use plus, minus, arrows and 0 for the whole route. First select a stop in the list to inspect its details."></canvas>
+<div id="mapTools">
+ <div class="mapModes" role="group" aria-label="Map view"><button id="mapPlan" data-do="planMode" title="Route map">2D</button><button id="map3D" data-do="reliefMode" title="Explore 3D terrain"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5ZM2 5.5 10 10 18 5.5M10 10V19"/></svg>3D</button></div>
+ <button id="weatherBtn" data-do="weather"></button>
+</div>
+<div id="terrainTools" class="mapModes" role="group" aria-label="3D camera" hidden>
+ <button id="orbitMode" data-do="orbitMode" title="Drag to rotate and tilt">Orbit</button><button id="panMode" data-do="panMode" title="Drag to move">Pan</button>
+ <button id="trailView" data-do="ascentView" title="Pamba to Sannidhanam">Ascent</button>
+</div>
+<button id="terrainBadge" data-do="terrainInfo" hidden></button>
 <div id="tracked" hidden><button data-do="centreTrace" aria-label="Centre on pilgrim">◎</button><button id="trackingName" data-do="retrace"></button><button data-do="stopTrace" aria-label="Stop following">✕</button></div><div id="bubble"></div><div id="msg" role="status"></div>
 <canvas id="locator" width="364" height="266" title="Click or drag to move around the full route" aria-label="Route overview" hidden></canvas>
 <div class="tools" id="layers"></div><div id="zoom"></div>

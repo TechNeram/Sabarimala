@@ -195,7 +195,7 @@ const nearbyText={
 }
 function drawNames(){
  boxes=[];markers=[];reserved=[]
- for(const id of ['zoom','layers','tracked','locator']){
+ for(const id of ['zoom','layers','tracked','locator','mapTools']){
   const node=$(id)
   if(node.hidden)continue
   reserved.push({x:node.offsetLeft,y:node.offsetTop,w:node.offsetWidth,h:node.offsetHeight})
@@ -246,6 +246,7 @@ function drawLocator(){
  ctx.restore();ctx=old
 }
 function draw(){
+ if(mountain.enabled)return drawMountain()
  viewBounds=[...worldPoint(0,0),...worldPoint(viewport.width,viewport.height)]
  ctx=canvas.getContext('2d')
  paintBackground()
@@ -256,7 +257,7 @@ function draw(){
  const phase=running||frac>0?frac:1
  drawPopulation(phase)
  ctx.restore()
- drawLocator();drawNames();drawIncidents();showTracker(phase)
+ paintRain(localRain());drawLocator();drawNames();drawIncidents();showTracker(phase)
  ctx.restore()
  const amount=(Math.round(camera.zoom*10)/10)+'×'
  if($('scaleValue').textContent!==amount)$('scaleValue').textContent=amount

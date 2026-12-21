@@ -4,25 +4,28 @@
 const W=1560,H=960,L=348,topH=76
 let cx=951,cy=457,sc=3.07,rotation=.54,tilt=.65
 const cos=Math.cos,sin=Math.sin,sqrt=Math.sqrt,abs=Math.abs
+let meshBuilder=null
 let ctx,seed=13,routeOn=true,peopleOn=true,labelsOn=true
 function rnd(){ seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296 }
 function move(x,y,z=0){return [cx+sc*(cos(rotation)*x-sin(rotation)*y),cy+sc*(tilt*(sin(rotation)*x+cos(rotation)*y)-sqrt(1-tilt*tilt)*z)]}
 function poly(p,c,stroke,w=1,close=true){ctx.beginPath();for(let i=0;i<p.length;i++)ctx[i?'lineTo':'moveTo'](...p[i]);if(close)ctx.closePath();if(c){ctx.fillStyle=c;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}}
 function line(p,c,w=1){poly(p,null,c,w,false)}
-function dot(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
-function oval(x,y,a,b,c,r=0){ctx.beginPath();ctx.ellipse(x,y,a,b,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
-function P(p,c,stroke,w){poly(p.map(v=>move(...v)),c,stroke,w)}
-function Q(p,c,w){line(p.map(v=>move(...v)),c,w*sc)}
+function dot(x,y,r,c){if(meshBuilder)return;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function oval(x,y,a,b,c,r=0){if(meshBuilder)return;ctx.beginPath();ctx.ellipse(x,y,a,b,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function P(p,c,stroke,w){if(meshBuilder)return meshBuilder.polygon(p,c);poly(p.map(v=>move(...v)),c,stroke,w)}
+function Q(p,c,w){if(meshBuilder)return meshBuilder.line(p,c,w);line(p.map(v=>move(...v)),c,w*sc)}
 function block(x,y,w,d,z=0){return [[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]]}
 function plane(x,y,w,d,z,c){P(block(x,y,w,d,z),c)}
 function fade(c,n){return '#'+[1,3,5].map(i=>('0'+Math.min(255,Math.max(0,Math.round(parseInt(c.slice(i,i+2),16)*n))).toString(16)).slice(-2)).join('')}
 function box(x,y,w,d,h,c,b=0){
+ if(meshBuilder)return meshBuilder.box(x,y,w,d,h,c,b)
  const k=b+h
  P([[x,y+d,b],[x+w,y+d,b],[x+w,y+d,k],[x,y+d,k]],fade(c,.88),'#42321b22',.14*sc)
  P([[x+w,y,b],[x+w,y+d,b],[x+w,y+d,k],[x+w,y,k]],fade(c,.65),'#42321b30',.14*sc)
  plane(x,y,w,d,k,c)
 }
 function cast(x,y,w,d,h,z=0){
+ if(meshBuilder){meshBuilder.polygon([[x,y,z],[x+w,y,z],[x+w+h*.65,y+h*.42,z],[x+w+h*.65,y+d+h*.42,z],[x+h*.65,y+d+h*.42,z],[x,y+d,z]],'#928e78',.045);return}
  P([[x,y,z],[x+w,y,z],[x+w+h*.86,y+h*.27,z],[x+w+h*.86,y+d+h*.27,z],[x+h*.86,y+d+h*.27,z],[x,y+d,z]],'#16271f40')
 }
 function strip(ps,width,c){Q(ps,c,width)}
@@ -55,6 +58,10 @@ function hall(x,y,w,d,h,c='#b45f40',base=0,flat=false){
  for(let z=base+1;z<base+h-1.7;z+=4.5){
   for(let a=x+1;a<x+w-1.5;a+=3.15)P([[a,y+d,z],[a+1.45,y+d,z],[a+1.45,y+d,z+2.2],[a,y+d,z+2.2]],'#47524e')
   for(let a=y+1;a<y+d-1.5;a+=3.15)P([[x+w,a,z],[x+w,a+1.53,z],[x+w,a+1.53,z+2.13],[x+w,a,z+2.13]],'#293b38')
+  if(meshBuilder){
+   for(let a=x+1;a<x+w-1.5;a+=3.15)P([[a,y,z],[a+1.45,y,z],[a+1.45,y,z+2.2],[a,y,z+2.2]],'#485653')
+   for(let a=y+1;a<y+d-1.5;a+=3.15)P([[x,a,z],[x,a+1.53,z],[x,a+1.53,z+2.13],[x,a,z+2.13]],'#364d47')
+  }
   if(z+4<base+h)box(x-.3,y-.3,w+.6,d+.6,.38,'#e4d7c5',z+3.26)
  }
  if(flat){box(x-.4,y-.4,w+.8,d+.8,.65,'#c4c0b0',h+base);box(x+1,y+1,w*.28,d*.3,2.2,'#f4ead5',h+base+.65);box(x+w*.6,y+d*.6,2,2,1.4,'#5f7071',h+base+.65)}

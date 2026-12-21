@@ -18,10 +18,11 @@ const visibleIds=()=>ids.filter(k=>k!=='up'||altVisible())
 const keyList=()=>{let a=visibleIds().filter(x=>x!=='up');if(altVisible())a.splice(5,0,'up');return a}
 function showToast(t){$('msg').innerText=t;$('msg').style.display='block';clearTimeout(tipTimer);tipTimer=setTimeout(()=>$('msg').style.display='none',4300)}
 function activeButtons(){
- $('pages').innerHTML=Object.entries(views).map(([k,t])=>but('view-'+k,t,k==='all'?'sel':'',k==='all'?'route':k==='temple'?'temple':'')).join('')
+ const page=mountain.enabled?mountain.focused||'':camera.zoom<=1.01&&!detail?'all':detail?current:'all'
+ $('pages').innerHTML=Object.entries(views).map(([k,t])=>but('view-'+k,t,k===page?'sel':'',k==='all'?'route':k==='temple'?'temple':'')).join('')
  $('layers').innerHTML=but('labels','Labels',labelsOn?'sel':'')+but('people','Pilgrims',peopleOn?'sel':'')+but('paths','Routes',routeOn?'sel':'')+but('heat','Crowding',heat?'sel':'')+but('guards','Police',guards?'sel':'')
  $('legend').innerHTML=routeOn?[[blue,'Shuttle & road'],[amber,'Ascent'],[pine,'Return'],[violet,'Forest trails']].map(([c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join(''):'<span>Route overlay hidden</span>'
- $('legend').innerHTML+='<span class="note">'+(guards?'Shield = officers assigned':heat?'Stops show occupancy · red paths have stopped walkers':'Scroll or pinch to zoom · Drag to pan')+'</span>'
+ $('legend').innerHTML+='<span class="note">'+(guards?'Shield = officers assigned':heat?'Stops show occupancy · red paths have stopped walkers':mountain.enabled?tr('Drag to orbit or pan · Pinch to zoom · Height is approximate','കാഴ്ച തിരിക്കാനോ നീക്കാനോ വലിക്കുക · ഉയരം ഏകദേശമാണ്'):'Scroll or pinch to zoom · Drag to pan')+'</span>'
 }
 function sideList(){
  let code='<div class="mapSearch"><input type="search" aria-label="Find a place" id="findPlace" placeholder="Find a place…"></div><div class="sidehead"><span>Place</span><span>People now</span></div>'
@@ -72,6 +73,7 @@ function playbackClock(){
 }
 $('speed').onchange=playbackClock
 function refresh(){
+ weatherIndicator()
  const M=sim
  const followed=sim.traces.get(focusTrace)
  $('tracked').hidden=!followed
@@ -109,6 +111,7 @@ function advance(n){
  if(sim.ended)showToast(sim.complete?'Finished · '+fmt(sim.done)+' people departed.':'Horizon reached. Open Results to see outstanding queues.')
 }
 function focusPlace(k){
+ if(mountain.enabled)return mountainFocus(k)
  if(sites[k]){
   const {x,y,level}=sites[k]
   flyTo(x,y+48/level,level)
@@ -119,8 +122,10 @@ function focusPlace(k){
 }
 function selectView(k){
  if(k==='all'){
-  detail=false;sideDraw();$('side').scrollTop=0;fitRoute()
+  detail=false;sideDraw();$('side').scrollTop=0
+  if(mountain.enabled)mountainFull();else fitRoute()
  }else selectPlace(k)
+ activeButtons()
  bufferDirty=true
 }
 function invalidate(){backdropKey='';bufferDirty=true}

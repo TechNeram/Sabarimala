@@ -55,7 +55,7 @@ const malayalam={
  'Compare up to four arrivals':'നാല് സമയം വരെ താരതമ്യം ചെയ്യാം','30 min apart':'30 മിനിറ്റ് ഇടവേള','1 hour apart':'ഒരു മണിക്കൂർ ഇടവേള',
  '2 hours apart':'രണ്ട് മണിക്കൂർ ഇടവേള','Compare times':'സമയം താരതമ്യം ചെയ്യുക','Run my journey':'യാത്ര തുടങ്ങുക',
  'You join as one booked pilgrim. All routes return through Pamba to Nilakkal. The main simulation stays paused. New crowds enter only during the scenario’s first 24 hours.':'ബുക്കിങ് ഉള്ള ഒരു തീർഥാടകനായാണ് യാത്ര. എല്ലാ വഴികളിലും പമ്പ വഴി നിലയ്ക്കലിലേക്ക് മടക്കം. ഈ സമയത്ത് പ്രധാന സിമുലേഷൻ നിർത്തിവയ്ക്കും. ആദ്യ 24 മണിക്കൂറിൽ മാത്രമാണ് പുതിയ ആളുകൾ എത്തുക.',
- 'Simulation only · No live data. These estimates depend on the scenario and have not been validated for real travel.':'സിമുലേഷൻ മാത്രം. തത്സമയ വിവരങ്ങൾ ഉപയോഗിക്കുന്നില്ല. യഥാർഥ യാത്രയ്ക്കായി ഈ കണക്കുകൾ സ്ഥിരീകരിച്ചിട്ടില്ല.',
+ 'Simulation only · No live crowd data. These estimates depend on the scenario and have not been validated for real travel.':'സിമുലേഷൻ മാത്രം. തത്സമയ തിരക്ക് വിവരങ്ങൾ ഉപയോഗിക്കുന്നില്ല. യഥാർഥ യാത്രയ്ക്കായി ഈ കണക്കുകൾ സ്ഥിരീകരിച്ചിട്ടില്ല.',
  'Simulating your pilgrimage':'യാത്ര കണക്കാക്കുന്നു','Simulating journey':'യാത്ര കണക്കാക്കുന്നു','Preparing the crowd…':'ആളുകളെ ഒരുക്കുന്നു…',
  'Advancing to your arrival…':'നിങ്ങൾ എത്തുന്ന സമയത്തേക്ക് നീങ്ങുന്നു…','Cancel calculation':'കണക്കുകൂട്ടൽ നിർത്തുക',
  'Your simulated journey':'നിങ്ങളുടെ സിമുലേഷൻ ഫലം','Moving':'യാത്രയിൽ','Queues':'ക്യൂവിൽ','Stopped in transit':'വഴിയിലെ തടസ്സം',
@@ -148,7 +148,7 @@ const malayalam={
 const mlPhrases={
  "Defaults use the 2026–27 Mandala season. Forest times refer to entry checkpoints. Darshan follows the temple gate unless overridden. Refer to Sources & limits for timing references and assumptions.":"സാധാരണ സമയം 2026–27 മണ്ഡലകാലത്തേതാണ്. വനപാതയിലെ സമയം പ്രവേശന കവാടത്തിനുള്ളതാണ്. വേറെ സമയം നൽകാത്തപ്പോൾ ദർശനത്തിന് ക്ഷേത്ര കവാടത്തിന്റെ സമയം ബാധകമാണ്. അവലംബങ്ങൾക്ക് സ്രോതസ്സുകൾ നോക്കുക.",
  "At the steps slower walkers consume more of each minute’s capacity. A full team halves the extra effort in this model. Set slowdown to zero to test a fixed rate.":"ഈ മാതൃകയിൽ സാവധാനം നടക്കുന്നവർക്ക് പടിയിൽ കൂടുതൽ സമയം വേണ്ടിവരും. മുഴുവൻ സഹായസംഘവും ഉണ്ടെങ്കിൽ അധിക സമയം പകുതിയാകും. നിശ്ചിത നിരക്ക് പരീക്ഷിക്കാൻ വേഗക്കുറവ് പൂജ്യമാക്കുക.",
- "Edit the walking distance and number of parallel lines on each route. Every line uses 0.8 m of width and 0.75 m between walkers. These test values include the approaches to each gate. New dimensions require a restart.":"ഓരോ വഴിയുടെയും ദൂരവും വരികളുടെ എണ്ണവും മാറ്റാം. ഒരു വരിക്ക് 0.8 മീറ്റർ വീതിയും ആളുകൾക്കിടയിൽ 0.75 മീറ്റർ അകലവും കണക്കാക്കുന്നു. കവാടത്തിലേക്കുള്ള വഴിയും ഇതിൽ ഉൾപ്പെടും. മാറ്റിയാൽ സിമുലേഷൻ വീണ്ടും തുടങ്ങണം.",
+ "Edit the walking distance and number of parallel lines on each route. Every line uses 0.8 m of width and 0.75 m between walkers in dry conditions. These test values include the approaches to each gate. New dimensions require a restart.":"ഓരോ വഴിയുടെയും ദൂരവും വരികളുടെ എണ്ണവും മാറ്റാം. ഒരു വരിക്ക് 0.8 മീറ്റർ വീതിയും മഴയില്ലാത്തപ്പോൾ ആളുകൾക്കിടയിൽ 0.75 മീറ്റർ അകലവും കണക്കാക്കുന്നു. കവാടത്തിലേക്കുള്ള വഴിയും ഇതിൽ ഉൾപ്പെടും. മാറ്റിയാൽ സിമുലേഷൻ വീണ്ടും തുടങ്ങണം.",
  "The line from the steps to Sannidhanam includes the upper court. The stair gate has a separate throughput setting. To test the optional uphill route, set a share in Arrivals.":"പടി മുതൽ സന്നിധാനം വരെയുള്ള ദൂരത്തിൽ മുകളിലെ മുറ്റവും ഉൾപ്പെടും. പടിയിലെ നിരക്ക് പ്രത്യേകം ക്രമീകരിക്കാം. മറ്റൊരു കയറ്റം പരീക്ഷിക്കാൻ വരവ് വിഭാഗത്തിൽ അതിന്റെ വിഹിതം നൽകുക.",
  "Spaces are reserved on release from the road. New groups wait if parking is full. A space is freed when its last passenger departs. Existing groups at Nilakkal can be seeded with cars up to the parking limit. Other initial groups arrive without vehicles.":"വാഹനം പുറപ്പെടുമ്പോൾ പാർക്കിങ്ങിന് ഇടം മാറ്റിവയ്ക്കും. സ്ഥലം നിറഞ്ഞാൽ പുതിയ സംഘം കാത്തിരിക്കും. അവസാന യാത്രക്കാരനും മടങ്ങുമ്പോൾ ആ സ്ഥലം ലഭ്യമാകും. നിലയ്ക്കലിലെ ആദ്യ സംഘത്തിന് മാത്രമേ പാർക്കിങ് പരിധി വരെ വാഹനങ്ങൾ ചേർക്കാനാകൂ.",
  "Service chances are modified for short water and toilet stops, age-related pace, fatigue and meal times. Sannidhanam’s 1,125 toilets are split between the queue hall and the wider precinct near Malikappuram.":"വെള്ളം, ശൗചാലയം, പ്രായം, ക്ഷീണം, ഭക്ഷണ സമയം എന്നിവയ്ക്കനുസരിച്ച് സേവനത്തിന്റെ ആവശ്യം മാറും. സന്നിധാനത്തെ 1,125 ശൗചാലയങ്ങൾ ക്യൂ ഹാളിനും മാളികപ്പുറത്തിനടുത്തുള്ള പരിസരത്തിനുമായി വിഭജിച്ചിരിക്കുന്നു.",
@@ -188,7 +188,7 @@ const mlPhrases={
  "Groups":"സംഘങ്ങൾ",
  "Riders":"യാത്രക്കാർ",
  "Delayed":"വൈകിയവർ",
- "Estimated lengths and line counts are adjustable. Spacing is a fixed assumption. Waiting at stops appears separately in the forecast.":"നീളവും വരികളുടെ എണ്ണവും മാറ്റാം. ആളുകൾക്കിടയിലെ അകലം സ്ഥിരമാണ്. സ്ഥലങ്ങളിലെ കാത്തിരിപ്പ് പ്രവചനത്തിൽ പ്രത്യേകം കാണിക്കുന്നു.",
+ "Estimated lengths and line counts are adjustable. Rain increases the target spacing. Waiting at stops appears separately in the forecast.":"നീളവും വരികളുടെ എണ്ണവും മാറ്റാം. മഴയിൽ ആളുകൾക്കിടയിലെ അകലം കൂടും. സ്ഥലങ്ങളിലെ കാത്തിരിപ്പ് പ്രവചനത്തിൽ പ്രത്യേകം കാണിക്കുന്നു.",
  "Edit paths":"വഴികൾ മാറ്റുക",
  "Place an additional group at a stop in the current run. They enter its facility queues immediately. This is separate from future arrivals.":"നിലവിലെ സിമുലേഷനിലെ ഒരു സ്ഥലത്തേക്ക് കൂടുതൽ ആളുകളെ ചേർക്കുക. അവർ ഉടൻ തന്നെ അവിടത്തെ ക്യൂവിൽ ചേരും. പിന്നീട് എത്തുന്നവരുടെ എണ്ണത്തെ ഇത് ബാധിക്കില്ല.",
  "Tracked pilgrim":"പിന്തുടരുന്ന തീർഥാടകൻ",
@@ -381,7 +381,7 @@ function switchLanguage(){
  language=tr('ml','en')
  try{localStorage.setItem('sabarimala-language',language)}catch{}
  applyLanguage()
- invalidate();refresh();resize();draw()
+ mountainControls();activeButtons();invalidate();refresh();resize();draw()
 }
 function sourceNotes(){
  const reference=$('references').innerHTML

@@ -142,3 +142,109 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 }
 @media(min-width:681px){#mobileLinks{display:none}}
 @media(max-height:490px){.dfoot,.dhead{position:static}}
+
+/* Camera and weather share the top edge of the map. The map can be much
+   narrower than the window when the list of places is open. */
+#board{container-type:inline-size}
+#mapTools,#terrainTools,#terrainBadge{position:absolute;z-index:1}
+#mapTools{display:flex;gap:9px;left:12px;top:12px}
+#terrainTools{right:12px;top:12px}
+.mapModes:not([hidden]),#weatherBtn{display:flex;align-items:stretch;padding:4px;border-radius:11px;border:1px solid #d4dfd9;background:#fff;box-shadow:0 2px 12px #0e352e33}
+.mapModes button,#weatherBtn{font-size:13px;font-weight:650;color:#21483d;line-height:1.2}
+.mapModes button{border:0;padding:7px 11px;min-height:32px;border-radius:7px}
+.mapModes .chosen{background:#085b4b;color:white}
+#trailView{border-left:1px solid #dee6e1;margin-left:3px;border-radius:0 7px 7px 0}
+#weatherBtn{gap:7px;padding:5px 11px;align-items:center}
+#weatherBtn:hover{background:#eff8f5}
+#weatherBtn b{color:#855210;background:#fff2ca;border-radius:6px;font-size:12px;font-weight:650;padding:4px 7px;font-variant-numeric:tabular-nums}
+#weatherBtn svg:first-child{color:#ac6d0c}
+#weatherBtn[data-rain=true] b{color:#155b80;background:#e1f2ff}
+#weatherBtn[data-rain=true] svg{color:#186390}
+#terrainBadge{top:61px;right:12px;border:1px solid #ffffff41;background:#103a35e8;color:white;padding:6px 10px;gap:7px;font-size:12px;font-weight:600;box-shadow:0 2px 7px #152e2730}
+#terrainBadge::before{content:"ⓘ";font-size:14px}
+#terrainBadge:hover{background:#08483b}
+#terrainBadge[hidden],#terrainTools[hidden]{display:none}
+#tracked:not([hidden]){top:63px;left:12px;max-width:calc(100% - 217px);z-index:2}
+#trackingName{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#msg{pointer-events:none}
+#scaleValue{white-space:nowrap;min-width:45px;width:auto;padding:0 4px}
+@container (max-width:710px){
+ #mapTools{left:7px;top:7px;gap:5px}
+ #terrainTools{top:7px;right:7px}
+ #terrainBadge{right:7px;top:53px;font-size:11px;padding:5px 8px}
+ .mapModes button,#weatherBtn{font-size:12px;padding:6px 8px}
+ #weatherBtn{gap:4px}
+ .mapModes:not([hidden]),#weatherBtn{border-radius:9px}
+ #weatherBtn b{padding:4px 5px}
+ #tracked:not([hidden]){top:95px;left:7px;max-width:calc(100% - 14px)}
+}
+@container (max-width:540px){
+ #terrainTools{top:55px;left:7px;right:auto}
+ #terrainBadge{top:11px}
+ #mapTools:has(+ #terrainTools:not([hidden])) #weatherBtn span{display:none}
+ #mapTools:has(+ #terrainTools:not([hidden])) #weatherBtn{padding:5px}
+ .mapModes button{min-width:36px;min-height:31px;padding:5px 7px}
+ #weatherBtn{min-height:41px}
+ #tracked:not([hidden]){top:101px}
+ #locator{width:86px;height:63px;top:8px;right:7px}
+}
+@container (max-width:410px){
+ #terrainBadge{top:59px;max-width:43%;white-space:normal;text-align:right;padding:4px 6px;line-height:1.25}
+ #weatherBtn svg:last-child{display:none}
+ #mapTools:has(+ #terrainTools:not([hidden])) #weatherBtn span{display:inline}
+ #weatherBtn{padding:4px 7px}
+ .mapModes button{font-size:11px}
+}
+@container (max-width:360px){
+ #weatherBtn span,#mapTools:has(+ #terrainTools:not([hidden])) #weatherBtn span{display:none}
+ .mapModes button{padding:5px}
+ #map3D svg{display:none}
+ #terrainBadge{font-size:10px;max-width:39%}
+ #terrainBadge:before{display:none}
+}
+
+/* Rainfall controls and the four hourly series. */
+.wxMetrics,.wxFields{display:grid;gap:10px}
+.wxMetrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 8px}
+.wxMetrics article{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;border:1px solid #d5e4ea;border-radius:12px;padding:13px;background:#f4f9fb;color:#23546b;font-variant-numeric:tabular-nums}
+.wxMetrics small{font-weight:600;color:#356073;margin-bottom:auto;line-height:1.3}
+.wxMetrics b{margin-top:8px;font-size:clamp(17px,2vw,22px);color:#184e67}
+.wxMetrics span,.wxMetrics strong{font-size:12px;line-height:1.5}
+.wxMetrics strong{color:#8d4516}
+.wxEdit{border-radius:12px;padding:15px;background:#f1f5f2;margin:16px 0}
+.wxEdit .row{justify-content:space-between;flex-wrap:wrap}
+.wxEdit h3{margin:0}
+.wxPresets{display:flex;gap:5px}
+.wxPresets button{font-size:13px;padding:7px 11px}
+.wxPresets button[aria-pressed=true]{background:#175d70;border-color:#175d70;color:white}
+.wxFields{grid-template-columns:.8fr 1.6fr .95fr;margin:14px 0 12px;align-items:end}
+.wxFields label{min-width:0}
+.wxFields input,.wxFields select{width:100%;height:42px}
+#wxEffect{font-size:14px;color:#265446}
+.wxSource{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-top:16px}
+.wxSource p{margin:4px 0 0}
+#weatherData:not(:empty){margin:16px 0}
+.wxGraph{display:grid;grid-template-columns:minmax(124px,27%) 1fr;align-items:center;gap:14px;margin:9px 0}
+.wxGraph>div{display:flex;gap:3px;align-items:end;height:37px;border-bottom:1px solid #c6d8e0;background:linear-gradient(to bottom,transparent 50%,#f3f8fb 50%)}
+.wxGraph i{flex:1;min-width:1px;border-radius:3px 3px 0 0}
+#weatherData summary{cursor:pointer;font-weight:600;margin:14px 0;color:var(--g);font-size:14px}
+@media(max-width:710px){
+ .wxMetrics{grid-template-columns:1fr 1fr;gap:6px}
+ .wxMetrics article,.wxEdit{padding:10px}
+ .wxFields{grid-template-columns:1fr 1fr}
+ .wxFields label:nth-child(2){grid-column:1/-1;grid-row:2}
+ .wxSource{flex-wrap:wrap;gap:10px}
+ .wxPresets{width:100%;gap:3px}
+ .wxPresets button{padding:8px 3px;min-width:0;flex:1;white-space:normal;font-size:12px}
+ .wxGraph{grid-template-columns:100px 1fr;gap:8px}
+ .wxGraph>div{gap:1px}
+}
+.altProfiles{background:#f4f8f6;border:1px solid #d4e5dc;border-radius:12px;padding:14px}
+.altProfiles label,.altitudePanel .row{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.altitudePanel .row{margin-top:16px;font-size:14px}
+.altGraph{margin:10px 0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch}
+.altGraph>div{display:flex;flex-direction:column;justify-content:space-between;padding:3px}
+.altGraph svg{width:100%;align-self:center}
+.altStops{display:flex;gap:6px;flex-wrap:wrap}
+.altStops button{padding:6px 8px;font-size:12px}
+.altStops b{color:#09705b;font-weight:600}

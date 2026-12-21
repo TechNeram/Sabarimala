@@ -22,6 +22,7 @@ function prepareTrees(){
  }
 }
 function tree(x,y,r){
+ if(meshBuilder)return meshBuilder.tree(x,y,r)
  const [a,b]=move(x,y)
  const size=sc*r/54
  const sprite=treeSprites[Math.floor(rnd()*treeSprites.length)]
@@ -162,7 +163,10 @@ function campGround(k){
   }
   if(['erum','kala','sabari'].includes(k))shrine(-width+2,6,12,12,0,false)
   else if(k==='road'){
-   for(let j=0;j<3;j++)busAt(...move(j*24-26,-8,0),.37,.88*sc)
+   for(let j=0;j<3;j++){
+    if(meshBuilder)parkedBus(j*24-33,-10,false,j)
+    else busAt(...move(j*24-26,-8,0),.37,.88*sc)
+   }
   }else if(['perur','appa','neeli','swamy','kari'].includes(k)){
    hall(-width+3,7,13,10,4,roofs[(n+2)%roofs.length])
   }

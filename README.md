@@ -1,8 +1,26 @@
 # Sabarimala pilgrimage simulator
 
-Open `dist/index.html` in the repository, `index.html` in the extracted ZIP or the standalone HTML file in a browser. No build, account, database, map key or internet connection is needed to run the included HTML. The external references open only when selected.
+Open `dist/index.html` in the repository, `index.html` in the extracted ZIP or the standalone HTML file in a browser. No build, account, database, map key or internet connection is needed to run the included HTML. Weather forecasts and downloadable terrain are optional. Both controls also work offline with the built-in model.
 
 The simulation starts automatically at 06:00 IST with **Peak rush · 110,000** and advances one simulated minute per second. Choose **Pause** to inspect the route. **Restart** and ordinary preset changes leave playback paused so you can adjust the settings before pressing **Start**.
+
+## Weather and congestion
+
+Choose **Weather** on the map. Select a rainfall preset or enter 0–150 mm/h. Choose the whole route, Pamba and the lower slopes, the upper approach and temple, Erumeli or Sathram. Set a duration, then use **Compare 1 hour** to run a dry reference and the selected weather from identical copies of the current crowd. Total waiting includes people still in queues at the end of the hour. Slower arrivals can shorten queues farther ahead even as journeys take longer. Check completed darshans and departures alongside waiting.
+
+**Apply weather** replaces the weather profile from the current simulation minute. **Dry** clears that profile. A restart replays the saved start minute and duration. A separately scheduled heavy rain incident remains active. The model uses the stronger slowdown when they overlap. The comparison's dry reference removes both. Weather settings travel with exported JSON, personal journeys and crowd experiments.
+
+At rain rate `r` in mm/h, the model multiplies walking speed by `f = 1 − 0.45r / (r + 8)` and targets `0.75 × (1 + 0.6 × (1 − f))` metres between walkers. At 12 mm/h this gives 73% speed and about 0.87 m spacing. The model applies these assumptions to new arrivals and people already walking on all 26 paths. Walkers never move backwards to make a larger gap. Gates retain people when there is no room to join the path. Bus times stay unchanged. These parameters are illustrative and need field calibration.
+
+**Get forecast** sends four fixed route coordinates to [Open-Meteo](https://open-meteo.com/en/docs). The browser requests four calendar days to cover a late start tomorrow plus the following midnight. It combines hourly rain and showers, assigns each total to the hour ending at the reported time and previews a single 24-hour window in IST. The selected start is the next occurrence of the simulator clock today or tomorrow. The input is frozen on application and becomes dry after 24 simulated hours. A failed request leaves the run unchanged. Forecast data is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [free API](https://open-meteo.com/en/terms) is for non-commercial use.
+
+## Explore in 3D
+
+Choose **3D** above the map. It opens at the selected place or starts at Sannidhanam. Choose **Full route** for all branches or **Ascent** for Pamba to the temple. Select a stop, then use **Zoom here** for a closer view. Drag to orbit and tilt. Select **Pan**, hold Shift while dragging or use the arrow keys on the map to move. Scroll, pinch or use + and − to zoom. Press 0 to fit the route. The number between the zoom controls is the camera distance. Click the elevation badge to inspect the main ascent, the return and both forest route profiles. Selecting a stop there moves the camera.
+
+The plan and 3D views share the same clock, queues, walkers, vehicle groups, weather and tracked pilgrim. A depth buffer hides objects behind walls, buildings and terrain. Dense groups are sampled on screen. The counts still include all simulated people. Buildings and path layouts are illustrative. The simulation uses configured walking lengths and base times independently of the rendered slopes.
+
+The default terrain is an approximation using landmark coordinates, assumed heights and the broad valley and ridge sequence in the [Sabarimala landscape study](https://ntca.gov.in/assets/uploads/Reports/sabarimala/Vol2_Mod3_Landscape_module.pdf#page=14). Selected landmarks are from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The hosted site requests six [Mapzen terrain tiles on AWS](https://registry.opendata.aws/terrain-tiles/) when 3D first opens. In a local copy, select the elevation badge and **Load terrain** to request them. SRTM data courtesy of the U.S. Geological Survey. See [terrain attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). The browser decodes Terrarium PNGs, interpolates the heights and levels the ground around modelled buildings. The built-in profile stays available if any tile fails. Elevation and paths are unsuitable for navigation.
 
 ## Simulate my pilgrimage
 
@@ -12,7 +30,7 @@ The trial copies the current run, including existing queues, holds, active incid
 
 Results separate arrival at Sannidhanam from the start of darshan service. The return durations to Pamba and Nilakkal start at the end of that service. Expand a stop for each queue wait, time in service, any overlapping scheduled closure and the outgoing walk or ride. Peak load compares observed occupancy to the stop's configured capacity. Path occupancy is sampled in the walker's own section. Delays while stationary on paths or in vehicles are separate from queue waits.
 
-The arrival wave runs once for 24 hours from the scenario start. The model stops at seven simulated days. A closed route or missing service can produce a partial journey with no time for later stops. Results are illustrative and have no live data or independent validation.
+The arrival wave runs once for 24 hours from the scenario start. The model stops at seven simulated days. A closed route or missing service can produce a partial journey with no time for later stops. Results are illustrative and have no live crowd measurements or independent validation.
 
 ## Language, comparisons and sharing
 
@@ -66,7 +84,7 @@ Open **dist/index.html**. Choose **Blocked trail · Marakkoottam**. The clock ju
 
 ## Map and forecast
 
-The **Full route** is a single continuous drawing. Scroll, pinch or use the plus and minus buttons to move from 1× to 64×. Drag to pan, use the inset map to move across the route, or press 0 to fit the whole route. Click a stop or search in **All places** to inspect it. The three top shortcuts move the same camera. Turn off **Routes** to inspect the architecture. The map geometry is illustrative. Pedestrian figures use simulated IDs, lines, positions and service queues. The renderer reduces overlapping symbols at compressed scales. Counters include every person.
+In 2D, **Full route** is a single continuous drawing. Scroll, pinch or use the plus and minus buttons to move from 1× to 64×. Drag to pan, use the inset map to move across the route, or press 0 to fit the whole route. Click a stop or search in **All places** to inspect it. The three top shortcuts move the same camera. Turn off **Routes** to inspect the architecture. The map geometry is illustrative. Pedestrian figures use simulated IDs, lines, positions and service queues. The renderer reduces overlapping symbols at compressed scales. Counters include every person.
 
 **Midday closure** starts at 12:45 IST. Open **Forecast** and select **18 holy steps**. Advance by 15 minutes to reach the closure. Step forward to see people waiting at the steps and then upstream at Nadapanthal. The gate reopens at 15:00. **Hold 15 min** lets you test an additional pause in departures. It can be ended early. An existing schedule or lack of space at the next stop can still prevent release.
 
@@ -82,11 +100,11 @@ The **Sources & limits** panel contains the timing table and links to dated sour
 
 ## Movement and disturbances
 
-All 26 walking connections, including the alternative climb, use ordered lines with an assumed 0.75 m centre spacing and 0.8 m of width per line. The model assigns a line on entry and advances the front of each line first. A person's position is bounded by individual pace, the person ahead, any active barrier and available receiving space. Age, pace variation, accumulated walking and rest affect subsequent travel. A one-minute step admits a group into the first minute of reachable space. Walking approaches at merges alternate priority. The stair release rate is modelled separately from the walking path through the upper court.
+All 26 walking connections, including the alternative climb, use ordered lines with an assumed 0.75 m dry centre spacing and 0.8 m of width per line. The model assigns a line on entry and advances the front of each line first. A person's position is bounded by individual pace, the person ahead, any active barrier and available receiving space. Age, pace variation, accumulated walking and rest affect subsequent travel. A one-minute step admits a group into the first minute of reachable space. Walking approaches at merges alternate priority. The stair release rate is modelled separately from the walking path through the upper court.
 
 Sections have equal length within each path and are at most 30 m long, with at least four per path. Density divides the actual number present by section area. The queue reach is measured back from a barrier or destination to the furthest stopped walker. It can span gaps. Station zones use assumed shares of the entered area. Service queues and users receive 38% where present. Booking receives 17% at Laha and Nilakkal. The departure queue receives the remainder. The reported density is sensitive to these assumptions.
 
-Rain sets walking speed to 60% for the duration, locally or on all paths. A medical incident halves the gate rate. A blocked path stops crossing at the midpoint. A gate closure pauses new departures. Vehicle breakdowns delay the first available group on the selected connection. A shuttle fault also reduces fleet availability by one. These experimental settings are independent of official operating procedures.
+A heavy rain incident sets walking speed to 60% for the duration, locally or on all paths. A medical incident halves the gate rate. A blocked path stops crossing at the midpoint. A gate closure pauses new departures. Vehicle breakdowns delay the first available group on the selected connection. A shuttle fault also reduces fleet availability by one. These experimental settings are independent of official operating procedures.
 
 The top-bar waiting count includes stationary travellers. It overlaps with in-transit counts. The chart separately identifies queues at stops. The counts CSV includes stationary walkers, delayed riders, total waiting, accumulated delay and local peak density. The population ledger counts every active person once, including all people in transit.
 
@@ -100,7 +118,7 @@ The calibration panel searches assisted ceilings from 64 through 80 per minute a
 
 One person can be waiting, receiving a service, travelling, or departed. Motor vehicles reserve arrival space. Walking queues can fill the approach all the way back to the previous gate. The arrival wave lasts 24 hours. The simulation continues until everyone exits or seven simulated days elapse. A permanently closed gate can keep people waiting. The main balance is checked every minute. The diagram compresses distances and shows the uphill and downhill sides of the same hub separately. For geographic reference select a station with a linked OpenStreetMap landmark.
 
-The model uses discrete minutes, individual queue events and longitudinal movement within lanes. It omits local pedestrian contact, trip cancellation, route deviations, weather forecasts and real-time data assimilation. Its site views approximate buildings and landscape. Arrival distributions, age, fitness, the response to each officer, service capacities without a published source and other settings are experiment inputs. This is an early digital twin prototype. It requires field measurement, calibration, uncertainty analysis and independent validation before operational use. See **Sources & limits** inside the simulator for government route documents, field-study references and discrepancies in reported capacities.
+The model uses discrete minutes, individual queue events and longitudinal movement within lanes. It omits local pedestrian contact, trip cancellation, route deviations and real-time crowd data assimilation. Its site views approximate buildings and landscape. Arrival distributions, age, fitness, the response to each officer, service capacities without a published source and other settings are experiment inputs. This is an early digital twin prototype. It requires field measurement, calibration, uncertainty analysis and independent validation before operational use. See **Sources & limits** inside the simulator for government route documents, field-study references and discrepancies in reported capacities.
 
 ## Source and checks
 
@@ -110,6 +128,8 @@ The self-contained web entry point is index.html at the root of the GitHub Pages
 python3 pack.py
 node tests/simulation.cjs
 node tests/route.cjs
+node tests/relief.cjs
+node tests/weather.cjs
 node tests/flow.cjs
 node tests/journey.cjs
 node tests/analytics.cjs
@@ -141,6 +161,8 @@ Push the workflow in `.github/workflows/queue-readings.yml` to the default `main
 The collector retrieves only the public portal HTML, validates both waits and a queue clock, and writes `waits.json` to the separate `queue-readings` branch using the Actions bot. It never commits to the source or Pages branch. A failed extraction keeps the last snapshot, which expires in the UI. If the portal changes its markup or requires client-side rendering, check its public card and update the parser tests before resuming automated collection. The simulator itself remains usable offline.
 
 ## Model records
+
+Version 0.6, 20 December 2026. Added local and hourly forecast rainfall, a dry comparison, shared 2D and 3D pilgrim positions, terrain loading, orbit and pan controls, and elevation profiles. Earlier settings without a weather profile still load.
 
 Version 0.5, 20 December 2026. Added Malayalam controls and place search, arrival comparisons, WhatsApp previews, four historical days, separate district queue readings, experimental staffing trials and a compact mobile layout.
 

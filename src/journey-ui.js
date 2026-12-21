@@ -4,7 +4,7 @@ let journeyInput=null
 const tripDay=(base,t)=>1+Math.floor((base+t)/1440)
 const tripStamp=(base,t)=>'Day '+tripDay(base,t)+' · '+clockFmt(base+t)
 let arrivalGap=60
-const tripNotice='<p class="tripNotice">Simulation only · No live data. These estimates depend on the scenario and have not been validated for real travel.</p>'
+const tripNotice='<p class="tripNotice">Simulation only · No live crowd data. These estimates depend on the scenario and have not been validated for real travel.</p>'
 
 function journeyForm(revise=false){
  const allowed=journeyOrigins.filter(k=>k!=='up'||altVisible())
@@ -18,6 +18,7 @@ function journeyForm(revise=false){
   ['Forest checkpoints',trail.filter(forest)]]
  const form='<form id="tripForm" class="trip">'+
   '<div class="tripIntro"><strong>'+scenarioName(sim.cfg)+'</strong><span>Clock · '+tripStamp(sim.cfg.start,sim.t)+' IST</span></div>'+
+  (weatherNote()?note(weatherNote()):'')+
   '<div class="tripCard tripLine"><span id="tripFrom"></span><i></i><span>'+ic('temple',23)+'Sannidhanam</span><i></i><span>'+ic('bus',23)+'Nilakkal return</span></div>'+
   '<div class="tripFields">'+
   '<label for="tripOrigin">Starting location<select id="tripOrigin" required>'+groups.map(([name,keys])=>'<optgroup label="'+name+'">'+options(keys)+'</optgroup>').join('')+'</select></label>'+
