@@ -255,9 +255,10 @@ function draw(){
  ctx.lineJoin='round';ctx.lineCap='round'
  ctx.save();worldTransform()
  const phase=running||frac>0?frac:1
- drawPopulation(phase)
+ if(!live.active||peopleOn)drawPopulation(phase)
  ctx.restore()
- paintRain(localRain());drawLocator();drawNames();drawIncidents();showTracker(phase)
+ if(live.active){paintRain(localRain());drawLocator();drawLiveLabels()}
+ else{paintRain(localRain());drawLocator();drawNames();drawIncidents();showTracker(phase)}
  ctx.restore()
  const amount=(Math.round(camera.zoom*10)/10)+'×'
  if($('scaleValue').textContent!==amount)$('scaleValue').textContent=amount

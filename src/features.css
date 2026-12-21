@@ -248,3 +248,97 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 .altStops{display:flex;gap:6px;flex-wrap:wrap}
 .altStops button{padding:6px 8px;font-size:12px}
 .altStops b{color:#09705b;font-weight:600}
+
+/* Local time stays in view in both modes. Only the simulation has a
+   playback clock and adjustable model inputs. */
+#routeSwitch,#routeSummary:not([hidden]){
+ display:flex;align-items:center;gap:12px;justify-content:space-between;
+ padding:8px 15px;background:white;border-bottom:1px solid var(--line)
+}
+.viewToggle{display:flex;gap:2px;background:#ecf2ef;padding:4px;border-radius:11px}
+.viewToggle button{font-size:14px;line-height:1.25;border:none;background:transparent;padding:8px 14px;color:#41635a}
+.viewToggle button:hover{background:#fafffd}
+.viewToggle [aria-pressed=true],.viewToggle [aria-pressed=true]:hover{background:#0a5848;color:white;box-shadow:0 1px 3px #16473526}
+.localClock{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;justify-content:flex-end;font-size:13px;color:#425d55}
+#istTime{font-size:18px;letter-spacing:.2px;color:#0b5144;font-variant-numeric:tabular-nums;white-space:nowrap}
+#istDate{padding-left:10px;border-left:1px solid #ceddd6}
+.districtMode :is(#meters,#alerts,#progress,.bottom,#tracked,#extras,[data-do=compare]),
+.districtMode .pad>:not(#mobileLinks){display:none!important}
+.districtMode .pad{display:none}
+.districtMode .brand small{font-size:11px}
+#routeSummary:not([hidden]){background:#f4f9f6;padding:10px 16px;gap:10px;font-size:14px;flex-wrap:wrap}
+.feedTitle{flex:1;min-width:194px}
+.feedTitle strong{display:flex;align-items:center;color:#194d41;gap:9px}
+.feedDot{display:inline-block;flex-shrink:0;width:8px;height:8px;border-radius:100%;background:#778b84;box-shadow:0 0 0 4px #778b841b}
+.feedDot.recent{background:#107e58;box-shadow:0 0 0 4px #107e581c}
+.feedTitle small{display:block;margin:3px 0 0 17px;font-size:12px;color:#456459}
+.reportActions,.holdNotice,.busNotice,.reportFocus>div,.routeListHead{display:flex;align-items:center;gap:7px}
+.reportActions button{min-height:35px;font-size:13px}
+.holdNotice,.busNotice{font-size:13px;line-height:1.35;border-radius:8px;padding:6px 10px;font-weight:600;background:#e3f0eb;color:#164f43}
+.holdNotice{background:#fff0e6;color:#973617;max-width:38%}
+.scheduleNote{font-size:13px;line-height:1.6;padding:10px 16px;color:#31564a;background:#f3f8f5;border-bottom:1px solid var(--line)}
+.scheduleNote a{text-decoration:none}
+.scheduleNote a:hover{text-decoration:underline}
+.routeListHead{justify-content:space-between;padding:13px 16px 8px;color:#21493e}
+.routeListHead small{color:#587066}
+.routeRows{position:relative}
+.routeRows:before{content:"";position:absolute;left:22px;top:28px;bottom:29px;width:2px;background:#d9e5e0;pointer-events:none}
+.routeStop{display:grid;width:100%;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;border:none;border-radius:0;text-align:left;font-size:14px;padding:10px 15px;line-height:1.35;white-space:normal;min-height:57px}
+.routeStop[aria-pressed=true]{background:#e7f3ec;box-shadow:inset 3px 0 #166650}
+.routeStop i{position:relative;width:12px;height:12px;border-radius:100%;margin-left:2px;box-shadow:0 0 0 3px white}
+.routeStop small{display:block;margin-top:3px;font-size:12px;color:#4d685f;font-weight:400}
+.routeStop b{font-size:13px;color:#145547;font-variant-numeric:tabular-nums;text-align:right}
+.routeFoot,.transitNote,.reportFocus{color:#435e55;font-size:13px;line-height:1.6;padding:12px 16px;border-top:1px solid #dde9e3}
+.reportFocus{background:#f2f7f5;border-bottom:1px solid #dde9e3}
+.reportFocus>div{justify-content:space-between}
+.reportFocus b{color:#114f41;font-size:16px}
+.reportFocus button{padding:5px}
+.reportFocus strong{color:#124f43}
+.routeFoot a{display:inline-block;margin-top:5px;font-weight:600}
+.districtMode .legend i{height:9px;width:9px;border-radius:100%}
+.districtMode .legend .note{color:#204f43;font-weight:600}
+#readings h3{margin-top:19px}
+#readings table{font-variant-numeric:tabular-nums}
+#readings th,#readings td{padding:9px 8px}
+#readings [data-do=queueCSV]{margin:10px 0}
+@media(max-width:1120px){
+ .routeStop{font-size:13px;padding-right:11px;gap:8px}
+ .localClock{column-gap:7px;row-gap:0}
+ .holdNotice,.busNotice{font-size:12px}
+}
+@media(max-height:820px) and (min-width:921px){
+ .routeStop{padding-top:6px;padding-bottom:6px;min-height:48px}
+ #routeSwitch{padding-top:5px;padding-bottom:5px}
+ #routeSummary:not([hidden]){padding-top:6px;padding-bottom:6px}
+}
+@media(max-width:920px){
+ .districtMode #side{max-height:none;overflow:visible}
+ .districtMode aside{max-height:none}
+ .legend .note{margin-left:0}
+}
+@media(max-width:680px){
+ .districtMode .pad{display:block;padding:1px 0 7px}
+ #routeSwitch{gap:5px;padding:6px 10px}
+ .viewToggle button{padding:9px 10px;font-size:13px}
+ .localClock{display:grid;justify-items:end;font-size:11px;line-height:1.3}
+ #clockLabel{display:none}
+ #istTime{font-size:15px}
+ #istDate{border:0;padding:0}
+ #routeSummary:not([hidden]){font-size:13px;gap:5px;padding:8px 10px}
+ .feedTitle{min-width:145px}
+ .feedTitle small{margin-left:0;font-size:11.5px}
+ .reportActions{gap:4px}
+ .reportActions button{padding:6px 7px;font-size:12px}
+ .holdNotice,.busNotice{order:3;max-width:100%;padding:5px 9px}
+ .districtMode .legend{gap:5px 12px;padding:8px 12px;font-size:12px}
+ .districtMode .legend .note{width:100%;display:block}
+ .routeStop{font-size:15px;padding-right:16px}
+ .routeStop small{font-size:13px}
+ .routeStop b{font-size:14px}
+}
+@media(max-width:390px){
+ .viewToggle button{padding:9px 7px;font-size:12px}
+ #istTime{font-size:13px}
+ .localClock{font-size:10px}
+ #routeSwitch{padding:5px 7px}
+}

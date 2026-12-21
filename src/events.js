@@ -1,5 +1,8 @@
 function handle(a){
  if(!a)return
+ if(a==='showLive'||a==='showModel')return useDistrict(a==='showLive')
+ if(a==='queueCSV')return exportReports()
+ if(live.active&&a==='play')return
  if(a.startsWith('rainRate-')){$('rainInput').value=a.slice(9);return previewManualRain()}
  if(/^tripResult-[0-3]$/.test(a))return journeyResults(comparedTrips[+a.slice(-1)],true)
  if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));refresh();return incidentPanel()}
@@ -25,7 +28,8 @@ function handle(a){
   case 'ascentView':return mountainAscent()
   case 'terrainInfo':return terrainInfo()
   case 'loadTerrain':closeModal();return loadRelief()
-  case 'weather':return weatherPanel()
+  case 'weather':return live.active?liveRainPanel():weatherPanel()
+  case 'refreshRain':return fetchLiveRain(Date.now(),true)
   case 'applyWeather':return applyWeather()
   case 'testWeather':return testWeather()
   case 'loadWeather':return loadWeather()
@@ -110,6 +114,7 @@ function zoomBy(factor,x=viewport.x,y=viewport.y){
  flyTo(next.x,next.y,next.zoom)
 }
 function inspect(item){
+ if(live.active)return selectPlace(item.k)
  if(item.p)return inspectPerson(item.p)
  if(item.incident)return incidentPanel()
  if(mountain.enabled)return selectPlace(item.k)
@@ -125,6 +130,8 @@ function hover(x,y){
  canvas.style.cursor=item?'pointer':(mountain.enabled||camera.zoom>1)?'grab':'zoom-in'
  tip.style.display=item?'block':'none'
  if(!item)return
+ if(live.active)tip.innerHTML=reportHint(item.k)
+ else{
  const s=sim.places[item.k],p=sim.cfg.places[item.k]
  tip.innerHTML='<b>'+names(item.k)+'</b><br>'+fmt(s.here)+' present · '+fmt(sim.waiters(s))+' waiting<br>'+fmt(s.onLink)+' travelling out · '+p.police+' officers<br>'+(item.kind?'Click to edit':camera.zoom<5?'Click to zoom in':'Click to inspect')
  if(item.p)tip.innerHTML=personInfo(item.p)+'<br>Click to follow'
@@ -133,6 +140,7 @@ function hover(x,y){
  if(flag.rank)tip.innerHTML+='<br><b>'+alertText(flag)+'</b>'
  const times=timeStatus(item.k,sim.minute,sim.cfg)
  if(times.next)tip.innerHTML+='<br>'+times.next+' IST'
+ }
  tip.style.left=Math.max(0,Math.min(viewport.width-tip.offsetWidth-6,x+15))+'px'
  tip.style.top=Math.max(0,Math.min(viewport.height-tip.offsetHeight-6,y+13))+'px'
 }
@@ -279,4 +287,5 @@ mountainControls()
 activeButtons();sideDraw();resize();draw()
 new ResizeObserver(resize).observe($('board'))
 setRun(true)
+startDistrict()
 requestAnimationFrame(loop)

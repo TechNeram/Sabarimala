@@ -2,7 +2,11 @@
 
 Open `dist/index.html` in the repository, `index.html` in the extracted ZIP or the standalone HTML file in a browser. No build, account, database, map key or internet connection is needed to run the included HTML. Weather forecasts and downloadable terrain are optional. Both controls also work offline with the built-in model.
 
-The simulation starts automatically at 06:00 IST with **Peak rush · 110,000** and advances one simulated minute per second. Choose **Pause** to inspect the route. **Restart** and ordinary preset changes leave playback paused so you can adjust the settings before pressing **Start**.
+On [GitHub Pages](https://techneram.github.io/Sabarimala/), **Live route** opens automatically. The local preview server does the same. A standalone file opens in **Simulator** so it can run without contacting a data provider. Choose **Live route** to connect. The URL options `?live` and `?simulator` select the opening mode.
+
+Both views show the current date and time at Sabarimala. The clock uses the device’s time converted to IST (UTC+05:30), regardless of the visitor’s time zone. Live mode follows the clock at normal speed. It resynchronizes after sleep and across midnight. The trip form starts at the local minute when opened. Switching back restores the earlier simulation, including its clock, playback speed, camera and pause state.
+
+The separate simulator starts automatically at 06:00 IST with **Peak rush · 110,000** and advances one simulated minute per second. Choose **Pause** to inspect the route. **Restart** and ordinary preset changes leave playback paused so you can adjust the settings before pressing **Start**.
 
 ## Weather and congestion
 
@@ -53,9 +57,18 @@ Open any journey result and use **Share via WhatsApp** to review or copy a summa
 
 **Start day** replaces the run and begins at midnight IST on an empty network. The total sets the scale of the modelled arrivals. For 30 November, the reported 2,910 pilgrims via Pulmedu give a rounded 3% share for the Sathram route. Other route splits and the hourly distribution are assumptions. Reopen History to compare arrivals generated with the people who have reached Sannidhanam so far. Starting with no one in transit means some simulated arrivals will reach the shrine the next day. These scenarios cannot reconstruct observed queue lengths or establish prediction accuracy.
 
-**Queue updates** displays reported waits from the [Pathanamthitta district portal](https://sabariportaldcpta.in/) separately from the simulated crowd. The public site requests the latest snapshot when you open this panel. A local copy connects only when you select **Check for updates**. Both versions can read a pasted **Pilgrim Queue & Darshan Wait** card on the device. Include the line beginning “Queue movement at Sannidhanam”, the update time and both waits. Pasted values are labelled unverified.
+## Live route and reported waits
 
-The panel shows the portal clock and the time of retrieval in IST. The portal card provides no date. The Nilakkal spot-booking value comes from a separate summary with no confirmed update time. The panel warns on an older source clock, hides waits after 45 minutes without a fresh check and links directly to the district if collection fails. Only the open panel checks for new snapshots, every five minutes. No waits are converted to headcounts, used to direct crowds or fed into personal estimates.
+Choose **All readings** or **Queue updates** to check the [Pathanamthitta district map](https://sabariportaldcpta.in/#routes). Its nine cards cover Nilakkal spot booking, Pamba, Ganapathi Temple, Neelimala, Appachimedu, Marakkoottam, Saramkuthi, Nadappanthal and Sannidhanam. Select a stop in the sidebar or on the 2D or 3D map to focus it. The forest and return routes have simulated movement only. **Animation** hides or shows the illustrative pilgrims and vehicles.
+
+- A dated wait uses the portal’s update time and the relative age printed on its control-room card. The report time is approximate. The collection time is shown separately. The browser checks for new reports about once a minute while the live view is visible. Automatic collection and caches can lag.
+- **Est.** marks a portal estimate. No value means the report is missing, old or unconfirmed. At 45 minutes the view hides a wait and removes its effect on motion. The dashboard clock cannot revive an old control-room report. Waits may overlap, so adding them can double count a delay.
+- **All readings** shows available weather, KSRTC arrivals and departures at Pamba, and the previous 24 hours of dated queue reports. The CSV uses approximate report times in IST. Historical changes compare successive distinct reports. The history can have gaps. The older undated summary and manually pasted text appear only in the dialog. Pasted data never leaves your browser.
+- The scheduled darshan countdown uses the daily morning and evening windows displayed on the district page. It cannot confirm entry, closures or special-day changes. Check [official notices](https://sabariportaldcpta.in/#advisories) before travelling.
+- The Live map starts an independent peak-rush simulation with 15 simulated minutes of prior movement. A gap longer than 30 minutes, a backward time correction or the end of its arrival wave starts a fresh illustration. Reported holds pause releases at the corresponding stop. Nilakkal pauses only spot booking. The model reduces walking speed by 25% on an outgoing path marked slow. This is an illustrative assumption. Previous counts, current wait values and bus totals never determine the simulated population.
+- Live mode requests [Open-Meteo](https://open-meteo.com/en/docs) forecasts at four fixed route coordinates about every 30 minutes. Rainfall for the current IST hour affects the 26 modelled walking paths. Forecasts older than an hour are removed. The district’s own weather figures are displayed separately because their rain accumulation period is unspecified.
+
+No part of the app tracks real individuals. Check the source, timestamps and on-site instructions before making decisions. A simulated trip cannot establish when darshan will occur.
 
 ## Staffing and crowd regulation
 
@@ -135,6 +148,8 @@ node tests/journey.cjs
 node tests/analytics.cjs
 node tests/planning.cjs
 node tests/queue-data.cjs
+node tests/live-data.cjs
+node tests/live-mode.cjs
 ```
 
 The tests exercise population balance, all 30 starting locations, a complete 5,000-person trip, admission schedules, police assistance, mixed speeds, parking, facility queues, route choice, full stops, no buses, quota rollover and high demand. Route checks cover the camera, each stop and path, entry windows, phased release, legacy settings, alerts and forecast agreement with an independent simulation. Flow checks verify ID uniqueness, line spacing, full queues and recovery on each path, breakdowns on each road, incident expiry, area counts, forecast agreement and isolated strategy trials. A test pass checks program behaviour only. It does not establish predictive accuracy.
@@ -154,13 +169,27 @@ git push origin main
 git subtree push --prefix dist origin gh-pages
 ```
 
-### Publishing the optional queue snapshot
+### Publishing district updates
 
-Push the workflow in `.github/workflows/queue-readings.yml` to the default `main` branch along with `tools/queue-readings.cjs`, `src/queue-data.js` and `tests/queue-data.cjs`. GitHub Actions needs permission to write repository contents. **Refresh public queue readings** runs on these source changes, on manual dispatch and on a 20-minute schedule. Check its first run in [Actions](https://github.com/TechNeram/Sabarimala/actions). Scheduling and caching can add delay.
+Commit the workflow, collector tools, tests, sources, `pack.py` and rebuilt `dist/index.html` together. A GitHub token used to change a workflow must have permission to write workflows. The **Refresh public queue readings** workflow runs on relevant pushes to the default branch, on manual dispatch and on a five-minute schedule. GitHub can [delay scheduled runs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Inspect the first run in [Actions](https://github.com/TechNeram/Sabarimala/actions). The final step prints the number of validated cards and history samples.
 
-The collector retrieves only the public portal HTML, validates both waits and a queue clock, and writes `waits.json` to the separate `queue-readings` branch using the Actions bot. It never commits to the source or Pages branch. A failed extraction keeps the last snapshot, which expires in the UI. If the portal changes its markup or requires client-side rendering, check its public card and update the parser tests before resuming automated collection. The simulator itself remains usable offline.
+The read-only job uses Chrome and Playwright Core to read the public map’s visible cards. A basic summary serves as a fallback if the full map cannot be rendered. A second job validates the numbers, dates and allowed labels before writing `waits.json` and `history.json` to the independent `queue-readings` branch as the Actions bot. It needs repository contents write permission. If collection fails, the last data ages normally. The app never invents readings. The rolling JSON contains up to 24 hours of reports. Git history can retain earlier public versions.
+
+### Local two-minute preview
+
+For a single-user preview with Google Chrome and Node.js 20 or later, run the following from the source directory.
+
+```sh
+python3 pack.py
+npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.62.1
+node tools/live-server.cjs
+```
+
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The server shares one collection across tabs and checks the district page at most once every two minutes on demand. History stays in memory until you stop the server with Control-C. This option uses no GitHub credentials and does not publish anything.
 
 ## Model records
+
+Version 0.7, 21 December 2026. Added the IST clock, live route, timed control-room reports, scheduled darshan windows, automatic rainfall forecasts, transit figures, history download and local preview.
 
 Version 0.6, 20 December 2026. Added local and hourly forecast rainfall, a dry comparison, shared 2D and 3D pilgrim positions, terrain loading, orbit and pan controls, and elevation profiles. Earlier settings without a weather profile still load.
 

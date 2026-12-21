@@ -20,6 +20,7 @@ function showToast(t){$('msg').innerText=t;$('msg').style.display='block';clearT
 function activeButtons(){
  const page=mountain.enabled?mountain.focused||'':camera.zoom<=1.01&&!detail?'all':detail?current:'all'
  $('pages').innerHTML=Object.entries(views).map(([k,t])=>but('view-'+k,t,k===page?'sel':'',k==='all'?'route':k==='temple'?'temple':'')).join('')
+ if(live.active)return liveButtons()
  $('layers').innerHTML=but('labels','Labels',labelsOn?'sel':'')+but('people','Pilgrims',peopleOn?'sel':'')+but('paths','Routes',routeOn?'sel':'')+but('heat','Crowding',heat?'sel':'')+but('guards','Police',guards?'sel':'')
  $('legend').innerHTML=routeOn?[[blue,'Shuttle & road'],[amber,'Ascent'],[pine,'Return'],[violet,'Forest trails']].map(([c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join(''):'<span>Route overlay hidden</span>'
  $('legend').innerHTML+='<span class="note">'+(guards?'Shield = officers assigned':heat?'Stops show occupancy · red paths have stopped walkers':mountain.enabled?tr('Drag to orbit or pan · Pinch to zoom · Height is approximate','കാഴ്ച തിരിക്കാനോ നീക്കാനോ വലിക്കുക · ഉയരം ഏകദേശമാണ്'):'Scroll or pinch to zoom · Drag to pan')+'</span>'
@@ -59,6 +60,7 @@ function statsTable(k){
  return stationOutlook(k)+localDetails(k)+tabular(['Current state','Count'],list)+(s.order.length?'<h3>Facilities</h3>'+tabular(['Service','Busy','Queue'],s.order.map(t=>[facilityTitle(t),fmt(sv[t].using),fmt(sv[t].q.n)])):'')+(loc[k][2]?'<p class="small">Next stop · '+names(loc[k][2])+(k==='ghat'&&sim.cfg.alt?' or Swamy Road':'')+'<br>'+fmt(s.onLink)+' travelling · '+fmt(cfg1.minutes)+' min base time</p>':'<p>End of the return journey.</p>')
 }
 function sideDraw(){
+ if(live.active)return updateLiveUI()
  if(detail){
   const k=current
   $('side').innerHTML='<div id="placeFocus"><div class="row">'+but('list','All places','smallbtn')+but('focus-'+k,'Zoom here','smallbtn','pin')+'</div><h2 style="margin:15px 0 9px">'+names(k)+'</h2><div class="wrap">'+but('zone','Edit place','smallbtn','settings')+but('inject','Add people','smallbtn','plus')+'</div><div id="status"></div>'+but('trace','Follow a pilgrim','block','walk')+(geo[k]?'<p style="margin-top:15px" class="small">Approximate landmark<br><a rel="noopener noreferrer" target="_blank" href="https://www.openstreetmap.org/?mlat='+geo[k][0]+'&amp;mlon='+geo[k][1]+'#map=17/'+geo[k][0]+'/'+geo[k][1]+'">'+geo[k][0]+'° N, '+geo[k][1]+'° E</a></p>':'')+'</div>'
@@ -73,6 +75,7 @@ function playbackClock(){
 }
 $('speed').onchange=playbackClock
 function refresh(){
+ if(live.active)return updateLiveUI()
  weatherIndicator()
  const M=sim
  const followed=sim.traces.get(focusTrace)
@@ -131,7 +134,8 @@ function selectView(k){
 function invalidate(){backdropKey='';bufferDirty=true}
 function loop(t){
  animateCamera(t)
- if(running){
+ tickDistrict(Date.now())
+ if(running&&!live.active){
   const elapsed=clamp(t-baseTime,0,250);baseTime=t
   frac+=elapsed*Number($('speed').value)/60000
   const minutes=Math.floor(frac+1e-9)

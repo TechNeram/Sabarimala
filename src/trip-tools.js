@@ -58,7 +58,7 @@ function arrivalResults(){
    but('tripResult-'+i,tr('View journey','യാത്ര കാണുക'),'smallbtn','arrow')+'</article>'
  }).join('')+'</div>'
  body+='<p class="small">'+tr('Same start point, pace and crowd scenario. Only completed trips are ranked by queue time plus stops in transit. New arrivals stop after 24 hours, which can shorten late trips.',
-  'ഒരേ ആരംഭസ്ഥലം, വേഗം, തിരക്ക്. പൂർത്തിയായ യാത്രകളിലെ ക്യൂ സമയവും വഴിയിലെ തടസ്സങ്ങളും കൂട്ടിയാണ് താരതമ്യം. 24 മണിക്കൂർ കഴിഞ്ഞാൽ പുതിയ ആളുകൾ വരാത്തതിനാൽ പിന്നീടുള്ള യാത്രകൾ വേഗത്തിലാകാം.')+'</p>'+tripNotice
+  'ഒരേ ആരംഭസ്ഥലം, വേഗം, തിരക്ക്. പൂർത്തിയായ യാത്രകളിലെ ക്യൂ സമയവും വഴിയിലെ തടസ്സങ്ങളും കൂട്ടിയാണ് താരതമ്യം. 24 മണിക്കൂർ കഴിഞ്ഞാൽ പുതിയ ആളുകൾ വരാത്തതിനാൽ പിന്നീടുള്ള യാത്രകൾ വേഗത്തിലാകാം.')+'</p>'+tripDisclaimer()
  modal(tr('Compare arrival times','എത്തുന്ന സമയം താരതമ്യം ചെയ്യുക'),body,but('reviseJourney','Change details')+but('close','Done','primary'))
 }
 function journeyMessage(a){

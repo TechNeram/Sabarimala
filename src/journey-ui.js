@@ -4,6 +4,11 @@ let journeyInput=null
 const tripDay=(base,t)=>1+Math.floor((base+t)/1440)
 const tripStamp=(base,t)=>'Day '+tripDay(base,t)+' · '+clockFmt(base+t)
 let arrivalGap=60
+function tripDisclaimer(){
+ if(live.active)return note(tr('Modelled journey starting from the IST clock. Any recent holds or slow movement may affect the model. District waits are shown separately and cannot be added together.',
+ 'ഇന്ത്യൻ സമയത്തിൽ തുടങ്ങുന്ന സിമുലേഷനാണിത്. സമീപകാല തടസ്സങ്ങളും വേഗക്കുറവും മാതൃകയെ ബാധിച്ചേക്കാം. ജില്ലാ റിപ്പോർട്ടിലെ സമയങ്ങൾ കൂട്ടരുത്.'))
+ return tripNotice
+}
 const tripNotice='<p class="tripNotice">Simulation only · No live crowd data. These estimates depend on the scenario and have not been validated for real travel.</p>'
 
 function journeyForm(revise=false){
@@ -31,7 +36,7 @@ function journeyForm(revise=false){
   '<p class="small">You join as one booked pilgrim. All routes return through Pamba to Nilakkal. The main simulation stays paused. New crowds enter only during the scenario’s first 24 hours.</p>'+
   '<div class="gapPicker"><label for="tripGap">Compare up to four arrivals<select id="tripGap">'+selectHTML({30:'30 min apart',60:'1 hour apart',120:'2 hours apart'},arrivalGap)+'</select></label>'+
   '<button id="compareArrivals" type="button">'+ic('chart')+'Compare times</button></div>'+
-  tripNotice+'</form>'
+  tripDisclaimer()+'</form>'
  modal('Simulate my pilgrimage',form,but('close','Cancel')+'<button class="primary" type="submit" form="tripForm">'+ic('play')+'Run my journey</button>')
  const read=()=>({origin:$('tripOrigin').value,minute:$('tripArrival').valueAsNumber/60000,age:$('tripAge').valueAsNumber,pace:Number($('tripPace').value)})
  function explain(){
@@ -174,7 +179,7 @@ function journeyResults(a,fromComparison=false){
    (pct<.01?'&lt;1':Math.floor(100*pct))+'% at '+tripStamp(a.base,busiest.peakAt)+' IST</span></div>'
  }
  if(a.end>1440)body+='<p class="small">This trip extends beyond the scenario’s first 24 hours. No new arrivals are generated after that point.</p>'
- body+=tripNotice+journeyRoute(a)+'</div>'
+ body+=tripDisclaimer()+journeyRoute(a)+'</div>'
  modal('Your simulated journey',body,(fromComparison?but('showComparison','Compare times','','chart'):but('reviseJourney','Change details','','settings'))+
   but('shareTrip',tr('Share via WhatsApp','വാട്‌സ്ആപ്പിൽ പങ്കിടുക'))+but('close','Done','primary'))
  if(a.exit!==null)countCompletedJourney?.()

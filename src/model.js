@@ -251,7 +251,12 @@ function queueType(k){
  }
  return systems[k]||'Trail and service queues'
 }
+function districtMotion(run,k){
+ const instruction=run.regulation?.[k]
+ return instruction&&run.t<instruction.end?instruction.flow:''
+}
 function releaseReason(s,k){
+ if(k!=='nil'&&districtMotion(s,k)==='held')return 'Reported hold'
  const st=s.places[k],d=s.cfg.places[k]
  if(incidentAt(s,'closure',k))return 'Incident closure'
  if(st.holdUntil>s.t)return 'Manual hold'
@@ -364,7 +369,7 @@ class Simulation{
    const p=this.bookQ.pop(this.t);this.reserved++;p.wait+=this.t-p.since
    this.write(p,'Virtual allocation');this.offer(p,this.places.road)
   }
-  if(this.spotQ.n&&admitHours('spot',this.minute,this.cfg)){
+  if(this.spotQ.n&&districtMotion(this,'nil')!=='held'&&admitHours('spot',this.minute,this.cfg)){
    let left=this.cfg.spotRate
    while(left>0&&this.spotQ.n&&this.spot<this.cfg.spotLimit){
     left--
@@ -478,7 +483,7 @@ class Simulation{
    const link=legs[order[this.t%2?order.length-1-index:index]]
    link.bins.fill(0);link.stops.fill(0);link.maxBin=0;link.stopped=0;link.queueM=0
    const air=walkwayWeather(this,link.id)
-   link.wet=air.factor<1;link.factor=air.factor;link.spacing=air.spacing;link.mm=air.rate
+   link.wet=air.factor<1;link.factor=air.factor*(districtMotion(this,link.from)==='slow'?.75:1);link.spacing=air.spacing;link.mm=air.rate
    link.blocked=incidentAt(this,'block',link.id)
    if(!link.count)continue
    const st=this.places[link.from],dest=this.places[link.dest]

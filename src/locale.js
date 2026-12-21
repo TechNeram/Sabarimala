@@ -381,7 +381,7 @@ function switchLanguage(){
  language=tr('ml','en')
  try{localStorage.setItem('sabarimala-language',language)}catch{}
  applyLanguage()
- mountainControls();activeButtons();invalidate();refresh();resize();draw()
+ modeControls();mountainControls();activeButtons();invalidate();refresh();resize();draw()
 }
 function sourceNotes(){
  const reference=$('references').innerHTML

@@ -491,9 +491,103 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 .altStops button{padding:6px 8px;font-size:12px}
 .altStops b{color:#09705b;font-weight:600}
 
+/* Local time stays in view in both modes. Only the simulation has a
+   playback clock and adjustable model inputs. */
+#routeSwitch,#routeSummary:not([hidden]){
+ display:flex;align-items:center;gap:12px;justify-content:space-between;
+ padding:8px 15px;background:white;border-bottom:1px solid var(--line)
+}
+.viewToggle{display:flex;gap:2px;background:#ecf2ef;padding:4px;border-radius:11px}
+.viewToggle button{font-size:14px;line-height:1.25;border:none;background:transparent;padding:8px 14px;color:#41635a}
+.viewToggle button:hover{background:#fafffd}
+.viewToggle [aria-pressed=true],.viewToggle [aria-pressed=true]:hover{background:#0a5848;color:white;box-shadow:0 1px 3px #16473526}
+.localClock{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;justify-content:flex-end;font-size:13px;color:#425d55}
+#istTime{font-size:18px;letter-spacing:.2px;color:#0b5144;font-variant-numeric:tabular-nums;white-space:nowrap}
+#istDate{padding-left:10px;border-left:1px solid #ceddd6}
+.districtMode :is(#meters,#alerts,#progress,.bottom,#tracked,#extras,[data-do=compare]),
+.districtMode .pad>:not(#mobileLinks){display:none!important}
+.districtMode .pad{display:none}
+.districtMode .brand small{font-size:11px}
+#routeSummary:not([hidden]){background:#f4f9f6;padding:10px 16px;gap:10px;font-size:14px;flex-wrap:wrap}
+.feedTitle{flex:1;min-width:194px}
+.feedTitle strong{display:flex;align-items:center;color:#194d41;gap:9px}
+.feedDot{display:inline-block;flex-shrink:0;width:8px;height:8px;border-radius:100%;background:#778b84;box-shadow:0 0 0 4px #778b841b}
+.feedDot.recent{background:#107e58;box-shadow:0 0 0 4px #107e581c}
+.feedTitle small{display:block;margin:3px 0 0 17px;font-size:12px;color:#456459}
+.reportActions,.holdNotice,.busNotice,.reportFocus>div,.routeListHead{display:flex;align-items:center;gap:7px}
+.reportActions button{min-height:35px;font-size:13px}
+.holdNotice,.busNotice{font-size:13px;line-height:1.35;border-radius:8px;padding:6px 10px;font-weight:600;background:#e3f0eb;color:#164f43}
+.holdNotice{background:#fff0e6;color:#973617;max-width:38%}
+.scheduleNote{font-size:13px;line-height:1.6;padding:10px 16px;color:#31564a;background:#f3f8f5;border-bottom:1px solid var(--line)}
+.scheduleNote a{text-decoration:none}
+.scheduleNote a:hover{text-decoration:underline}
+.routeListHead{justify-content:space-between;padding:13px 16px 8px;color:#21493e}
+.routeListHead small{color:#587066}
+.routeRows{position:relative}
+.routeRows:before{content:"";position:absolute;left:22px;top:28px;bottom:29px;width:2px;background:#d9e5e0;pointer-events:none}
+.routeStop{display:grid;width:100%;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;border:none;border-radius:0;text-align:left;font-size:14px;padding:10px 15px;line-height:1.35;white-space:normal;min-height:57px}
+.routeStop[aria-pressed=true]{background:#e7f3ec;box-shadow:inset 3px 0 #166650}
+.routeStop i{position:relative;width:12px;height:12px;border-radius:100%;margin-left:2px;box-shadow:0 0 0 3px white}
+.routeStop small{display:block;margin-top:3px;font-size:12px;color:#4d685f;font-weight:400}
+.routeStop b{font-size:13px;color:#145547;font-variant-numeric:tabular-nums;text-align:right}
+.routeFoot,.transitNote,.reportFocus{color:#435e55;font-size:13px;line-height:1.6;padding:12px 16px;border-top:1px solid #dde9e3}
+.reportFocus{background:#f2f7f5;border-bottom:1px solid #dde9e3}
+.reportFocus>div{justify-content:space-between}
+.reportFocus b{color:#114f41;font-size:16px}
+.reportFocus button{padding:5px}
+.reportFocus strong{color:#124f43}
+.routeFoot a{display:inline-block;margin-top:5px;font-weight:600}
+.districtMode .legend i{height:9px;width:9px;border-radius:100%}
+.districtMode .legend .note{color:#204f43;font-weight:600}
+#readings h3{margin-top:19px}
+#readings table{font-variant-numeric:tabular-nums}
+#readings th,#readings td{padding:9px 8px}
+#readings [data-do=queueCSV]{margin:10px 0}
+@media(max-width:1120px){
+ .routeStop{font-size:13px;padding-right:11px;gap:8px}
+ .localClock{column-gap:7px;row-gap:0}
+ .holdNotice,.busNotice{font-size:12px}
+}
+@media(max-height:820px) and (min-width:921px){
+ .routeStop{padding-top:6px;padding-bottom:6px;min-height:48px}
+ #routeSwitch{padding-top:5px;padding-bottom:5px}
+ #routeSummary:not([hidden]){padding-top:6px;padding-bottom:6px}
+}
+@media(max-width:920px){
+ .districtMode #side{max-height:none;overflow:visible}
+ .districtMode aside{max-height:none}
+ .legend .note{margin-left:0}
+}
+@media(max-width:680px){
+ .districtMode .pad{display:block;padding:1px 0 7px}
+ #routeSwitch{gap:5px;padding:6px 10px}
+ .viewToggle button{padding:9px 10px;font-size:13px}
+ .localClock{display:grid;justify-items:end;font-size:11px;line-height:1.3}
+ #clockLabel{display:none}
+ #istTime{font-size:15px}
+ #istDate{border:0;padding:0}
+ #routeSummary:not([hidden]){font-size:13px;gap:5px;padding:8px 10px}
+ .feedTitle{min-width:145px}
+ .feedTitle small{margin-left:0;font-size:11.5px}
+ .reportActions{gap:4px}
+ .reportActions button{padding:6px 7px;font-size:12px}
+ .holdNotice,.busNotice{order:3;max-width:100%;padding:5px 9px}
+ .districtMode .legend{gap:5px 12px;padding:8px 12px;font-size:12px}
+ .districtMode .legend .note{width:100%;display:block}
+ .routeStop{font-size:15px;padding-right:16px}
+ .routeStop small{font-size:13px}
+ .routeStop b{font-size:14px}
+}
+@media(max-width:390px){
+ .viewToggle button{padding:9px 7px;font-size:12px}
+ #istTime{font-size:13px}
+ .localClock{font-size:10px}
+ #routeSwitch{padding:5px 7px}
+}
+
 </style>
 <header>
-<div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small>Simulation · Estimates only</small></div></div>
+<div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small id="brandNote">Simulation · Estimates only</small></div></div>
 <nav id="pages" aria-label="Map shortcuts"></nav>
 <div class="actions">
 <button data-do="language" id="language" lang="ml" translate="no">മലയാളം</button>
@@ -517,6 +611,14 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 <div id="side"></div>
 </aside>
 <section id="desk">
+<div id="routeSwitch">
+ <div class="viewToggle" role="group" aria-label="Route mode">
+  <button data-do="showLive" id="chooseDistrict" aria-pressed="false">Live route</button>
+  <button data-do="showModel" id="chooseModel" aria-pressed="true">Simulator</button>
+ </div>
+ <div class="localClock"><span id="clockLabel">Sabarimala</span><strong id="istTime"></strong><span id="istDate"></span></div>
+</div>
+<div id="routeSummary" hidden></div>
 <div class="stats" id="meters"></div>
 <div id="board"><canvas tabindex="0" id="scene" aria-label="Full route. Scroll or pinch to zoom, drag to pan. Use plus, minus, arrows and 0 for the whole route. First select a stop in the list to inspect its details."></canvas>
 <div id="mapTools">
@@ -555,8 +657,13 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 <template id="references">
 <div class="inset caution">This is a scenario simulator with an illustrative reconstruction of the pilgrimage. Its queues are simulated and lack independent field validation. Reported queue updates appear separately. Never use its outputs to direct real crowds, deploy staff or plan safe capacity.</div>
 <p class="small">The public GitHub Pages site uses <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> to measure visits and whether a personal simulation finishes. Personal results stay in your browser unless you choose to share a summary. Opening WhatsApp passes the previewed text to that service. Offline copies do not load analytics.</p>
+<h3>Live route and Sabarimala time</h3>
+<p>The local clock follows your device time in IST (UTC+05:30). Live route runs at normal speed. Simulator keeps a separate clock. Both 2D and 3D show simulated movement. The live illustration begins with the peak-rush scenario and 15 minutes of prior movement.</p>
+<p>The <a href="https://sabariportaldcpta.in/#routes" target="_blank" rel="noopener noreferrer">district map</a> supplies up to nine checkpoint cards. Times use each card’s age relative to the map timestamp. Estimates are marked Est. Waits expire after 45 minutes. They can overlap and should never be added. Forest trails and return paths have no checkpoint reports. The history lists past reports, including ones that have expired.</p>
+<p>Recent holds stop simulated releases at that point, or just spot booking at Nilakkal. Slow movement reduces the modelled pace on the outgoing path by 25%. This is a model assumption. We never derive headcounts from waits. The daily darshan schedule cannot confirm access. Check <a href="https://sabariportaldcpta.in/#advisories" target="_blank" rel="noopener noreferrer">district notices</a> and on-site instructions.</p>
+<p>Live route checks GitHub for published reports about once a minute. It requests an hourly rain forecast for four fixed locations from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> every 30 minutes. Forecasts expire after one hour. District weather and bus figures use the district map timestamp. A failed update never changes an old report’s time.</p>
 <h3>Reported figures and experiments</h3>
-<p>History uses four daily darshan counts from the Kerala government. Each date links to a bulletin. The counts scale the assumed arrival pattern. They do not reproduce actual queues. Queue updates shows separate waiting times from the <a href="https://sabariportaldcpta.in/" target="_blank" rel="noopener noreferrer">Pathanamthitta district portal</a> when available. Automatic checks use a public snapshot from GitHub. A recent check can still contain old readings.</p>
+<p>History uses four daily darshan counts from the Kerala government. Each date links to a bulletin. The counts scale the assumed arrival pattern. They do not reproduce actual queues.</p>
 <p>Staffing compares limited hypothetical changes on separate copies of the same run. It cannot determine how many officers are required for public safety.</p>
 <h3>Rainfall and walking pace</h3>
 <p>Weather lets you apply a rain rate to the whole walking network or one of four areas. The speed multiplier is 1 − 0.45r / (r + 8), with r in mm/h. At 12 mm/h, a walker moves at 73% of their dry pace and aims for about 0.87 m of separation. The model never pushes an existing queue backwards to open gaps. Buses retain their scenario travel times. These are experimental assumptions without local calibration.</p>
@@ -874,7 +981,12 @@ function queueType(k){
  }
  return systems[k]||'Trail and service queues'
 }
+function districtMotion(run,k){
+ const instruction=run.regulation?.[k]
+ return instruction&&run.t<instruction.end?instruction.flow:''
+}
 function releaseReason(s,k){
+ if(k!=='nil'&&districtMotion(s,k)==='held')return 'Reported hold'
  const st=s.places[k],d=s.cfg.places[k]
  if(incidentAt(s,'closure',k))return 'Incident closure'
  if(st.holdUntil>s.t)return 'Manual hold'
@@ -987,7 +1099,7 @@ class Simulation{
    const p=this.bookQ.pop(this.t);this.reserved++;p.wait+=this.t-p.since
    this.write(p,'Virtual allocation');this.offer(p,this.places.road)
   }
-  if(this.spotQ.n&&admitHours('spot',this.minute,this.cfg)){
+  if(this.spotQ.n&&districtMotion(this,'nil')!=='held'&&admitHours('spot',this.minute,this.cfg)){
    let left=this.cfg.spotRate
    while(left>0&&this.spotQ.n&&this.spot<this.cfg.spotLimit){
     left--
@@ -1101,7 +1213,7 @@ class Simulation{
    const link=legs[order[this.t%2?order.length-1-index:index]]
    link.bins.fill(0);link.stops.fill(0);link.maxBin=0;link.stopped=0;link.queueM=0
    const air=walkwayWeather(this,link.id)
-   link.wet=air.factor<1;link.factor=air.factor;link.spacing=air.spacing;link.mm=air.rate
+   link.wet=air.factor<1;link.factor=air.factor*(districtMotion(this,link.from)==='slow'?.75:1);link.spacing=air.spacing;link.mm=air.rate
    link.blocked=incidentAt(this,'block',link.id)
    if(!link.count)continue
    const st=this.places[link.from],dest=this.places[link.dest]
@@ -1624,6 +1736,187 @@ function parsePortalText(text,now=Date.now()){
 if(typeof module!=='undefined'&&module.exports)module.exports={districtPortal,parsePortalText,checkQueueData}
 
 
+// This module is shared by the public dashboard collector and the page.
+// The simulator clock may be accelerated. All report times are absolute UTC
+// instants. Indian Standard Time has a fixed UTC+05:30 offset.
+const liveStops={
+ nil:'Nilakkal',pamba:'Pamba',ghat:'Ganapathi Temple',neeli:'Neelimala',appa:'Appachimedu',
+ mar:'Marakkoottam',sara:'Saramkuthi',hall:'Nadappanthal',temple:'Sannidhanam'
+}
+const reportExpiry=45,minuteMs=60000,istOffset=330*minuteMs
+const routeKeys=Object.keys(liveStops)
+const liveLevels=['free','busy','crowded','unknown']
+const liveFlows=['slow','held','moving','unknown']
+const liveSkies=['Clear','Cloudy','Partly cloudy','Fog','Mist','Overcast','Rain','Light rain','Heavy rain','Drizzle','Thunderstorm','Sunny','Haze']
+function istNow(ms=Date.now()){
+ const iso=new Date(ms+istOffset).toISOString()
+ return {date:iso.slice(0,10),clock:iso.slice(11,19),minute:Math.floor((ms+istOffset)/minuteMs)%1440,
+  fraction:(ms%minuteMs)/minuteMs,epoch:Math.floor(ms/minuteMs)}
+}
+function requireReading(valid){
+ if(!valid)throw Error('Invalid district reading')
+}
+function liveStamp(value,latest){
+ const ms=Date.parse(value)
+ requireReading(typeof value==='string'&&Number.isFinite(ms)&&new Date(ms).toISOString()===value&&ms<=latest+120000)
+ return ms
+}
+const measure=(n,limit)=>Number.isInteger(n)&&n>=0&&n<=limit
+function cleanRouteCard(row,source){
+ requireReading(liveLevels.includes(row.level)&&liveFlows.includes(row.flow))
+ requireReading(['report','estimate','summary','none'].includes(row.kind))
+ const {level,flow,kind,reportedAt,wait}=row
+ if(reportedAt!==null)liveStamp(reportedAt,source)
+ if(kind==='none')requireReading(wait===null)
+ else{
+  requireReading(Array.isArray(wait)&&wait.length===2&&wait.every(n=>measure(n,1440)))
+  requireReading(wait[0]<=wait[1]&&(kind==='estimate'||wait[0]===wait[1]))
+ }
+ const card={level,flow,kind,reportedAt,wait:wait?[...wait]:null}
+ if(row.weather){
+  const {degrees,sky,rain}=row.weather
+  requireReading(Number.isFinite(degrees)&&degrees>=-10&&degrees<=60)
+  requireReading(sky===null||liveSkies.includes(sky))
+  requireReading(rain===null||Number.isFinite(rain)&&rain>=0&&rain<=2000)
+  card.weather={degrees,sky,rain}
+ }
+ return card
+}
+function cleanDarshan(windows){
+ if(windows==null)return null
+ requireReading(Array.isArray(windows)&&windows.length===2)
+ const result=windows.map(pair=>{
+  requireReading(Array.isArray(pair)&&pair.length===2&&pair.every(n=>measure(n,1439))&&pair[0]<pair[1])
+  return [...pair]
+ })
+ requireReading(result[0][1]<=result[1][0])
+ return result
+}
+function scheduleAt(windows,minute){
+ if(!windows)return null
+ const slot=windows.find(([start,end])=>start<=minute&&minute<end)
+ if(slot)return {inWindow:true,at:slot[1],remaining:slot[1]-minute}
+ const next=windows.find(([start])=>minute<start)||windows[0]
+ return {inWindow:false,at:next[0],remaining:(next[0]-minute+1440)%1440}
+}
+function cleanBuses(b){
+ if(b==null)return null
+ const {arrived,left,passengers,day,totalBuses,totalPassengers}=b
+ requireReading(measure(arrived,10000)&&measure(left,10000)&&measure(passengers,500000))
+ if(day!==null){
+  requireReading(typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&new Date(day+'T00:00:00Z').toISOString().slice(0,10)===day)
+  requireReading(measure(totalBuses,100000)&&measure(totalPassengers,2000000))
+  return {arrived,left,passengers,day,totalBuses,totalPassengers}
+ }
+ return {arrived,left,passengers,day:null}
+}
+// An old summary reports a clock with no calendar date. Resolve to the
+// preceding occurrence in IST only for ageing. Never treat it as an
+// individual control-room report or attach its time to spot booking.
+function readDistrict(data,now=Date.now()){
+ if(data.schema===undefined){
+  const check=typeof module!=='undefined'&&module.exports?require('./queue-data.js').checkQueueData:checkQueueData
+  const q=check(data,now)
+  const checked=Date.parse(q.checkedAt)
+  const [h,m]=q.queueClock.split(':').map(Number)
+  const age=(istNow(checked).minute-h*60-m+1440)%1440
+  const sourceAt=new Date((Math.floor(checked/minuteMs)-age)*minuteMs).toISOString()
+  const points={}
+  for(const [k,value] of Object.entries({pamba:q.pamba,temple:q.temple,nil:q.nil})){
+   if(value!==null)points[k]={kind:'summary',level:'unknown',flow:'unknown',wait:[value,value],reportedAt:null}
+  }
+  return {schema:1,checkedAt:q.checkedAt,sourceAt,points,buses:null}
+ }
+ requireReading(data.schema===2)
+ const checked=liveStamp(data.checkedAt,now),source=liveStamp(data.sourceAt,checked)
+ const points={}
+ for(const k of routeKeys){
+  if(data.points[k])points[k]=cleanRouteCard(data.points[k],source)
+ }
+ requireReading(Object.keys(points).length>0)
+ return {schema:2,checkedAt:data.checkedAt,sourceAt:data.sourceAt,points,buses:cleanBuses(data.buses),darshan:cleanDarshan(data.darshan)}
+}
+function liveAge(stamp,now){
+ return Math.max(0,Math.floor((now-Date.parse(stamp))/minuteMs))
+}
+function reportView(snapshot,now=Date.now()){
+ const checked=snapshot?liveAge(snapshot.checkedAt,now):Infinity
+ const age=snapshot?Math.max(checked,liveAge(snapshot.sourceAt,now)):Infinity
+ const future=snapshot&&Date.parse(snapshot.checkedAt)>now+120000
+ const expired=age>=reportExpiry||!!future
+ const rows={},counts={reports:0,estimates:0,old:0,unknown:0}
+ for(const k of routeKeys){
+  const card=snapshot?.points[k]
+  if(!card){counts.unknown++;continue}
+  const minutes=card.reportedAt?Math.max(age,liveAge(card.reportedAt,now)):age
+  const stale=expired||minutes>=reportExpiry
+  const timed=card.kind==='report'&&!!card.reportedAt
+  const usable=!stale&&timed
+  rows[k]={...card,minutes,stale,timed,usable}
+  if(stale)counts.old++
+  else if(timed)counts.reports++
+  else if(card.kind==='estimate')counts.estimates++
+  else counts.unknown++
+ }
+ return {rows,counts,checked,age,expired,darshan:expired?null:snapshot?.darshan,buses:expired?null:snapshot?.buses}
+}
+// Only explicit movement notices affect the illustrative simulation.
+// A wait is never interpreted as a headcount or added to another wait.
+function currentRegulation(view,minute,now){
+ const plan={}
+ for(const [k,r] of Object.entries(view.rows)){
+  if(!r.usable||!['held','slow'].includes(r.flow))continue
+  const until=Math.floor((Date.parse(r.reportedAt)+reportExpiry*minuteMs)/minuteMs)-Math.floor(now/minuteMs)
+  if(until>0)plan[k]={flow:r.flow,end:minute+until}
+ }
+ return plan
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={liveStops,routeKeys,liveSkies,istNow,readDistrict,reportView,currentRegulation,cleanDarshan,scheduleAt,cleanBuses,cleanRouteCard}
+
+// Compact 24-hour observation history. Only an actual change to the source
+// cards creates a new point. A repeated fetch does not refresh an old sample.
+function districtSample(feed){
+ if(feed.schema!==2)return null
+ const sample={time:feed.sourceAt,stops:{}}
+ for(const k of routeKeys){
+  const row=feed.points[k]
+  if(!row?.wait||!row.reportedAt||row.kind!=='report'||liveAge(row.reportedAt,Date.parse(feed.sourceAt))>=reportExpiry)continue
+  sample.stops[k]=[row.wait[0],row.reportedAt,row.level,row.flow]
+ }
+ return Object.keys(sample.stops).length?sample:null
+}
+function readObservations(items,now=Date.now()){
+ if(!Array.isArray(items))return []
+ const byTime=new Map()
+ for(const sample of items.slice(-750)){
+  try{
+   const time=liveStamp(sample.time,now)
+   if(time<=now-86400000)continue
+   const stops={}
+   for(const k of routeKeys){
+    const row=sample.stops[k]
+    if(!Array.isArray(row)||row.length!==4)continue
+    const [wait,stamp,level,flow]=row
+    if(!measure(wait,1440)||!liveLevels.includes(level)||!liveFlows.includes(flow))continue
+    if(time-liveStamp(stamp,time)>=reportExpiry*minuteMs||Date.parse(stamp)<=now-86400000)continue
+    stops[k]=[wait,stamp,level,flow]
+   }
+   if(Object.keys(stops).length)byTime.set(sample.time,{time:sample.time,stops})
+  }catch{} // Skip malformed individual samples.
+ }
+ return [...byTime.values()].sort((a,b)=>a.time.localeCompare(b.time))
+}
+function seriesFor(history,key){
+ const unique=new Map()
+ for(const item of history){
+  const row=item.stops[key]
+  if(row)unique.set(row[1],row)
+ }
+ return [...unique.values()].sort((a,b)=>a[1].localeCompare(b[1]))
+}
+if(typeof module!=='undefined'&&module.exports)Object.assign(module.exports,{readObservations,districtSample,seriesFor})
+
+
 // Preserve stable English keys in saved settings and CSVs. Translate labels
 // as they are rendered. New dialogs use tr() for their complete sentences.
 let language='en'
@@ -2007,7 +2300,7 @@ function switchLanguage(){
  language=tr('ml','en')
  try{localStorage.setItem('sabarimala-language',language)}catch{}
  applyLanguage()
- mountainControls();activeButtons();invalidate();refresh();resize();draw()
+ modeControls();mountainControls();activeButtons();invalidate();refresh();resize();draw()
 }
 function sourceNotes(){
  const reference=$('references').innerHTML
@@ -3469,9 +3762,10 @@ function draw(){
  ctx.lineJoin='round';ctx.lineCap='round'
  ctx.save();worldTransform()
  const phase=running||frac>0?frac:1
- drawPopulation(phase)
+ if(!live.active||peopleOn)drawPopulation(phase)
  ctx.restore()
- paintRain(localRain());drawLocator();drawNames();drawIncidents();showTracker(phase)
+ if(live.active){paintRain(localRain());drawLocator();drawLiveLabels()}
+ else{paintRain(localRain());drawLocator();drawNames();drawIncidents();showTracker(phase)}
  ctx.restore()
  const amount=(Math.round(camera.zoom*10)/10)+'×'
  if($('scaleValue').textContent!==amount)$('scaleValue').textContent=amount
@@ -3502,6 +3796,7 @@ function showToast(t){$('msg').innerText=t;$('msg').style.display='block';clearT
 function activeButtons(){
  const page=mountain.enabled?mountain.focused||'':camera.zoom<=1.01&&!detail?'all':detail?current:'all'
  $('pages').innerHTML=Object.entries(views).map(([k,t])=>but('view-'+k,t,k===page?'sel':'',k==='all'?'route':k==='temple'?'temple':'')).join('')
+ if(live.active)return liveButtons()
  $('layers').innerHTML=but('labels','Labels',labelsOn?'sel':'')+but('people','Pilgrims',peopleOn?'sel':'')+but('paths','Routes',routeOn?'sel':'')+but('heat','Crowding',heat?'sel':'')+but('guards','Police',guards?'sel':'')
  $('legend').innerHTML=routeOn?[[blue,'Shuttle & road'],[amber,'Ascent'],[pine,'Return'],[violet,'Forest trails']].map(([c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join(''):'<span>Route overlay hidden</span>'
  $('legend').innerHTML+='<span class="note">'+(guards?'Shield = officers assigned':heat?'Stops show occupancy · red paths have stopped walkers':mountain.enabled?tr('Drag to orbit or pan · Pinch to zoom · Height is approximate','കാഴ്ച തിരിക്കാനോ നീക്കാനോ വലിക്കുക · ഉയരം ഏകദേശമാണ്'):'Scroll or pinch to zoom · Drag to pan')+'</span>'
@@ -3541,6 +3836,7 @@ function statsTable(k){
  return stationOutlook(k)+localDetails(k)+tabular(['Current state','Count'],list)+(s.order.length?'<h3>Facilities</h3>'+tabular(['Service','Busy','Queue'],s.order.map(t=>[facilityTitle(t),fmt(sv[t].using),fmt(sv[t].q.n)])):'')+(loc[k][2]?'<p class="small">Next stop · '+names(loc[k][2])+(k==='ghat'&&sim.cfg.alt?' or Swamy Road':'')+'<br>'+fmt(s.onLink)+' travelling · '+fmt(cfg1.minutes)+' min base time</p>':'<p>End of the return journey.</p>')
 }
 function sideDraw(){
+ if(live.active)return updateLiveUI()
  if(detail){
   const k=current
   $('side').innerHTML='<div id="placeFocus"><div class="row">'+but('list','All places','smallbtn')+but('focus-'+k,'Zoom here','smallbtn','pin')+'</div><h2 style="margin:15px 0 9px">'+names(k)+'</h2><div class="wrap">'+but('zone','Edit place','smallbtn','settings')+but('inject','Add people','smallbtn','plus')+'</div><div id="status"></div>'+but('trace','Follow a pilgrim','block','walk')+(geo[k]?'<p style="margin-top:15px" class="small">Approximate landmark<br><a rel="noopener noreferrer" target="_blank" href="https://www.openstreetmap.org/?mlat='+geo[k][0]+'&amp;mlon='+geo[k][1]+'#map=17/'+geo[k][0]+'/'+geo[k][1]+'">'+geo[k][0]+'° N, '+geo[k][1]+'° E</a></p>':'')+'</div>'
@@ -3555,6 +3851,7 @@ function playbackClock(){
 }
 $('speed').onchange=playbackClock
 function refresh(){
+ if(live.active)return updateLiveUI()
  weatherIndicator()
  const M=sim
  const followed=sim.traces.get(focusTrace)
@@ -3613,7 +3910,8 @@ function selectView(k){
 function invalidate(){backdropKey='';bufferDirty=true}
 function loop(t){
  animateCamera(t)
- if(running){
+ tickDistrict(Date.now())
+ if(running&&!live.active){
   const elapsed=clamp(t-baseTime,0,250);baseTime=t
   frac+=elapsed*Number($('speed').value)/60000
   const minutes=Math.floor(frac+1e-9)
@@ -4360,6 +4658,11 @@ let journeyInput=null
 const tripDay=(base,t)=>1+Math.floor((base+t)/1440)
 const tripStamp=(base,t)=>'Day '+tripDay(base,t)+' · '+clockFmt(base+t)
 let arrivalGap=60
+function tripDisclaimer(){
+ if(live.active)return note(tr('Modelled journey starting from the IST clock. Any recent holds or slow movement may affect the model. District waits are shown separately and cannot be added together.',
+ 'ഇന്ത്യൻ സമയത്തിൽ തുടങ്ങുന്ന സിമുലേഷനാണിത്. സമീപകാല തടസ്സങ്ങളും വേഗക്കുറവും മാതൃകയെ ബാധിച്ചേക്കാം. ജില്ലാ റിപ്പോർട്ടിലെ സമയങ്ങൾ കൂട്ടരുത്.'))
+ return tripNotice
+}
 const tripNotice='<p class="tripNotice">Simulation only · No live crowd data. These estimates depend on the scenario and have not been validated for real travel.</p>'
 
 function journeyForm(revise=false){
@@ -4387,7 +4690,7 @@ function journeyForm(revise=false){
   '<p class="small">You join as one booked pilgrim. All routes return through Pamba to Nilakkal. The main simulation stays paused. New crowds enter only during the scenario’s first 24 hours.</p>'+
   '<div class="gapPicker"><label for="tripGap">Compare up to four arrivals<select id="tripGap">'+selectHTML({30:'30 min apart',60:'1 hour apart',120:'2 hours apart'},arrivalGap)+'</select></label>'+
   '<button id="compareArrivals" type="button">'+ic('chart')+'Compare times</button></div>'+
-  tripNotice+'</form>'
+  tripDisclaimer()+'</form>'
  modal('Simulate my pilgrimage',form,but('close','Cancel')+'<button class="primary" type="submit" form="tripForm">'+ic('play')+'Run my journey</button>')
  const read=()=>({origin:$('tripOrigin').value,minute:$('tripArrival').valueAsNumber/60000,age:$('tripAge').valueAsNumber,pace:Number($('tripPace').value)})
  function explain(){
@@ -4530,7 +4833,7 @@ function journeyResults(a,fromComparison=false){
    (pct<.01?'&lt;1':Math.floor(100*pct))+'% at '+tripStamp(a.base,busiest.peakAt)+' IST</span></div>'
  }
  if(a.end>1440)body+='<p class="small">This trip extends beyond the scenario’s first 24 hours. No new arrivals are generated after that point.</p>'
- body+=tripNotice+journeyRoute(a)+'</div>'
+ body+=tripDisclaimer()+journeyRoute(a)+'</div>'
  modal('Your simulated journey',body,(fromComparison?but('showComparison','Compare times','','chart'):but('reviseJourney','Change details','','settings'))+
   but('shareTrip',tr('Share via WhatsApp','വാട്‌സ്ആപ്പിൽ പങ്കിടുക'))+but('close','Done','primary'))
  if(a.exit!==null)countCompletedJourney?.()
@@ -4662,7 +4965,7 @@ function arrivalResults(){
    but('tripResult-'+i,tr('View journey','യാത്ര കാണുക'),'smallbtn','arrow')+'</article>'
  }).join('')+'</div>'
  body+='<p class="small">'+tr('Same start point, pace and crowd scenario. Only completed trips are ranked by queue time plus stops in transit. New arrivals stop after 24 hours, which can shorten late trips.',
-  'ഒരേ ആരംഭസ്ഥലം, വേഗം, തിരക്ക്. പൂർത്തിയായ യാത്രകളിലെ ക്യൂ സമയവും വഴിയിലെ തടസ്സങ്ങളും കൂട്ടിയാണ് താരതമ്യം. 24 മണിക്കൂർ കഴിഞ്ഞാൽ പുതിയ ആളുകൾ വരാത്തതിനാൽ പിന്നീടുള്ള യാത്രകൾ വേഗത്തിലാകാം.')+'</p>'+tripNotice
+  'ഒരേ ആരംഭസ്ഥലം, വേഗം, തിരക്ക്. പൂർത്തിയായ യാത്രകളിലെ ക്യൂ സമയവും വഴിയിലെ തടസ്സങ്ങളും കൂട്ടിയാണ് താരതമ്യം. 24 മണിക്കൂർ കഴിഞ്ഞാൽ പുതിയ ആളുകൾ വരാത്തതിനാൽ പിന്നീടുള്ള യാത്രകൾ വേഗത്തിലാകാം.')+'</p>'+tripDisclaimer()
  modal(tr('Compare arrival times','എത്തുന്ന സമയം താരതമ്യം ചെയ്യുക'),body,but('reviseJourney','Change details')+but('close','Done','primary'))
 }
 function journeyMessage(a){
@@ -4757,73 +5060,258 @@ function staffResults(plans,reports,minutes,budget){
 }
 
 
-let queueTimer,queueRequest
-function stopQueueUpdates(){
- clearTimeout(queueTimer)
- queueRequest?.abort()
- queueRequest=null
+// All strings from the portal are reduced to validated numbers, dates or
+// known categories before they reach these views. Pasted data stays separate.
+function reportName(k){
+ return tr(liveStops[k],k==='ghat'?'ഗണപതി ക്ഷേത്രം':k==='hall'?'നടപ്പന്തൽ':translate(liveStops[k]))
+}
+function reportAge(minutes){
+ if(minutes<1)return tr('just now','ഇപ്പോൾ')
+ if(minutes>=1440)return Math.floor(minutes/1440)+tr(' d ago',' ദിവസം മുമ്പ്')
+ if(minutes>=120)return Math.floor(minutes/60)+tr(' h ago',' മണിക്കൂർ മുമ്പ്')
+ return minutes+tr(' min ago',' മിനിറ്റ് മുമ്പ്')
+}
+function reportTime(stamp,withDate=false){
+ const time=istNow(Date.parse(stamp))
+ return (withDate?time.date+' · ':'')+time.clock.slice(0,5)+' IST'
+}
+function reportWait(row){
+ if(!row?.wait||row.stale||row.kind==='report'&&!row.timed)return '—'
+ const [lo,hi]=row.wait
+ return (row.kind==='estimate'?tr('Est. ','ഏക. '):'')+lo+(lo===hi?'':'–'+hi)+tr(' min',' മി.')
+}
+function reportStatus(row){
+ if(!row)return tr('No reading','വിവരമില്ല')
+ if(row.stale)return tr('Expired','കാലഹരണപ്പെട്ടു')
+ if(row.kind==='summary')return tr('Undated summary','തീയതിയില്ല')
+ if(row.kind==='none'||row.kind==='report'&&!row.timed)return tr('Unconfirmed','സ്ഥിരീകരിച്ചിട്ടില്ല')
+ const density={free:tr('Free flow','സുഗമം'),busy:tr('Busy','തിരക്ക്'),crowded:tr('Crowded','കടുത്ത തിരക്ക്'),unknown:tr('Unknown','വിവരമില്ല')}
+ const flow={held:tr('Held','തടഞ്ഞു'),slow:tr('Slow','സാവധാനം'),moving:tr('Moving','നീങ്ങുന്നു')}
+ return row.usable&&flow[row.flow]?density[row.level]+' · '+flow[row.flow]:density[row.level]
+}
+function reportInfo(row){
+ if(!row||row.kind==='summary'||!row.timed&&row.kind!=='estimate')return reportStatus(row)
+ return reportStatus(row)+' · '+reportAge(row.minutes)
+}
+function reportWeather(row){
+ const w=row?.weather
+ if(!w||live.view.expired)return ''
+ return w.degrees+'°C'+(w.sky?' · '+w.sky:'')+(w.rain!==null?' · '+tr('Rain ','മഴ ')+w.rain+' mm':'')
+}
+function reportHint(k){
+ const r=live.view.rows[k]
+ return '<b>'+reportName(k)+'</b><br>'+(k==='nil'?tr('Spot booking · ','സ്പോട്ട് ബുക്കിങ് · '):'')+
+  reportWait(r)+'<br>'+reportInfo(r)+(reportWeather(r)?'<br>'+reportWeather(r):'')
+}
+function reportSource(snapshot,view){
+ if(!snapshot)return live.request?tr('Checking district reports…','റിപ്പോർട്ടുകൾ പരിശോധിക്കുന്നു…'):tr('District reports unavailable','ജില്ലാ റിപ്പോർട്ട് ലഭ്യമല്ല')
+ if(view.expired)return tr('Reports expired','കാലഹരണപ്പെട്ടു')+' · '+reportAge(view.age)
+ if(snapshot.schema===1)return tr('Summary only · date unknown','സംഗ്രഹം മാത്രം · തീയതിയില്ല')
+ return tr('District map','ജില്ലാ ഭൂപടം')+' · '+reportTime(snapshot.sourceAt)+' · '+reportAge(view.age)
+}
+function renderLiveSummary(){
+ const {view,snapshot}=live
+ const {reports,estimates,old}=view.counts
+ let detailText=officialLink(districtPortal+'#routes',tr('Check the district portal','ജില്ലാ പോർട്ടൽ പരിശോധിക്കുക'))
+ if(snapshot&&!view.expired){
+  detailText=snapshot.schema===1?tr('Open Queue updates to see the undated figures.','തീയതിയില്ലാത്ത വിവരങ്ങൾക്ക് ക്യൂ വിവരങ്ങൾ തുറക്കുക.'):
+   reports+tr(' reported',' റിപ്പോർട്ട്')+' · '+estimates+tr(' estimated',' അനുമാനം')+' · '+old+tr(' expired',' കാലഹരണപ്പെട്ടു')+
+   (view.counts.unknown?' · '+view.counts.unknown+tr(' unavailable',' ലഭ്യമല്ല'):'')
+ }
+ const title=live.error&&snapshot?tr('Refresh failed · ','പുതുക്കാനായില്ല · ')+reportSource(snapshot,view):reportSource(snapshot,view)
+ const active=reports>0&&!live.error
+ const b=view.buses
+ const held=routeKeys.filter(k=>view.rows[k]?.usable&&view.rows[k].flow==='held')
+ let highlight=''
+ if(held.length)highlight='<div class="holdNotice">'+ic('warning',17)+held.map(k=>reportName(k)+(k==='nil'?tr(' spot booking',' സ്പോട്ട് ബുക്കിങ്'):'')).join(', ')+tr(' · Held',' · തടഞ്ഞു')+'</div>'
+ else if(b)highlight='<div class="busNotice">'+ic('bus',18)+tr('Pamba · last hour','പമ്പ · കഴിഞ്ഞ മണിക്കൂർ')+'<br>'+b.arrived+tr(' in',' എത്തി')+' · '+b.left+tr(' out',' മടങ്ങി')+'</div>'
+ const el=$('routeSummary')
+ const html='<div class="feedTitle"><strong><i class="feedDot '+(active?'recent':'')+'"></i>'+title+'</strong><small>'+detailText+'</small></div>'+highlight+
+  '<div class="reportActions">'+but('queues',tr('All readings','വിവരങ്ങൾ'),'smallbtn')+
+  iconButton('refreshQueue','refresh',tr('Refresh district data','പുതുക്കുക'))+'</div>'
+ if(el.dataset.last!==html){el.innerHTML=html;el.dataset.last=html}
+ const refreshButton=el.querySelector('[data-do="refreshQueue"]')
+ if(refreshButton)refreshButton.disabled=!!live.request
+}
+function darshanSummary(view,now=Date.now()){
+ const next=scheduleAt(view.darshan,istNow(now).minute)
+ if(!next)return ''
+ const label=next.inWindow?tr('Scheduled until','പട്ടിക പ്രകാരം അവസാനം'):tr('Next scheduled start','അടുത്ത സമയം')
+ return '<div class="scheduleNote"><strong>'+officialLink(districtPortal+'#pooja',tr('Darshan schedule','ദർശന സമയം'))+
+  '</strong><br>'+label+' '+clockFmt(next.at)+' IST · '+durationText(next.remaining)+'</div>'
+}
+function renderLiveSide(){
+ const {view}=live
+ const selected=detail&&Object.hasOwn(liveStops,current)
+ const row=selected?view.rows[current]:null
+ const weather=reportWeather(row)
+ const caption=k=>reportName(k)+(k==='nil'?' · '+tr('Spot','സ്പോട്ട്'):'')
+ let html=darshanSummary(view)+'<div class="routeListHead"><strong>'+tr('Queue reports','ക്യൂ വിവരങ്ങൾ')+'</strong><small>'+tr('Wait','കാത്തിരിപ്പ്')+'</small></div>'
+ if(selected){
+  html+='<div class="reportFocus"><div><b>'+caption(current)+'</b>'+iconButton('list','cross',tr('Close details','അടയ്ക്കുക'))+'</div>'+
+   '<strong>'+reportWait(row)+'</strong> · '+reportInfo(row)+
+   (row?.reportedAt?'<br>'+tr('Report ~','റിപ്പോർട്ട് ~')+reportTime(row.reportedAt,true):'')+
+   (weather?'<br>'+weather:'')+'</div>'
+ }
+ html+='<div class="routeRows">'+routeKeys.map(k=>{
+  const r=view.rows[k]
+  const value=r?.kind==='summary'?'—':reportWait(r)
+  return '<button class="routeStop" data-do="place-'+k+'" aria-pressed="'+(selected&&k===current)+'">'+
+   '<i style="background:'+reportColor(r)+'"></i><span>'+caption(k)+'<small>'+reportInfo(r)+'</small></span><b>'+value+'</b></button>'
+ }).join('')+'</div>'
+ const b=view.buses
+ if(b)html+='<div class="transitNote"><b>'+tr('KSRTC · Pamba · last hour','കെഎസ്ആർടിസി · പമ്പ · കഴിഞ്ഞ മണിക്കൂർ')+'</b><br>'+
+  fmt(b.arrived)+tr(' arrived',' എത്തി')+' · '+fmt(b.left)+tr(' departed',' മടങ്ങി')+' · '+fmt(b.passengers)+tr(' pilgrims',' തീർഥാടകർ')+'</div>'
+ html+='<div class="routeFoot">'+tr('Waits can overlap. Do not add them. Grey dots have no current wait.','കാത്തിരിപ്പ് സമയങ്ങൾ കൂട്ടരുത്. ചാരനിറമുള്ളിടത്ത് പുതിയ സമയമില്ല.')+
+  '<br>'+officialLink(districtPortal+'#routes',tr('Pathanamthitta district','പത്തനംതിട്ട ജില്ല'))+
+  ' · '+officialLink(districtPortal+'#advisories',tr('Advisories','അറിയിപ്പുകൾ'))+'</div>'
+ const side=$('side')
+ if(side.dataset.last!==html||!side.querySelector('.routeRows')){
+  const focus=side.contains?.(document.activeElement)?document.activeElement?.dataset?.do:null
+  side.innerHTML=html;side.dataset.last=html
+  if(focus)side.querySelector('[data-do="'+focus+'"]')?.focus({preventScroll:true})
+ }
 }
 function queuePanel(){
- const body='<p>'+tr('Reported waiting times from the Pathanamthitta district portal. The simulation uses its own queues and clock.',
-  'പത്തനംതിട്ട ജില്ലാ പോർട്ടലിൽ പ്രസിദ്ധീകരിച്ച കാത്തിരിപ്പ് സമയങ്ങൾ. സിമുലേഷനിലെ സമയവും ക്യൂകളും വേറെയാണ്.')+'</p>'+
-  '<section id="readings" role="status"></section>'+
-  '<p>'+officialLink(districtPortal,tr('Open the district portal','ജില്ലാ പോർട്ടൽ തുറക്കുക'))+'</p>'+
-  '<p class="small">'+tr('The portal shows an update time without a date. The check time only tells you when the page was retrieved. Confirm current conditions with the district administration.',
-   'പോർട്ടലിലെ പുതുക്കിയ സമയത്തിനൊപ്പം തീയതിയില്ല. പരിശോധിച്ച സമയം പേജ് ലഭിച്ച സമയമാണ്. നിലവിലെ സ്ഥിതി ജില്ലാ ഭരണകൂടം വഴി ഉറപ്പാക്കുക.')+'</p>'+
+ const body='<p>'+officialLink(districtPortal+'#routes',tr('Pathanamthitta district route map','പത്തനംതിട്ട ജില്ലാ ഭൂപടം'))+'</p>'+
+  '<section id="readings" aria-live="polite"></section>'+
+  '<p class="small">'+tr('Reports expire after 45 minutes. Ages use the dashboard time and the control room’s relative timestamps. Estimated ranges come from the portal. Weather and bus figures use the dashboard time. Confirm with the district before travelling.',
+   '45 മിനിറ്റിനുശേഷം വിവരങ്ങൾ മറയ്ക്കും. റിപ്പോർട്ടിന്റെ പഴക്കം ഭൂപടത്തിലെ സമയവും കൺട്രോൾ റൂം നൽകിയ വിവരവും ഉപയോഗിച്ചാണ് കണക്കാക്കുന്നത്. യാത്രയ്ക്കുമുമ്പ് ജില്ലാ ഭരണകൂടവുമായി സ്ഥിരീകരിക്കുക.')+'</p>'+
   '<details><summary>'+tr('Read a copied queue card','പകർത്തിയ ക്യൂ വിവരങ്ങൾ വായിക്കുക')+'</summary>'+
-  '<label>'+tr('Paste the text of the portal’s Pilgrim Queue & Darshan Wait section, including its update time. This stays on your device.',
-   'പോർട്ടലിലെ Pilgrim Queue & Darshan Wait ഭാഗം പുതുക്കിയ സമയം ഉൾപ്പെടെ പകർത്തി ഇവിടെ ചേർക്കുക. ഇത് നിങ്ങളുടെ ഉപകരണത്തിൽ മാത്രമേ സൂക്ഷിക്കൂ.')+
+  '<label>'+tr('Paste the district Pilgrim Queue & Darshan Wait section, including its update time. This stays on your device.',
+   'പോർട്ടലിലെ Pilgrim Queue & Darshan Wait ഭാഗം പുതുക്കിയ സമയം ഉൾപ്പെടെ പകർത്തി ഇവിടെ ചേർക്കുക. ഇത് ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കും.')+
   '<textarea id="queuePaste" maxlength="50000" rows="5"></textarea></label>'+but('pasteQueue',tr('Read text','വായിക്കുക'))+'</details>'
  modal(tr('District queue updates','ജില്ലാ ക്യൂ വിവരങ്ങൾ'),body,but('close','Close')+but('refreshQueue',tr('Check for updates','പുതുക്കുക'),'primary','refresh'))
- if(window.location?.origin==='https://techneram.github.io')refreshQueue()
- else $('readings').innerHTML=note(tr('Select Check for updates to request the latest public snapshot online.','ഓൺലൈനിലെ വിവരങ്ങൾ ലഭിക്കാൻ പുതുക്കുക അമർത്തുക.'))
+ live.panel=true;live.paste=null
+ paintQueuePanel(Date.now())
+ if(live.active||hostedDistrict||localDistrict)refreshQueue()
+ else live.lastAttempt=null
 }
-function queueHTML(snapshot,manual=false,now=Date.now()){
- const q=checkQueueData(snapshot,now)
- const checked=new Date(q.checkedAt).toLocaleString(tr('en-GB','ml-IN'),{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short',hour12:false})
- const source=manual?tr('Pasted text · unverified','പകർത്തിയ വിവരങ്ങൾ · സ്ഥിരീകരിച്ചിട്ടില്ല'):tr('Portal checked','പോർട്ടൽ പരിശോധിച്ചത്')
- let html='<p class="small">'+source+' · '+checked+' IST<br>'+tr('Queue card time','ക്യൂ വിവരം പുതുക്കിയ സമയം')+' · '+q.queueClock+' IST</p>'
- if(q.stale)return html+note(tr('The last check is at least 45 minutes old. Wait times are hidden. Open the portal for updates.',
-  'പരിശോധിച്ചിട്ട് 45 മിനിറ്റോ അതിലധികമോ ആയി. പഴയ കണക്കുകൾ മറച്ചിരിക്കുന്നു. പോർട്ടൽ പരിശോധിക്കുക.'),'caution')
- if(q.oldClock)html+=note(tr('The queue card time appears old. Treat these figures as a previous report.','ക്യൂ വിവരം പഴയതായിരിക്കാം. താഴെ കൊടുത്തിരിക്കുന്നത് മുൻപ് പ്രസിദ്ധീകരിച്ച കണക്കുകളാണ്.'),'caution')
- const row=(title,n)=>'<div><small>'+title+'</small><b>'+durationText(n)+'</b></div>'
- html+='<div class="readingCards">'+row('Pamba',q.pamba)+row('Sannidhanam',q.temple)+'</div>'
- if(q.nil!==null)html+='<p class="small">'+tr('Nilakkal spot booking · separate portal summary, update time unknown','നിലയ്ക്കൽ സ്പോട്ട് ബുക്കിങ് · പ്രത്യേക റിപ്പോർട്ട്, പുതുക്കിയ സമയം ലഭ്യമല്ല')+' · '+durationText(q.nil)+'</p>'
+function historyHTML(now){
+ const history=readObservations(live.history,now)
+ const data=[]
+ for(const k of routeKeys){
+  const rows=seriesFor(history,k)
+  if(!rows.length)continue
+  const latest=rows.at(-1),prior=rows.at(-2)
+  const change=prior?latest[0]-prior[0]:null
+  data.push([reportName(k),reportTime(latest[1],true),latest[0],change===null?'—':(change>0?'+':'')+change,rows.length])
+ }
+ if(!data.length)return '<p class="small">'+tr('No recent history available.','മുൻകാല വിവരങ്ങളില്ല.')+'</p>'
+ return '<h3>'+tr('Last 24 hours · historical reports','കഴിഞ്ഞ 24 മണിക്കൂറിലെ റിപ്പോർട്ടുകൾ')+'</h3>'+
+  '<p class="small">'+tr('Latest recorded wait and change from the preceding report, in minutes. Historical values may have expired.','മിനിറ്റിൽ അവസാനമായി രേഖപ്പെടുത്തിയ സമയവും തൊട്ടുമുമ്പുള്ളതിൽ നിന്നുള്ള മാറ്റവും. ഇവ പഴയതാകാം.')+'</p>'+
+  tabular([tr('Place','സ്ഥലം'),tr('Last report','അവസാന റിപ്പോർട്ട്'),tr('Min','മി.'),'Δ',tr('Reports','റിപ്പോർട്ട്')],data)+
+  but('queueCSV',tr('Download history CSV','CSV ഡൗൺലോഡ്'),'smallbtn')
+}
+function exportReports(){
+ const rows=['checkpoint,report_time_ist,wait_minutes,level,flow']
+ const history=readObservations(live.history)
+ for(const k of routeKeys){
+  for(const [wait,time,level,flow] of seriesFor(history,k)){
+   const ist=istNow(Date.parse(time))
+   rows.push([liveStops[k],ist.date+'T'+ist.clock+'+05:30',wait,level,flow].join(','))
+  }
+ }
+ saveFile('sabarimala-reports-'+istNow().date+'.csv',rows.join('\r\n')+'\r\n','text/csv')
+}
+// The former queue card has no calendar date. Keep it visibly separate
+// from the nine dated cards, including for manually pasted text.
+function queueHTML(raw,manual=false,now=Date.now()){
+ const q=checkQueueData(raw,now)
+ const origin=manual?tr('Pasted text · unverified','പകർത്തിയ വിവരങ്ങൾ · സ്ഥിരീകരിച്ചിട്ടില്ല'):
+  tr('Undated district summary','തീയതിയില്ലാത്ത ജില്ലാ സംഗ്രഹം')
+ let html='<p><b>'+origin+'</b></p>'
+ if(!manual)html+='<p class="small">'+tr('Portal checked','പോർട്ടൽ പരിശോധിച്ചത്')+' · '+reportTime(q.checkedAt,true)+'</p>'
+ html+=note(tr('Queue card time ','ക്യൂ വിവരം പുതുക്കിയ സമയം ')+q.queueClock+
+  tr(' IST · date unknown. Excluded from the route map.',' IST · തീയതിയില്ല. ഭൂപടത്തിൽ ഉപയോഗിക്കില്ല.'),'caution')
+ if(q.stale||q.oldClock)return html+note(tr('Waits hidden after 45 minutes.','45 മിനിറ്റിനുശേഷം സമയങ്ങൾ മറച്ചു.'),'caution')
+ const card=(name,value)=>'<div><small>'+name+'</small><b>'+value+' min</b></div>'
+ html+='<div class="readingCards">'+card('Pamba',q.pamba)+card('Sannidhanam',q.temple)+'</div>'
+ if(q.nil!==null)html+='<p class="small">'+tr('Nilakkal spot booking · time unknown','നിലയ്ക്കൽ സ്പോട്ട് ബുക്കിങ് · സമയം അറിയില്ല')+' · '+q.nil+' min</p>'
  return html
 }
-function pasteQueue(){
- const marker=$('readings')
- try{
-  const snapshot=parsePortalText($('queuePaste').value)
-  stopQueueUpdates()
-  marker.innerHTML=queueHTML(snapshot,true)
-  $('problem').innerText=''
-  queueTimer=setTimeout(()=>{if($('readings')===marker)marker.innerHTML=queueHTML(snapshot,true)},queueLimit*60000)
- }catch{issue(tr('Include the full queue card with the update time and both waits.','സമയം ഉൾപ്പെടെ പമ്പയിലെയും സന്നിധാനത്തെയും കാത്തിരിപ്പ് വിവരങ്ങൾ മുഴുവൻ ചേർക്കുക.'))}
+function paintQueuePanel(now){
+ const snapshot=live.snapshot
+ const manual=!!live.paste
+ if(manual||snapshot?.schema===1){
+  const summary=manual?live.paste:live.summary
+  try{
+   $('readings').innerHTML=queueHTML(summary,manual,now)+(!manual&&live.error?note(tr('Refresh failed','പുതുക്കാനായില്ല'),'caution'):'')
+  }catch{
+   $('readings').innerHTML=note(tr('Check the device time and try again.','ഉപകരണത്തിലെ സമയം പരിശോധിക്കുക.'),'caution')
+  }
+  return
+ }
+ const view=reportView(snapshot,now)
+ let html='<p><b>'+reportSource(snapshot,view)+'</b></p>'
+ if(live.error)html+=note(tr('Could not refresh. Check the original district map.','പുതുക്കാനായില്ല. ജില്ലാ ഭൂപടം പരിശോധിക്കുക.'),'caution')
+ if(snapshot){
+  html+='<p class="small">'+tr('Portal checked','പോർട്ടൽ പരിശോധിച്ചത്')+' · '+reportTime(snapshot.checkedAt,true)+'</p>'
+  if(view.expired)html+=note(tr('Older than 45 minutes. Waits hidden.','45 മിനിറ്റ് കഴിഞ്ഞു. സമയങ്ങൾ മറച്ചു.'),'caution')
+  else{
+   html+=darshanSummary(view,now)
+   html+=tabular([tr('Place','സ്ഥലം'),tr('Wait','കാത്തിരിപ്പ്'),tr('Status and age','സ്ഥിതി'),tr('Weather','കാലാവസ്ഥ')],
+    routeKeys.map(k=>{
+     const row=view.rows[k]
+     return [reportName(k)+(k==='nil'?tr(' · spot booking',' · സ്പോട്ട് ബുക്കിങ്'):''),reportWait(row),reportInfo(row),reportWeather(row)||'—']
+    }))
+   const b=view.buses
+   if(b)html+='<h3>KSRTC · '+reportName('pamba')+'</h3><p>'+tr('Last hour','കഴിഞ്ഞ മണിക്കൂർ')+' · '+fmt(b.arrived)+tr(' arrived',' എത്തി')+' · '+fmt(b.left)+tr(' left',' മടങ്ങി')+' · '+fmt(b.passengers)+tr(' pilgrims',' തീർഥാടകർ')+
+    (b.day?'<br>'+b.day+' · '+fmt(b.totalBuses)+tr(' buses',' ബസുകൾ')+' · '+fmt(b.totalPassengers)+tr(' pilgrims',' തീർഥാടകർ'):'')+'</p>'
+  }
+ }
+ html+=historyHTML(now)
+ $('readings').innerHTML=html
 }
-async function refreshQueue(){
- stopQueueUpdates()
- $('problem').innerText=''
- const el=$('readings'),request=new AbortController()
- queueRequest=request
- const timeout=setTimeout(()=>request.abort(),9000)
- const currentRequest=()=>queueRequest===request&&dialog.open&&$('readings')===el
- el.innerHTML=note(tr('Checking for published waits…','കാത്തിരിപ്പ് വിവരങ്ങൾ പരിശോധിക്കുന്നു…'))
- let delay=5*60000
+function pasteQueue(){
  try{
-  const response=await fetch(queueFeed,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:request.signal})
-  if(!response.ok)throw Error('Unavailable')
-  const snapshot=await response.json()
-  if(!currentRequest())return
-  const q=checkQueueData(snapshot)
-  el.innerHTML=queueHTML(snapshot)
-  if(!q.stale)delay=Math.min(delay,Math.max(1000,Date.parse(q.checkedAt)+queueLimit*60000-Date.now()))
- }catch{
-  if(currentRequest())el.innerHTML=note(tr('Queue readings are unavailable. Check the district portal directly or paste its queue card below.',
-   'ക്യൂ വിവരങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല. ജില്ലാ പോർട്ടൽ നേരിട്ട് പരിശോധിക്കാം അല്ലെങ്കിൽ അതിലെ വിവരങ്ങൾ താഴെ ചേർക്കാം.'),'caution')
- }finally{
+  live.paste=parsePortalText($('queuePaste').value)
+  paintQueuePanel(Date.now())
+  $('problem').innerText=''
+ }catch{issue(tr('Include the full queue card with the update time and both waits.','സമയം ഉൾപ്പെടെ പമ്പയിലെയും സന്നിധാനത്തെയും വിവരങ്ങൾ ചേർക്കുക.'))}
+}
+function stopQueueUpdates(){
+ live.panel=false;live.paste=null;live.weatherPanel=false
+ if(!live.active){live.request?.abort();live.request=null}
+}
+async function districtJSON(name,request){
+ const path=localDistrict?'/'+name:queueFeed.replace('waits.json',name)
+ const response=await fetch(path+'?minute='+Math.floor(Date.now()/minuteMs),{
+  signal:request.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
+ })
+ if(!response.ok)throw Error('No public readings')
+ return response.json()
+}
+async function refreshQueue(manual=true){
+ if(manual&&live.panel){live.paste=null;$('problem').innerText=''}
+ if(live.request){updateLiveUI();return}
+ const request=new AbortController()
+ live.request=request
+ live.lastAttempt=Date.now()
+ const timeout=setTimeout(()=>request.abort(),localDistrict?45000:12000)
+ updateLiveUI()
+ try{
+  const raw=await districtJSON('waits.json',request)
+  const next=readDistrict(raw)
+  if(live.request!==request)return
+  const prev=live.snapshot
+  const keep=prev?.schema===2&&!reportView(prev).expired&&(next.schema!==2||next.sourceAt<prev.sourceAt)
+  if(!keep){live.snapshot=next;live.summary=next.schema===1?checkQueueData(raw):null}
+  live.error=!!keep
+  if(live.panel&&!live.paste&&next.schema===2){
+   updateLiveUI()
+   try{
+    const history=await districtJSON('history.json',request)
+    if(live.request===request)live.history=readObservations(history)
+   }catch{} // The current report is useful even without the archive.
+  }
+ }catch{if(live.request===request)live.error=true}
+ finally{
   clearTimeout(timeout)
-  if(currentRequest())queueTimer=setTimeout(()=>{if(currentRequest())refreshQueue()},delay)
+  if(live.request===request){
+   live.request=null
+   updateLiveUI()
+  }
  }
 }
 
@@ -6030,9 +6518,11 @@ function drawMountain(){
  if(frame.key!==key){drawMountainStatic(frame);frame.key=key}
  else frame.restore()
  const phase=running||frac>0?frac:1
- mountainPopulation(frame,phase)
+ if(!live.active||peopleOn)mountainPopulation(frame,phase)
  frame.finish()
- traceRoutes3D(frame);paintRain(localRain());mountainLabels(frame);drawIncidents(frame)
+ traceRoutes3D(frame)
+ if(live.active){paintRain(localRain());drawLiveLabels(frame)}
+ else{paintRain(localRain());mountainLabels(frame);drawIncidents(frame)}
  const person=sim.traces.get(focusTrace)
  if(person){
   const p=frame.project(personPoint3D(person,phase))
@@ -6050,8 +6540,261 @@ function drawMountain(){
 }
 
 
+// The district view has its own simulation. Never advance or reset the
+// visitor's scenario while looking at the live map.
+const live={
+ active:false,saved:null,snapshot:null,view:reportView(null),epoch:null,second:null,
+ history:[],panel:false,paste:null,request:null,lastAttempt:null,error:false
+}
+const localDistrict=window.location?.origin==='http://127.0.0.1:8765'
+const hostedDistrict=window.location?.origin==='https://techneram.github.io'&&
+ ['/Sabarimala/','/Sabarimala/index.html'].includes(window.location.pathname)
+function routeClock(now){
+ const stamp=istNow(now)
+ const shortDate=new Date(now).toLocaleDateString(tr('en-GB','ml-IN'),{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'})
+ $('istTime').textContent=stamp.clock+' IST'
+ if($('istDate').textContent!==shortDate)$('istDate').textContent=shortDate
+}
+function modeControls(){
+ $('chooseDistrict').textContent=tr('Live route','തത്സമയ വഴി')
+ $('chooseModel').textContent=tr('Simulator','സിമുലേറ്റർ')
+ $('clockLabel').textContent=tr('Sabarimala','ശബരിമല')
+ for(const [id,pressed] of [['chooseDistrict',live.active],['chooseModel',!live.active]]){
+  $(id).setAttribute?.('aria-pressed',String(pressed))
+ }
+ $('brandNote').textContent=live.active?tr('District reports · Simulated movement','ജില്ലാ റിപ്പോർട്ട് · മാതൃകാ ചലനം'):'Simulation · Estimates only'
+ document.body?.classList.toggle('districtMode',live.active)
+ $('routeSummary').hidden=!live.active
+ routeClock(Date.now())
+}
+function seedDistrict(time){
+ cfg=preset('surge')
+ cfg.start=(time.minute+1440-15)%1440
+ sim=new Simulation(cfg)
+ sim.run(15)
+ frac=time.fraction
+ live.epoch=time.epoch
+ invalidate()
+}
+function useDistrict(enabled){
+ if(live.active===enabled||dialog.open)return
+ live.active=enabled
+ flight=null
+ $('bubble').style.display='none'
+ $('msg').style.display='none'
+ if(enabled){
+  const pose={}
+  for(const key of ['enabled','mode','x','y','z','pitch','yaw','distance','focused','visited'])pose[key]=mountain[key]
+  live.saved={cfg,sim,current,detail,running,frac,focusTrace,recording,heat,guards,labelsOn,peopleOn,routeOn,camera,pose}
+  running=true;detail=false;current='nil';focusTrace=null;recording=[]
+  heat=false;guards=false;labelsOn=true;peopleOn=true;routeOn=true
+  camera=boundedView(routeFrame.x,routeFrame.y,1)
+  seedDistrict(istNow())
+  if(mountain.enabled)mountainFull()
+ }else{
+  stopQueueUpdates()
+  if(liveRain.request){liveRain.request.abort();liveRain.request=null;liveRain.attempt=null}
+  const previous=live.saved
+  ;({cfg,sim,current,detail,running,frac,focusTrace,recording,heat,guards,labelsOn,peopleOn,routeOn,camera}=previous)
+  Object.assign(mountain,previous.pose)
+  live.saved=null
+  baseTime=performance.now()
+  outlook.invalidate()
+ }
+ live.second=null
+ modeControls();mountainControls();activeButtons();sideDraw();invalidate();resize();draw()
+ if(enabled){refreshQueue();fetchLiveRain(Date.now())}
+}
+function tickDistrict(now){
+ const sec=Math.floor(now/1000)
+ const secondChanged=sec!==live.second
+ if(secondChanged){
+  live.second=sec
+  routeClock(now)
+ }
+ if(live.active&&!dialog.open){
+  const epoch=Math.floor(now/minuteMs),delta=epoch-live.epoch
+  if(delta!==0){
+   // A suspended tab or corrected device clock must never run a catch-up
+   // loop lasting hours, or leave the map ahead of Indian local time.
+   if(delta<0||delta>30||sim.t+delta>=1440)seedDistrict(istNow(now))
+   else{sim.run(delta);live.epoch=epoch}
+   live.displayMinute=null
+   bufferDirty=true
+  }
+  frac=now%minuteMs/minuteMs
+ }
+ if((!live.active&&!live.panel)||(!secondChanged&&live.displayMinute!==null))return
+ // Age reports even when the browser is offline or a request is pending.
+ if(live.displayMinute!==Math.floor(now/minuteMs)||live.lastCheckedSecond>sec)updateLiveUI(now)
+ live.lastCheckedSecond=sec
+ if(live.active)fetchLiveRain(now)
+ if(!document.hidden&&(live.active||(!live.paste&&live.lastAttempt!==null))&&
+    (live.lastAttempt===null||now-live.lastAttempt>=minuteMs||now<live.lastAttempt))refreshQueue(false)
+}
+function startDistrict(){
+ modeControls()
+ const query=new URLSearchParams(window.location?.search||'')
+ if(!query.has('simulator')&&(hostedDistrict||localDistrict||query.has('live')))useDistrict(true)
+ function resume(){
+  if(document.hidden)return
+  live.second=null
+  tickDistrict(Date.now())
+ }
+ document.addEventListener('visibilitychange',resume)
+ window.addEventListener?.('pageshow',resume)
+ window.addEventListener?.('online',()=>{
+  if(liveRain.failed)liveRain.attempt=null
+  if(live.active||live.panel&&!live.paste&&live.lastAttempt!==null){live.lastAttempt=0;resume()}
+ })
+}
+function updateLiveUI(now=Date.now()){
+ live.displayMinute=Math.floor(now/minuteMs)
+ live.view=reportView(live.snapshot,now)
+ if(live.active){
+  syncLiveRain(now)
+  sim.cfg.hours.darshan=live.view.darshan?.map(pair=>pair.map(clockFmt).join('-')).join(', ')||''
+  sim.regulation=currentRegulation(live.view,sim.t,now)
+  renderLiveSide()
+  renderLiveSummary()
+  $('bubble').style.display='none'
+  bufferDirty=true
+ }
+ if(live.panel&&dialog.open)paintQueuePanel(now)
+}
+
+// Use a forecast explicitly aligned with the district clock. The district
+// card's rain total has no stated accumulation period and is display-only.
+const liveRain={data:null,at:null,attempt:null,request:null,failed:false}
+function syncLiveRain(now){
+ const rain=liveRain
+ if(!live.active)return
+ const age=now-rain.at
+ const w=sim.cfg.weather
+ if(!rain.data||age<0||age>=60*minuteMs){
+  delete sim.cfg.weather
+  rain.data=null
+ }else if(!w||!weatherActive(w,sim.t)||rain.applied!==rain.at){
+  // Map the model minute to its absolute day, including during a dialog.
+  const wall=live.epoch*minuteMs
+  try{
+   sim.cfg.weather=forecastRain(rain.data,{t:sim.t,minute:istNow(wall).minute},wall)
+   rain.applied=rain.at
+  }catch{delete sim.cfg.weather;rain.data=null;rain.failed=true}
+ }
+ const active=sim.cfg.weather
+ const amount=active?rainSummary(sim).label:rain.request?tr('Loading…','ലോഡ്…'):tr('Unavailable','ലഭ്യമല്ല')
+ const button=$('weatherBtn')
+ const key=[language,'live',amount].join(':')
+ if(button.dataset.state!==key){
+  button.dataset.state=key
+  button.dataset.rain=String(!!active&&rainSummary(sim).max>0)
+  button.title=tr('Open-Meteo · highest hourly rain forecast on the route','ഓപ്പൺ മെറ്റിയോ · വഴിയിലെ ഉയർന്ന മഴ പ്രവചനം')
+  button.innerHTML=ic('rainCloud',17)+'<span>'+tr('Forecast','പ്രവചനം')+'</span><b>'+amount+'</b>'
+ }
+ if(live.weatherPanel&&dialog.open)renderLiveRain()
+}
+function fetchLiveRain(now,force=false){
+ const rain=liveRain
+ if(!live.active||rain.request||document.hidden)return
+ const wait=(rain.failed?5:30)*minuteMs
+ if(!force&&rain.attempt!==null&&now>=rain.attempt&&now-rain.attempt<wait)return
+ rain.attempt=now
+ const request=new AbortController()
+ rain.request=request
+ syncLiveRain(now)
+ const timeout=setTimeout(()=>request.abort(),12000)
+ fetch(forecastURL(),{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal})
+  .then(response=>{
+   if(!response.ok)throw Error('Forecast unavailable')
+   return response.json()
+  }).then(data=>{
+   if(rain.request!==request)return
+   const time=Date.now()
+   forecastRain(data,{t:sim.t,minute:istNow(time).minute},time)
+   rain.data=data;rain.at=time;rain.failed=false
+  }).catch(()=>{if(rain.request===request)rain.failed=true})
+  .finally(()=>{
+   clearTimeout(timeout)
+   if(rain.request===request){rain.request=null;syncLiveRain(Date.now());bufferDirty=true}
+  })
+}
+function liveRainPanel(){
+ modal(tr('Rain along the route','വഴിയിലെ മഴ'),'<div id="districtRain"></div>'+
+  '<p>'+officialLink('https://open-meteo.com/',tr('Open-Meteo hourly forecast','ഓപ്പൺ മെറ്റിയോ മഴ പ്രവചനം'))+'</p>'+
+  '<p class="small">'+tr('The forecast for the current hour changes simulated walking speed and spacing. The pace percentages show the rain effect alone. District weather cards are separate.','ഇപ്പോഴത്തെ മണിക്കൂറിലെ മഴ പ്രവചനമനുസരിച്ച് മാതൃകയിലെ വേഗവും അകലവും മാറും. ശതമാനം മഴയുടെ ഫലം മാത്രം. ജില്ലാ കാലാവസ്ഥാ വിവരങ്ങൾ വേറെയാണ്.')+'</p>',
+  but('close','Close')+but('refreshRain',tr('Refresh forecast','പുതുക്കുക'),'primary','refresh'))
+ live.weatherPanel=true
+ renderLiveRain()
+}
+function renderLiveRain(){
+ const weather=sim.cfg.weather
+ let html=liveRain.request?note(tr('Checking forecast…','പ്രവചനം പരിശോധിക്കുന്നു…')):''
+ if(!weather&&!liveRain.request)html+=note(tr('Forecast unavailable. The model has no rain adjustment.','പ്രവചനം ലഭ്യമല്ല. മഴയുടെ സ്വാധീനം മാതൃകയിൽ ഉൾപ്പെടുത്തിയിട്ടില്ല.'),'caution')
+ if(weather){
+  const local=istNow(live.epoch*minuteMs)
+  html+='<p><b>'+local.date+' · '+local.clock.slice(0,2)+':00 IST</b> · '+tr('Retrieved','ലഭിച്ചത്')+' '+reportTime(new Date(liveRain.at).toISOString())+'</p>'
+  html+=tabular([tr('Area','മേഖല'),tr('Rain forecast','മഴ പ്രവചനം'),tr('Walking pace','വേഗം')],Object.keys(rainZones).map(k=>{
+   const rate=rainRate(weather,sim.t,k)
+   return [rainyNames()[k],wetLabel(rate),Math.round(rainFactor(rate)*100)+'%']
+  }))
+  if(liveRain.failed)html+=note(tr('Refresh failed. Using the previous forecast.','പുതുക്കാൻ കഴിഞ്ഞില്ല. മുൻ പ്രവചനം ഉപയോഗിക്കുന്നു.'))
+ }
+ $('districtRain').innerHTML=html
+}
+
+
+const reportColors={free:'#168562',busy:'#cf7208',crowded:'#b73224',held:'#a12c38',unknown:'#687c78'}
+function reportColor(row){
+ if(!row||row.stale||!row.usable&&row.kind!=='estimate')return reportColors.unknown
+ return reportColors[row.usable&&row.flow==='held'?'held':row.level]
+}
+function liveButtons(){
+ $('layers').innerHTML=but('labels','Labels',labelsOn?'sel':'')+but('people',tr('Animation','ചലനം'),peopleOn?'sel':'')+but('paths','Routes',routeOn?'sel':'')
+ $('legend').innerHTML=[
+  ['free',tr('Free flow','സുഗമം')],['busy',tr('Busy','തിരക്ക്')],['held',tr('Crowded / held','കടുത്ത തിരക്ക് / തടഞ്ഞു')],
+  ['unknown',tr('No recent report','പുതിയ വിവരമില്ല')]
+ ].map(([key,text])=>'<span><i style="background:'+reportColors[key]+'"></i>'+text+'</span>').join('')+
+ '<span class="note">'+(peopleOn?tr('People and vehicles are simulated','ആളുകളും വാഹനങ്ങളും സിമുലേഷനാണ്'):tr('Movement hidden','ചലനം മറച്ചിരിക്കുന്നു'))+'</span>'
+}
+function drawLiveLabels(frame){
+ personHits.length=0
+ markers=[];boxes=[];reserved=[]
+ for(const key of ['zoom','layers','locator','mapTools','terrainTools','terrainBadge']){
+  const node=$(key)
+  if(!node.hidden)reserved.push({x:node.offsetLeft,y:node.offsetTop,w:node.offsetWidth,h:node.offsetHeight})
+ }
+ const order=new Set([...(detail?[current]:[]),'temple','pamba','nil','mar','sara','neeli','appa','hall','ghat'])
+ for(const k of order){
+  if(!Object.hasOwn(liveStops,k))continue
+  let x,y
+  if(frame){
+   const p=frame.project(mountain.stops[k])
+   if(!frame.visible(p,0))continue
+   x=p[0]/frame.scale;y=p[1]/frame.scale
+  }else [x,y]=projectScreen(...xy[k])
+  if(x<0||x>viewport.width||y<0||y>viewport.height||markers.some(p=>Math.hypot(x-p.x,y-p.y)<17))continue
+  markers.push({k,x,y})
+ }
+ for(const {k,x,y} of markers){
+  const r=detail&&k===current?10:7
+  dot(x,y+1,r+2,'#12372b55');dot(x,y,r+1,white);dot(x,y,r-1,reportColor(live.view.rows[k]))
+  if(detail&&k===current)dot(x,y,3,white)
+ }
+ if(!labelsOn)return
+ for(const {k,x,y} of markers){
+  const row=live.view.rows[k]
+  const value=row?.usable||row?.kind==='estimate'&&!row.stale?reportWait(row):'—'
+  placeTag({k,px:x,py:y,title:reportName(k)+(k==='nil'?tr(' · Spot',' · സ്പോട്ട്'):''),value,dx:0,dy:-36})
+ }
+}
+
+
 function handle(a){
  if(!a)return
+ if(a==='showLive'||a==='showModel')return useDistrict(a==='showLive')
+ if(a==='queueCSV')return exportReports()
+ if(live.active&&a==='play')return
  if(a.startsWith('rainRate-')){$('rainInput').value=a.slice(9);return previewManualRain()}
  if(/^tripResult-[0-3]$/.test(a))return journeyResults(comparedTrips[+a.slice(-1)],true)
  if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));refresh();return incidentPanel()}
@@ -6077,7 +6820,8 @@ function handle(a){
   case 'ascentView':return mountainAscent()
   case 'terrainInfo':return terrainInfo()
   case 'loadTerrain':closeModal();return loadRelief()
-  case 'weather':return weatherPanel()
+  case 'weather':return live.active?liveRainPanel():weatherPanel()
+  case 'refreshRain':return fetchLiveRain(Date.now(),true)
   case 'applyWeather':return applyWeather()
   case 'testWeather':return testWeather()
   case 'loadWeather':return loadWeather()
@@ -6162,6 +6906,7 @@ function zoomBy(factor,x=viewport.x,y=viewport.y){
  flyTo(next.x,next.y,next.zoom)
 }
 function inspect(item){
+ if(live.active)return selectPlace(item.k)
  if(item.p)return inspectPerson(item.p)
  if(item.incident)return incidentPanel()
  if(mountain.enabled)return selectPlace(item.k)
@@ -6177,6 +6922,8 @@ function hover(x,y){
  canvas.style.cursor=item?'pointer':(mountain.enabled||camera.zoom>1)?'grab':'zoom-in'
  tip.style.display=item?'block':'none'
  if(!item)return
+ if(live.active)tip.innerHTML=reportHint(item.k)
+ else{
  const s=sim.places[item.k],p=sim.cfg.places[item.k]
  tip.innerHTML='<b>'+names(item.k)+'</b><br>'+fmt(s.here)+' present · '+fmt(sim.waiters(s))+' waiting<br>'+fmt(s.onLink)+' travelling out · '+p.police+' officers<br>'+(item.kind?'Click to edit':camera.zoom<5?'Click to zoom in':'Click to inspect')
  if(item.p)tip.innerHTML=personInfo(item.p)+'<br>Click to follow'
@@ -6185,6 +6932,7 @@ function hover(x,y){
  if(flag.rank)tip.innerHTML+='<br><b>'+alertText(flag)+'</b>'
  const times=timeStatus(item.k,sim.minute,sim.cfg)
  if(times.next)tip.innerHTML+='<br>'+times.next+' IST'
+ }
  tip.style.left=Math.max(0,Math.min(viewport.width-tip.offsetWidth-6,x+15))+'px'
  tip.style.top=Math.max(0,Math.min(viewport.height-tip.offsetHeight-6,y+13))+'px'
 }
@@ -6331,6 +7079,7 @@ mountainControls()
 activeButtons();sideDraw();resize();draw()
 new ResizeObserver(resize).observe($('board'))
 setRun(true)
+startDistrict()
 requestAnimationFrame(loop)
 
 

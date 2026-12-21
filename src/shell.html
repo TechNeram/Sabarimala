@@ -243,7 +243,7 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 /*features*/
 </style>
 <header>
-<div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small>Simulation · Estimates only</small></div></div>
+<div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small id="brandNote">Simulation · Estimates only</small></div></div>
 <nav id="pages" aria-label="Map shortcuts"></nav>
 <div class="actions">
 <button data-do="language" id="language" lang="ml" translate="no">മലയാളം</button>
@@ -267,6 +267,14 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 <div id="side"></div>
 </aside>
 <section id="desk">
+<div id="routeSwitch">
+ <div class="viewToggle" role="group" aria-label="Route mode">
+  <button data-do="showLive" id="chooseDistrict" aria-pressed="false">Live route</button>
+  <button data-do="showModel" id="chooseModel" aria-pressed="true">Simulator</button>
+ </div>
+ <div class="localClock"><span id="clockLabel">Sabarimala</span><strong id="istTime"></strong><span id="istDate"></span></div>
+</div>
+<div id="routeSummary" hidden></div>
 <div class="stats" id="meters"></div>
 <div id="board"><canvas tabindex="0" id="scene" aria-label="Full route. Scroll or pinch to zoom, drag to pan. Use plus, minus, arrows and 0 for the whole route. First select a stop in the list to inspect its details."></canvas>
 <div id="mapTools">

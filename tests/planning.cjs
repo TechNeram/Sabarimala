@@ -1,7 +1,7 @@
 'use strict'
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
-const source=['model','outlook','journey','planning','history','locale','trip-tools','queue-data','queue-ui']
+const source=['model','outlook','journey','planning','history','locale','trip-tools','queue-data','live-data','queue-ui']
  .map(name=>fs.readFileSync('src/'+name+'.js','utf8')).join('\n')
 const api=new Function(source+`
  const fmt=n=>n.toLocaleString('en-US'),durationText=m=>m+' min',note=t=>t

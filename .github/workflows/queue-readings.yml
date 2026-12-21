@@ -5,40 +5,78 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/queue-readings.yml'
-      - 'tools/queue-readings.cjs'
+      - 'tools/*readings.cjs'
+      - 'tools/district-route.cjs'
       - 'src/queue-data.js'
+      - 'src/live-data.js'
+      - 'tests/live-data.cjs'
+      - 'tests/live-mode.cjs'
   schedule:
-    - cron: '7,27,47 * * * *'
-permissions:
-  contents: write
+    - cron: '2-59/5 * * * *'
+permissions: {}
 concurrency:
   group: public-queue-readings
   cancel-in-progress: false
 jobs:
-  refresh:
+  collect:
     if: github.repository == 'TechNeram/Sabarimala' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      snapshot: ${{ steps.read.outputs.snapshot }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check the parsers
+        run: |
+          node tests/queue-data.cjs
+          node tests/live-data.cjs
+          node tests/live-mode.cjs
+      - name: Install browser driver for the runner's Chrome
+        continue-on-error: true
+        run: npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.62.1
+      - name: Read the public district route or basic queue card
+        id: read
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
+          data=$(node tools/queue-readings.cjs)
+          printf 'snapshot=%s\n' "$data" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: collect
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v6
-      - name: Extract the district queue card
-        run: |
-          node tests/queue-data.cjs
-          node tools/queue-readings.cjs > "$RUNNER_TEMP/waits.json"
-      - name: Publish only the validated snapshot on its own branch
+      - name: Publish validated readings and a rolling 24-hour history
+        env:
+          SNAPSHOT: ${{ needs.collect.outputs.snapshot }}
         shell: bash
         run: |
           set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           ref=refs/heads/queue-readings
           previous=$(git ls-remote --heads origin "$ref")
           set --
           if [[ -n "$previous" ]]; then
             git fetch --depth=1 origin "$ref"
+            git show FETCH_HEAD:waits.json > previous.json
+            if git cat-file -e FETCH_HEAD:history.json 2>/dev/null; then
+              git show FETCH_HEAD:history.json > previous-history.json
+            fi
             set -- -p FETCH_HEAD
           fi
-          blob=$(git hash-object -w "$RUNNER_TEMP/waits.json")
-          tree=$(printf '100644 blob %s\twaits.json\n' "$blob" | git mktree)
+          node tools/publish-readings.cjs
+          if [[ -s previous-history.json ]] && cmp -s waits.json previous.json && cmp -s history.json previous-history.json; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          a=$(git hash-object -w waits.json)
+          b=$(git hash-object -w history.json)
+          tree=$(printf '100644 blob %s\twaits.json\n100644 blob %s\thistory.json\n' "$a" "$b" | git mktree)
           commit=$(git commit-tree "$tree" "$@" -m 'Update public queue readings')
           git push origin "$commit:$ref"

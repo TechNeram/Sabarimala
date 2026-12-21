@@ -205,9 +205,11 @@ function drawMountain(){
  if(frame.key!==key){drawMountainStatic(frame);frame.key=key}
  else frame.restore()
  const phase=running||frac>0?frac:1
- mountainPopulation(frame,phase)
+ if(!live.active||peopleOn)mountainPopulation(frame,phase)
  frame.finish()
- traceRoutes3D(frame);paintRain(localRain());mountainLabels(frame);drawIncidents(frame)
+ traceRoutes3D(frame)
+ if(live.active){paintRain(localRain());drawLiveLabels(frame)}
+ else{paintRain(localRain());mountainLabels(frame);drawIncidents(frame)}
  const person=sim.traces.get(focusTrace)
  if(person){
   const p=frame.project(personPoint3D(person,phase))
