@@ -22,12 +22,13 @@ let cfg=preset('empty'),sim=new Simulation(cfg),current='ghat',detail=true,frac=
 let running=false,flight=null,guards=true,heat=true,labelsOn=false,peopleOn=false,routeOn=true
 let camera={x:6,y:11,zoom:20},baseTime=0,bufferDirty=false
 function fetch(url){
+ requests++
  if(offline)return Promise.reject(Error('offline'))
  const weather=url.includes('open-meteo')
  if(!weather)calls++
  return Promise.resolve({ok:true,json:async()=>weather?forecast:url.includes('history')?archive:response})
 }
-let response=feed,calls=0,offline=false,time=now
+let response=feed,calls=0,requests=0,offline=false,time=now
 const archive=update(feed,null,[],now).history
 const hours=Array.from({length:96},(_,h)=>new Date(Date.UTC(2026,11,21,h)).toISOString().slice(0,16))
 const forecast=Object.values(geo).map(([latitude,longitude],i)=>({
@@ -41,8 +42,21 @@ return async function(){
  Date.now=()=>time
  try{
   startDistrict()
+  tickDistrict(now)
+  tickDistrict(now+120000)
+  await settle()
+  assert.equal(live.active,false)
+  assert.equal(sim,original)
+  assert.equal(sim.t,0)
+  assert.equal(requests,0)
+  assert.equal($('districtInfo').hidden,true)
+  assert.equal($('routeToggle').dataset.do,'showLive')
+  if(window.checkStartOnly)return
+  useDistrict(true)
   await settle()
   assert.equal(live.active,true)
+  assert.equal($('districtInfo').hidden,false)
+  assert.equal($('routeToggle').dataset.do,'showModel')
   assert.equal(sim.minute,1295)
   assert.equal($('istTime').textContent,'21:35:20 IST')
   assert.equal(calls,1)
@@ -105,6 +119,11 @@ return async function(){
   tickDistrict(time)
   assert.equal(sim.minute,1438)
   useDistrict(false)
+  const count=requests
+  tickDistrict(time+120000)
+  assert.equal(requests,count)
+  assert.equal($('districtInfo').hidden,true)
+  assert.equal($('routeToggle').dataset.do,'showLive')
   assert.equal(sim,original)
   assert(!sim.cfg.weather&&!sim.regulation)
   assert.equal(sim.t,0)
@@ -113,7 +132,7 @@ return async function(){
   assert.deepEqual(camera,{x:6,y:11,zoom:20})
   assert(guards&&heat&&!peopleOn&&!labelsOn&&routeOn&&detail)
   assert.deepEqual(recording,[1,2])
-  console.log('PASS automatic IST clock, polling, weather alignment, stale reports, tab suspension, midnight, restored scenario')
+  console.log('PASS opt-in IST clock, polling, weather alignment, stale reports, tab suspension, midnight, restored scenario')
  }finally{Date.now=clock}
 }
 `)
@@ -138,4 +157,16 @@ async function serverTest(){
  assert.equal(calls,2)
  console.log('PASS preview serves only its build and reports, two-minute shared collection')
 }
-test(assert,feed,now,fixture,update,{location:{origin:'https://techneram.github.io',pathname:'/Sabarimala/'}})().then(serverTest).catch(err=>{console.error(err);process.exitCode=1})
+async function run(){
+ const hosted={origin:'https://techneram.github.io',pathname:'/Sabarimala/'}
+ for(const location of [
+  {...hosted,search:'?live'},
+  {...hosted,pathname:'/Sabarimala/index.html'},
+  {origin:'http://127.0.0.1:8765',pathname:'/'},
+  {origin:'null',protocol:'file:'}
+ ])await test(assert,feed,now,fixture,update,{location,checkStartOnly:true})()
+ console.log('PASS simulator first on GitHub Pages, old live links, preview server and local files, no live requests')
+ await test(assert,feed,now,fixture,update,{location:hosted})()
+ await serverTest()
+}
+run().catch(err=>{console.error(err);process.exitCode=1})

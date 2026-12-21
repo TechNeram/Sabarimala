@@ -2,11 +2,11 @@
 
 Open `dist/index.html` in the repository, `index.html` in the extracted ZIP or the standalone HTML file in a browser. No build, account, database, map key or internet connection is needed to run the included HTML. Weather forecasts and downloadable terrain are optional. Both controls also work offline with the built-in model.
 
-On [GitHub Pages](https://techneram.github.io/Sabarimala/), **Live route** opens automatically. The local preview server does the same. A standalone file opens in **Simulator** so it can run without contacting a data provider. Choose **Live route** to connect. The URL options `?live` and `?simulator` select the opening mode.
+The simulator opens automatically on [GitHub Pages](https://techneram.github.io/Sabarimala/), the local preview server and standalone files. Every reload returns to the simulator.
 
-Both views show the current date and time at Sabarimala. The clock uses the device’s time converted to IST (UTC+05:30), regardless of the visitor’s time zone. Live mode follows the clock at normal speed. It resynchronizes after sleep and across midnight. The trip form starts at the local minute when opened. Switching back restores the earlier simulation, including its clock, playback speed, camera and pause state.
+Choose **Live** in the top-right corner to open the optional district view. Its clock shows the time and date at Sabarimala in IST (UTC+05:30). It follows the device clock at normal speed, including after sleep and across midnight. Use **Simulator** in the same corner to return to your previous scenario, playback speed, camera and pause state.
 
-The separate simulator starts automatically at 06:00 IST with **Peak rush · 110,000** and advances one simulated minute per second. Choose **Pause** to inspect the route. **Restart** and ordinary preset changes leave playback paused so you can adjust the settings before pressing **Start**.
+Simulation starts at 06:00 IST with **Peak rush · 110,000** and advances one simulated minute per second. Choose **Pause** to inspect the route. **Restart** and ordinary preset changes leave playback paused so you can adjust the settings before pressing **Start**.
 
 ## Weather and congestion
 
@@ -188,6 +188,8 @@ node tools/live-server.cjs
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The server shares one collection across tabs and checks the district page at most once every two minutes on demand. History stays in memory until you stop the server with Control-C. This option uses no GitHub credentials and does not publish anything.
 
 ## Model records
+
+Version 0.7.1, 21 December 2026. Restored simulator autoplay on every load and moved Live to the top-right corner. The district clock and automatic data checks start only when the district view is opened.
 
 Version 0.7, 21 December 2026. Added the IST clock, live route, timed control-room reports, scheduled darshan windows, automatic rainfall forecasts, transit figures, history download and local preview.
 

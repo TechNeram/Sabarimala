@@ -369,9 +369,13 @@ function observeLabels(){
 function startLanguage(){
  if(!document.documentElement)return
  const desktop=document.querySelector('header .actions'),mobile=$('mobileLinks')
- const controls=Array.from(desktop.children).filter(el=>el.id!=='language')
+ const toggle=$('routeToggle')
+ const controls=Array.from(desktop.children).filter(el=>el.id!=='language'&&el!==toggle)
  const narrow=window.matchMedia('(max-width:680px)')
- function placeLinks(){(narrow.matches?mobile:desktop).append(...controls)}
+ function placeLinks(){
+  if(narrow.matches)mobile.append(...controls)
+  else toggle.before(...controls)
+ }
  placeLinks()
  narrow.addEventListener('change',placeLinks)
  try{if(localStorage.getItem('sabarimala-language')==='ml')language='ml'}catch{}

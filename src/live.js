@@ -14,16 +14,15 @@ function routeClock(now){
  if($('istDate').textContent!==shortDate)$('istDate').textContent=shortDate
 }
 function modeControls(){
- $('chooseDistrict').textContent=tr('Live route','തത്സമയ വഴി')
- $('chooseModel').textContent=tr('Simulator','സിമുലേറ്റർ')
- $('clockLabel').textContent=tr('Sabarimala','ശബരിമല')
- for(const [id,pressed] of [['chooseDistrict',live.active],['chooseModel',!live.active]]){
-  $(id).setAttribute?.('aria-pressed',String(pressed))
- }
+ const button=$('routeToggle')
+ button.dataset.do=live.active?'showModel':'showLive'
+ $('routeToggleLabel').textContent=live.active?tr('Simulator','സിമുലേറ്റർ'):tr('Live','ലൈവ്')
+ button.title=live.active?tr('Back to simulator','സിമുലേറ്ററിലേക്ക് മടങ്ങുക'):tr('Open live route','തത്സമയ വഴി തുറക്കുക')
+ button.setAttribute?.('aria-label',button.title)
  $('brandNote').textContent=live.active?tr('District reports · Simulated movement','ജില്ലാ റിപ്പോർട്ട് · മാതൃകാ ചലനം'):'Simulation · Estimates only'
  document.body?.classList.toggle('districtMode',live.active)
- $('routeSummary').hidden=!live.active
- routeClock(Date.now())
+ $('districtInfo').hidden=!live.active
+ if(live.active)routeClock(Date.now())
 }
 function seedDistrict(time){
  cfg=preset('surge')
@@ -64,11 +63,12 @@ function useDistrict(enabled){
  if(enabled){refreshQueue();fetchLiveRain(Date.now())}
 }
 function tickDistrict(now){
+ if(!live.active&&!live.panel)return
  const sec=Math.floor(now/1000)
  const secondChanged=sec!==live.second
  if(secondChanged){
   live.second=sec
-  routeClock(now)
+  if(live.active)routeClock(now)
  }
  if(live.active&&!dialog.open){
   const epoch=Math.floor(now/minuteMs),delta=epoch-live.epoch
@@ -82,7 +82,7 @@ function tickDistrict(now){
   }
   frac=now%minuteMs/minuteMs
  }
- if((!live.active&&!live.panel)||(!secondChanged&&live.displayMinute!==null))return
+ if(!secondChanged&&live.displayMinute!==null)return
  // Age reports even when the browser is offline or a request is pending.
  if(live.displayMinute!==Math.floor(now/minuteMs)||live.lastCheckedSecond>sec)updateLiveUI(now)
  live.lastCheckedSecond=sec
@@ -92,8 +92,6 @@ function tickDistrict(now){
 }
 function startDistrict(){
  modeControls()
- const query=new URLSearchParams(window.location?.search||'')
- if(!query.has('simulator')&&(hostedDistrict||localDistrict||query.has('live')))useDistrict(true)
  function resume(){
   if(document.hidden)return
   live.second=null

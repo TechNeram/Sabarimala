@@ -79,7 +79,7 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
  #desk{min-width:0}
 }
 @media(max-width:680px){
- header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:9px 10px 5px}
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;padding:9px 10px 5px}
  .brand{grid-column:1;grid-row:1}
  .actions{display:contents}
  #language{grid-column:2;grid-row:1;min-width:90px}
@@ -249,24 +249,20 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 .altStops button{padding:6px 8px;font-size:12px}
 .altStops b{color:#09705b;font-weight:600}
 
-/* Local time stays in view in both modes. Only the simulation has a
-   playback clock and adjustable model inputs. */
-#routeSwitch,#routeSummary:not([hidden]){
- display:flex;align-items:center;gap:12px;justify-content:space-between;
- padding:8px 15px;background:white;border-bottom:1px solid var(--line)
-}
-.viewToggle{display:flex;gap:2px;background:#ecf2ef;padding:4px;border-radius:11px}
-.viewToggle button{font-size:14px;line-height:1.25;border:none;background:transparent;padding:8px 14px;color:#41635a}
-.viewToggle button:hover{background:#fafffd}
-.viewToggle [aria-pressed=true],.viewToggle [aria-pressed=true]:hover{background:#0a5848;color:white;box-shadow:0 1px 3px #16473526}
-.localClock{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;justify-content:flex-end;font-size:13px;color:#425d55}
-#istTime{font-size:18px;letter-spacing:.2px;color:#0b5144;font-variant-numeric:tabular-nums;white-space:nowrap}
-#istDate{padding-left:10px;border-left:1px solid #ceddd6}
+/* Keep the extra view out of the simulator's map and playback controls. */
+#routeToggle{gap:5px;color:#47655c;background:transparent;border-color:transparent;font-size:13px;padding:7px 8px;min-height:36px}
+#routeToggle:hover,#routeToggle:focus-visible{color:var(--g);background:#eef4f1}
+.districtMode #routeToggle{color:var(--g);background:#f3f8f5;border-color:#bdd8ce}
+.districtMode #routeToggle svg{display:none}
+.districtMode #routeToggle::before{content:"←";font-size:16px;line-height:1}
+#districtInfo:not([hidden]){display:flex;align-items:center;gap:16px;background:#f4f9f6;border-bottom:1px solid var(--line);padding:10px 16px}
+.localClock{display:grid;flex:none;color:#425d55;font-size:12px;padding-right:15px;border-right:1px solid #ceddd6}
+#istTime{font-size:16px;color:#0b5144;font-variant-numeric:tabular-nums;white-space:nowrap}
 .districtMode :is(#meters,#alerts,#progress,.bottom,#tracked,#extras,[data-do=compare]),
 .districtMode .pad>:not(#mobileLinks){display:none!important}
 .districtMode .pad{display:none}
 .districtMode .brand small{font-size:11px}
-#routeSummary:not([hidden]){background:#f4f9f6;padding:10px 16px;gap:10px;font-size:14px;flex-wrap:wrap}
+#routeSummary{display:flex;flex:1;align-items:center;justify-content:space-between;gap:10px;font-size:14px;flex-wrap:wrap}
 .feedTitle{flex:1;min-width:194px}
 .feedTitle strong{display:flex;align-items:center;color:#194d41;gap:9px}
 .feedDot{display:inline-block;flex-shrink:0;width:8px;height:8px;border-radius:100%;background:#778b84;box-shadow:0 0 0 4px #778b841b}
@@ -303,13 +299,11 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 #readings [data-do=queueCSV]{margin:10px 0}
 @media(max-width:1120px){
  .routeStop{font-size:13px;padding-right:11px;gap:8px}
- .localClock{column-gap:7px;row-gap:0}
  .holdNotice,.busNotice{font-size:12px}
 }
 @media(max-height:820px) and (min-width:921px){
  .routeStop{padding-top:6px;padding-bottom:6px;min-height:48px}
- #routeSwitch{padding-top:5px;padding-bottom:5px}
- #routeSummary:not([hidden]){padding-top:6px;padding-bottom:6px}
+ #districtInfo:not([hidden]){padding-top:6px;padding-bottom:6px}
 }
 @media(max-width:920px){
  .districtMode #side{max-height:none;overflow:visible}
@@ -318,13 +312,11 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 }
 @media(max-width:680px){
  .districtMode .pad{display:block;padding:1px 0 7px}
- #routeSwitch{gap:5px;padding:6px 10px}
- .viewToggle button{padding:9px 10px;font-size:13px}
- .localClock{display:grid;justify-items:end;font-size:11px;line-height:1.3}
- #clockLabel{display:none}
- #istTime{font-size:15px}
- #istDate{border:0;padding:0}
- #routeSummary:not([hidden]){font-size:13px;gap:5px;padding:8px 10px}
+ #routeToggle{grid-column:3;grid-row:1;min-height:40px;padding:6px;font-size:12px}
+ #districtInfo:not([hidden]){display:block;padding:8px 10px}
+ .localClock{display:flex;align-items:baseline;gap:8px;font-size:12px;border:0;padding:0 0 5px}
+ #istTime{font-size:14px}
+ #routeSummary{font-size:13px;gap:5px}
  .feedTitle{min-width:145px}
  .feedTitle small{margin-left:0;font-size:11.5px}
  .reportActions{gap:4px}
@@ -337,8 +329,7 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
  .routeStop b{font-size:14px}
 }
 @media(max-width:390px){
- .viewToggle button{padding:9px 7px;font-size:12px}
- #istTime{font-size:13px}
- .localClock{font-size:10px}
- #routeSwitch{padding:5px 7px}
+ #language{min-width:0;padding-inline:6px}
+ .brand small,.districtMode #routeToggle::before{display:none}
+ #routeToggle{padding-inline:4px}
 }
