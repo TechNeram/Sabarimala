@@ -81,9 +81,16 @@ node tests/simulation.cjs
 node tests/route.cjs
 node tests/flow.cjs
 node tests/journey.cjs
+node tests/analytics.cjs
 ```
 
 The tests exercise population balance, all 30 starting locations, a complete 5,000-person trip, admission schedules, police assistance, mixed speeds, parking, facility queues, route choice, full stops, no buses, quota rollover and high demand. Route checks cover the camera, each stop and path, entry windows, phased release, legacy settings, alerts and forecast agreement with an independent simulation. Flow checks verify ID uniqueness, line spacing, full queues and recovery on each path, breakdowns on each road, incident expiry, area counts, forecast agreement and isolated strategy trials. A test pass checks program behaviour only. It does not establish predictive accuracy.
+
+## Website visits
+
+The [GoatCounter dashboard](https://techneram.goatcounter.com/) shows visits to `/Sabarimala/`. The public site loads the counter asynchronously. Both the directory URL and its `index.html` use the same path without query parameters. Local files, development servers and other hosts skip analytics.
+
+The first completed personal journey per page load sends the event `personal-journey-completed`. The event contains a fixed name and title. It excludes age, pace, starting place, time and results. Cancelling or receiving a partial journey does not trigger it. Visits are estimates and can be missed when analytics is blocked.
 
 ## Updating GitHub Pages
 

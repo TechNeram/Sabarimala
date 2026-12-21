@@ -166,4 +166,5 @@ function journeyResults(a){
  if(a.end>1440)body+='<p class="small">This trip extends beyond the scenario’s first 24 hours. No new arrivals are generated after that point.</p>'
  body+=tripNotice+journeyRoute(a)+'</div>'
  modal('Your simulated journey',body,but('reviseJourney','Change details','','settings')+but('close','Done','primary'))
+ if(a.exit!==null)countCompletedJourney?.()
 }
