@@ -8,6 +8,21 @@ Choose **Live** in the top-right corner to open the optional district view. Its 
 
 Simulation starts at 06:00 IST with **Peak rush · 110,000** and advances one simulated minute per second. Choose **Pause** to inspect the route. **Restart** and ordinary preset changes leave playback paused so you can adjust the settings before pressing **Start**.
 
+## Analysis
+
+Choose **Analysis** in the simulator. On a phone, look below the scenario controls. The running simulation pauses while the dialog is open. Closing the dialog resumes the original playback state unless you explicitly start a branch.
+
+- **Replay** records one snapshot per minute at all 30 stops. Drag the slider, enter a day and time, or jump to a recorded change. The longest queues include people stopped on the outgoing link. The map labels count those waiting at the stop itself. **Continue from here** rebuilds the crowd from the initial settings, seed and changes up to that minute. The simulator verifies the counts before switching. **Restore previous run** recovers the most recent branch. A restart or reload clears the in-memory timelines.
+- **Side by side** uses the selected replay minute. A keeps its rules. B can change a gate limit, officer count, fleet size or dispatch interval. The two maps share playback, a selected stop and a zoom level. Both inherit the same scheduled incidents. Edits made after that starting minute are excluded. **Continue with B** begins at the chosen starting minute with the tested settings.
+- **Optimize** ranks a finite set of release, dispatch and reserve staffing options, including the original configuration. Choose total waiting, crowding above 85% of simulated holding limits, or darshan completions as the objective. Waiting and the number of people above the threshold accumulate in person-minutes. Existing posts stay filled. If all posts have their modelled complement, extra officers add no benefit. Select **Compare** beside a plan to play it against the original. The search can miss better plans.
+- **Stress test** runs 20, 100, 200 or 500 trials from minute zero with the current settings. Set the variation in daily arrivals, maximum rain, chance of a disruption and random seed. Each trial uses a new rain profile. Ad hoc interventions from the timeline are excluded. Cancelling keeps completed trials. The histogram, median and 95th percentile describe sampled peak queues under these assumptions.
+- **Emergencies** compares a temporary medical disruption, path obstruction, gate closure, breakdown or evacuation with normal operation. A medical disruption halves gate throughput. Evacuation replaces normal exits at one stop for the chosen interval. Ready pilgrims enter a hypothetical refuge at a limited rate until it fills. Arrivals and services continue. The model counts sheltered people separately for the rest of the trial. It has no physical evacuation path, clinical model or validated safety threshold.
+- **AI forecast** uses nearest-neighbour regression for 15, 30 or 60 minutes ahead. Simulation history estimates headcounts up to the selected replay minute and uses no later frames. For a short history, four published daily arrival totals drive separate four-hour simulations. The first three supply training pairs and the fourth supplies test pairs. These reference trajectories are synthetic. For reported waits, explicitly select **District queue reports** to request the latest 24 hours or choose a local CSV from **Live → All readings**. These sources predict minutes of waiting. If there are too few dated observations, the tool says so.
+
+For a single series, the model trains on earlier sample pairs, leaves a gap to avoid overlapping test outcomes, and evaluates on the final quarter. It reports mean absolute error against repeating the latest reading and the 90th percentile of absolute errors. It then refits on all eligible pairs. A lower test error alone cannot establish accuracy at the site. Use these tools for simulation experiments only.
+
+Each tool offers a CSV export. Computation runs locally in a worker when available. District history is requested only when selected for a forecast or while using Live.
+
 ## Weather and congestion
 
 Choose **Weather** on the map. Select a rainfall preset or enter 0–150 mm/h. Choose the whole route, Pamba and the lower slopes, the upper approach and temple, Erumeli or Sathram. Set a duration, then use **Compare 1 hour** to run a dry reference and the selected weather from identical copies of the current crowd. Total waiting includes people still in queues at the end of the hour. Slower arrivals can shorten queues farther ahead even as journeys take longer. Check completed darshans and departures alongside waiting.
@@ -83,7 +98,7 @@ Open **dist/index.html**. Choose **Blocked trail · Marakkoottam**. The clock ju
 - **Path queues** lists walking paths and road connections. Select a path to centre the map on its busiest section or active obstruction. The **Crowding** layer highlights stopped walkers in red. On each strip, the entrance is on the left. Grey means empty, green means moving and amber and orange start at 70% and 85% of modelled storage. **Export sections** saves current counts, density per square metre and the stopped count for every path section.
 - **Follow** opens logged journeys. At close zoom, select a visible person to start tracking from that minute. **Show on map** and the ◎ control centre the camera on that person. Movement follows the actual walking line, vehicle or queue rank. Camera zoom remains available across the entire network.
 - **Settings → Walking paths** edits the length, number of lines and nominal travel time. Length and line-count changes require a restart. **Arrivals** enables the optional Swamy Road uphill connection.
-- **Compare → Compare five strategies** starts each trial at the displayed minute. The baseline, metered releases, increased fleet, increased service units and combined trial use identical people and scheduled events. Total delay counts waiting person-minutes during the test, including people still waiting at the end. The table also reports departures, darshans, remaining people, peak path queues and peak local density. The lowest waiting time alone does not establish a preferred policy.
+- **Analysis → Five strategies** starts each trial at the displayed minute. The baseline, metered releases, increased fleet, increased service units and combined trial use identical people and scheduled events. Total delay counts waiting person-minutes during the test, including people still waiting at the end. The table also reports departures, darshans, remaining people, peak path queues and peak local density. The lowest waiting time alone does not establish a preferred policy.
 - **Results → Calibration checks** runs an isolated hour at the steps. For other gates, enter matched departure counts for the elapsed simulation period. The display shows errors and mean absolute error across measured gates. Manual counts expire when the panel closes.
 
 ## Run an experiment
@@ -92,7 +107,7 @@ Open **dist/index.html**. Choose **Blocked trail · Marakkoottam**. The clock ju
 2. Press **Start** or **+1 hour**. Select **Nilakkal**, **Pamba** or **Sannidhanam** at the top for a detailed scene. Select the place in the left column for counts. Use **Follow** and **Show on map** for a sample traveller.
 3. Use **Set starting crowds** to enter an exact count at any stop. Check **New arrivals over 24 hours** separately. **Clear all places** zeros both. Apply and restart. Use **Add people** for an unscheduled influx during a run.
 4. Select **Age & pace** for four population shares, pace and variability. **Police** assigns on-duty officers to individual stops. Use **Facilities** to vary service rates and capacity or **Transport** to vary buses, private vehicle groups and parking. Place settings include walking times, holding areas and release limits. **Apply now** changes future releases and service starts during a run. Existing services retain their end times. Each traveller retains the nominal pace assigned on entry to a path. Local queues, weather and breakdowns can still add delays.
-5. Use **Compare** to rerun two fresh 24-hour trials with the same arrival sequence. Its test case starts with no assistance at the steps. Edit that value for other experiments. Use **Results** for the journey by age, queue peaks, waiting and service counts. Export time series or service totals as CSV.
+5. Use **Analysis → Custom A/B** to rerun two fresh 24-hour trials with the same arrival sequence. Its test case starts with no assistance at the steps. Edit that value for other experiments. Use **Results** for the journey by age, queue peaks, waiting and service counts. Export time series or service totals as CSV.
 6. **Save settings** writes the selected configuration to JSON. Use **Load** in the settings dialog to restore that configuration. Settings exclude the clock, current queues, live holds, incidents and unscheduled injections. Restart applies the latest configuration from time zero.
 
 ## Map and forecast
@@ -146,11 +161,16 @@ node tests/weather.cjs
 node tests/flow.cjs
 node tests/journey.cjs
 node tests/analytics.cjs
+node tests/analysis.cjs
+node tests/analysis-interface.cjs
+node tests/analysis-worker.cjs
 node tests/planning.cjs
 node tests/queue-data.cjs
 node tests/live-data.cjs
 node tests/live-mode.cjs
 ```
+
+The analysis tests check reconstruction across midnight, branch isolation, staffing and fleet budgets, refuge balance, forecast cutoffs and worker messages. Set ANALYSIS_TRIALS=200 for a larger worker test.
 
 The tests exercise population balance, all 30 starting locations, a complete 5,000-person trip, admission schedules, police assistance, mixed speeds, parking, facility queues, route choice, full stops, no buses, quota rollover and high demand. Route checks cover the camera, each stop and path, entry windows, phased release, legacy settings, alerts and forecast agreement with an independent simulation. Flow checks verify ID uniqueness, line spacing, full queues and recovery on each path, breakdowns on each road, incident expiry, area counts, forecast agreement and isolated strategy trials. A test pass checks program behaviour only. It does not establish predictive accuracy.
 
@@ -188,6 +208,8 @@ node tools/live-server.cjs
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The server shares one collection across tabs and checks the district page at most once every two minutes on demand. History stays in memory until you stop the server with Control-C. This option uses no GitHub credentials and does not publish anything.
 
 ## Model records
+
+Version 0.8, 21 December 2026. Added one-minute replay, synchronized scenario maps, constrained plan comparisons, seeded stress tests, emergency exercises and local forecasts with held-out errors. Live remains optional.
 
 Version 0.7.1, 21 December 2026. Restored simulator autoplay on every load and moved Live to the top-right corner. The district clock and automatic data checks start only when the district view is opened.
 

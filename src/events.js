@@ -1,11 +1,13 @@
 function handle(a){
  if(!a)return
+ if(a==='analysis')return openAnalysis()
+ if(a.startsWith('lab-'))return analysisAction(a.slice(4))
  if(a==='showLive'||a==='showModel')return useDistrict(a==='showLive')
  if(a==='queueCSV')return exportReports()
  if(live.active&&a==='play')return
  if(a.startsWith('rainRate-')){$('rainInput').value=a.slice(9);return previewManualRain()}
  if(/^tripResult-[0-3]$/.test(a))return journeyResults(comparedTrips[+a.slice(-1)],true)
- if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));refresh();return incidentPanel()}
+ if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));recording.push({type:'end',t:sim.t,id:+a.slice(9)});refresh();return incidentPanel()}
  if(a.startsWith('walkway-'))return focusWalk(a.slice(8))
  if(a.startsWith('hold-'))return toggleHold(a.slice(5))
  if(a.startsWith('hours-')){
@@ -282,6 +284,7 @@ $('scenario').onchange=e=>{
  if(mode==='blockage'){advance(15);focusWalk('mar');showToast('Path blocked for another 20 min · select a walker or open Path queues')}
  if(mode==='midday')showToast('Temple gate closes at 13:00 IST · advance 15 min to see the hold')
 }
+startTimeline()
 startLanguage()
 mountainControls()
 activeButtons();sideDraw();resize();draw()

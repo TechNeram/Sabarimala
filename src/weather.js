@@ -155,6 +155,7 @@ function applyWeather(){
  else c.weather=w
  if(c.mode==='rain')c.mode='custom'
  cfg=c;sim.cfg=clone(c);sim.revision++
+ recording.push({t:sim.t,type:'weather',config:clone(c)})
  outlook.invalidate();refresh();closeModal()
  showToast(weatherNote()||tr('Weather profile cleared','മഴ ക്രമീകരണം നീക്കി'))
 }

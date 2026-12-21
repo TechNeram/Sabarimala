@@ -34,7 +34,7 @@ function modal(title,html,buttons=''){
  dialog.scrollTop=0
 }
 function issue(txt){$('problem').innerText=txt;return false}
-function closeModal(){cancelWeather();stopQueueUpdates();dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
+function closeModal(){if(typeof stopAnalysis==='function')stopAnalysis();cancelWeather();stopQueueUpdates();dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
 function address(c,path){const a=path.split('.'),key=a.pop();return [a.reduce((s,n)=>s[n],c),key]}
 function inp(path,name,min=0,max=200000,step=1){
  const [p,k]=address(draft,path)
@@ -106,6 +106,8 @@ function editPage(t){
   body+=tabular(['Location','Officers','Full flow / min','Staffed / min'],['steps',...ids.filter(k=>k!=='steps')].map(k=>[names(k),inp(p(k,'police'),'',0,2000),inp(p(k,'limit'),'',0,1000),'<strong id="effective-'+k+'"></strong>']))
  }else if(t==='transport'){
   body+=note('A finite bus fleet serves both directions. The 43-minute outbound journey is split at the Chalakkayam checkpoint. Inspection waits are additional.')
+  c.busInterval??=1
+  body+=grid(choice('busInterval','Dispatch interval',{1:'Every minute',2:'Every 2 minutes',3:'Every 3 minutes',5:'Every 5 minutes'}))
   body+=grid(inp('buses','Shuttle buses',0,1200)+inp('seats','Passengers per bus',1,100)+inp('layover','Round-trip layover · min',0,120)+inp('places.nil.minutes','To Chalakkayam · min',1,180)+inp('places.check.minutes','Then to Pamba · min',1,180)+inp('places.back.minutes','Return ride · min',1,300))
   body+='<h3>Parking at Nilakkal</h3>'+grid(inp('parking','Vehicle spaces',0,50000)+inp('parkShare','Groups driving %',0,100)+inp('carLoad','People per vehicle',1,55))
   body+='<p class="small">Spaces are reserved on release from the road. New groups wait if parking is full. A space is freed when its last passenger departs. Existing groups at Nilakkal can be seeded with cars up to the parking limit. Other initial groups arrive without vehicles.</p>'
@@ -157,7 +159,7 @@ function applySettings(live){
   const fixedKeys=['start','demand','profile','seed','mix','speeds','spread','seedPark']
   if(fixedKeys.some(k=>JSON.stringify(draft[k])!==JSON.stringify(sim.cfg[k]))||ids.some(k=>draft.places[k].initial!==sim.cfg.places[k].initial))return issue('Start time, population and age changes require a restart.')
   recording.push({t:sim.t,type:'config',config:clone(draft)})
-  cfg=clone(draft);sim.cfg=clone(draft);wasRunning=false;closeModal();invalidate();sideDraw();showToast('Changes apply to future service and travel. Press Start to resume.')
+  cfg=clone(draft);sim.cfg=clone(draft);captureMinute(sim);wasRunning=false;closeModal();invalidate();sideDraw();showToast('Changes apply to future service and travel. Press Start to resume.')
  }else{wasRunning=false;closeModal();restart(draft);showToast(fmt(sim.total)+' people placed · press Start to run.')}
 }
 function saveFile(name,body,mime='text/plain'){
@@ -201,6 +203,10 @@ function sanitizeSettings(x,ref=preset()){
  }
  restore(out,x)
  if(x.weather!==undefined)out.weather=validateRain(x.weather)
+ if(x.busInterval!==undefined){
+  if(![1,2,3,5].includes(x.busInterval))throw Error('Invalid shuttle interval')
+  out.busInterval=x.busInterval
+ }
  if(![720,780].includes(out.forestClose)||!['flat','waves','rush'].includes(out.profile)||out.speeds.some(n=>n<30||n>180)||out.places.home.minutes!==0)throw Error('Invalid settings.')
  out.mode='custom';return out
 }

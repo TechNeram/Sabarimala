@@ -106,7 +106,7 @@ function setRun(v){
  refresh()
 }
 function restart(c){
- cfg=clone(c);sim=new Simulation(cfg);frac=0;detail=false;recording=[];focusTrace=null;current='nil'
+ cfg=clone(c);sim=new Simulation(cfg);frac=0;detail=false;recording=[];startTimeline();focusTrace=null;current='nil'
  invalidate();sideDraw();$('side').scrollTop=0;setRun(false)
 }
 function advance(n){

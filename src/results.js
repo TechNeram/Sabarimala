@@ -92,6 +92,6 @@ function injectNow(){
  delete sim.starting[k]
  sim.add(k,n,true);recording.push({t:sim.t,type:'add',k,n});sim.external+=n
  if(sim.history.at(-1)[0]===sim.t)sim.history.pop()
- sim.record();wasRunning=false;closeModal();selectPlace(k);refresh();invalidate()
+ sim.record();captureMinute(sim);wasRunning=false;closeModal();selectPlace(k);refresh();invalidate()
  showToast(fmt(sim.total-old)+' added at '+names(k))
 }

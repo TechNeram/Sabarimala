@@ -3,6 +3,16 @@
 let language='en'
 const tr=(english,ml)=>language==='ml'?ml:english
 const malayalam={
+ 'Analysis':'വിശകലനം','Side by side':'താരതമ്യം','Optimize':'മെച്ചപ്പെടുത്തുക',
+ 'Stress test':'സമ്മർദ്ദപരീക്ഷണം','Emergencies':'അടിയന്തര സാഹചര്യങ്ങൾ','AI forecast':'എഐ പ്രവചനം',
+ 'Dispatch interval':'ബസ് ഇടവേള','Every minute':'ഓരോ മിനിറ്റിലും','Every 2 minutes':'2 മിനിറ്റിൽ ഒരിക്കൽ',
+ 'Every 3 minutes':'3 മിനിറ്റിൽ ഒരിക്കൽ','Every 5 minutes':'5 മിനിറ്റിൽ ഒരിക്കൽ',
+ 'Minimize total waiting':'ആകെ കാത്തിരിപ്പ് കുറയ്ക്കുക','Minimize crowding above 85%':'85% ന് മുകളിലെ തിരക്ക് കുറയ്ക്കുക',
+ 'Maximize darshan completions':'കൂടുതൽ പേർക്ക് ദർശനം','Evacuation to a refuge':'സുരക്ഷാ കേന്ദ്രത്തിലേക്ക് മാറ്റൽ',
+ 'Blocked walking path':'നടപ്പാതയിലെ തടസ്സം',
+ 'Recorded changes':'രേഖപ്പെടുത്തിയ മാറ്റങ്ങൾ',
+ 'Checking queues':'ക്യൂ പരിശോധിക്കുന്നു','Testing plans':'പദ്ധതികൾ പരീക്ഷിക്കുന്നു','Replaying':'വീണ്ടും പ്രവർത്തിപ്പിക്കുന്നു',
+ 'Stress testing':'പരീക്ഷിക്കുന്നു','Reviewing trial':'പരീക്ഷണം പരിശോധിക്കുന്നു','Simulating reference days':'മാതൃകാ ദിവസങ്ങൾ തയ്യാറാക്കുന്നു',
  'Sabarimala':'ശബരിമല','Simulation · Estimates only':'സിമുലേഷൻ · ഏകദേശ കണക്ക്',
  'Full route':'മുഴുവൻ വഴി','Map shortcuts':'ഭൂപടം','Compare':'താരതമ്യം','Sources & limits':'സ്രോതസ്സുകൾ',
  'Source':'സോഴ്സ്','code':'കോഡ്','Source code on GitHub (opens in a new tab)':'ഗിറ്റ്ഹബിലെ സോഴ്സ് കോഡ് പുതിയ ടാബിൽ തുറക്കുക',

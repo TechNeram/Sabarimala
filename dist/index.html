@@ -332,7 +332,7 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
  .pilgrimLaunch{padding:4px 10px 7px}
  #extras button{font-size:12px;gap:4px;padding:6px 2px}
  .actions>:not(#language){font-size:12px}
- .actions>:is(.sourceLink,[data-do=compare],[data-do=sources]){display:none}
+ .actions>:is(.sourceLink,[data-do=analysis],[data-do=sources]){display:none}
  #mobileLinks{display:flex;gap:6px;justify-content:center;margin:9px 0 1px}
  #mobileLinks>*{min-height:40px;white-space:normal;font-size:13px;padding:6px 9px;text-align:center}
  #mobileLinks .sourceLink span span{display:none}
@@ -500,7 +500,7 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 #districtInfo:not([hidden]){display:flex;align-items:center;gap:16px;background:#f4f9f6;border-bottom:1px solid var(--line);padding:10px 16px}
 .localClock{display:grid;flex:none;color:#425d55;font-size:12px;padding-right:15px;border-right:1px solid #ceddd6}
 #istTime{font-size:16px;color:#0b5144;font-variant-numeric:tabular-nums;white-space:nowrap}
-.districtMode :is(#meters,#alerts,#progress,.bottom,#tracked,#extras,[data-do=compare]),
+.districtMode :is(#meters,#alerts,#progress,.bottom,#tracked,#extras,[data-do=analysis]),
 .districtMode .pad>:not(#mobileLinks){display:none!important}
 .districtMode .pad{display:none}
 .districtMode .brand small{font-size:11px}
@@ -576,13 +576,143 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
  #routeToggle{padding-inline:4px}
 }
 
+/* Analysis stays inside one workspace. The underlying route is paused. */
+#dialog.labOpen{width:min(1160px,97vw);max-height:95dvh;scrollbar-width:thin}
+.labOpen .dhead{padding:10px 19px}
+.labOpen .dhead h2{font-size:21px;letter-spacing:-.5px}
+.labOpen #content{padding:12px 19px 18px}
+.labOpen .dfoot{padding:10px 18px}
+.labOpen .dfoot button,.labOpen #labWorkspace button,.labOpen #labOutput button{font-size:13px;min-height:35px}
+.labOpen .dfoot .wrap{margin-left:auto}
+.labTabs{display:flex;gap:3px;padding:4px;background:#ecf2ef;border-radius:11px;flex-wrap:wrap}
+.labTabs button{flex:1;border:0;background:transparent;color:#466259;border-radius:8px;font-size:14px;padding:9px;min-width:110px}
+.labTabs button.chosen{color:white;background:#0b5848;box-shadow:0 2px 5px #062f201c}
+.labTabs button:not(.chosen):hover{background:#fff}
+.labIntro,.labRun,.labActions,.labToolbar,.labMapHead,.labCaption,.labChartTop,.studyKey,.labProgress,.labProgress>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.labIntro,.labToolbar,.labRun,.labMapHead,.labChartTop{justify-content:space-between}
+.labIntro{margin:10px 0 12px}
+.labIntro p{margin:0;font-size:14px;flex:1;min-width:210px}
+.lab .labFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}
+.lab label{display:flex;flex-direction:column;gap:4px;margin:0;color:#425f55;font-size:12px;font-weight:600;min-width:0}
+.lab label[hidden]{display:none}
+.lab :is(input:not([type=range]),select){min-width:0;width:100%;font-size:14px;color:#173f34;background-color:white;font-weight:500;min-height:36px}
+.lab #labFile{font-size:12px}
+#labForm{background:#f5f9f7;border:1px solid #dae7df;border-radius:12px;padding:13px}
+.labRun{margin-top:11px}
+.labRun small{flex:1;min-width:240px;line-height:1.5}
+.labProgress{padding:15px;margin-top:12px;background:#e8f4ee;color:#134d40;border-radius:10px}
+.labProgress>div{flex:1;min-width:165px;font-size:14px}
+.labProgress progress{accent-color:#08705b;width:100%;height:9px}
+#labStatus:empty,#labOutput:empty{display:none}
+.labToolbar{margin:11px 0 9px}
+.labToolbar label{flex-direction:row;align-items:center;gap:8px;font-size:13px}
+.labToolbar .labActions{min-width:0}
+.labToolbar select{width:auto;max-width:225px}
+.studyKey{font-size:12px;color:#47625a;gap:12px}
+.studyKey span{display:inline-flex;gap:5px;align-items:center}
+.studyKey i{width:9px;height:9px;border-radius:50%}
+.labMaps{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.labDual{grid-template-columns:repeat(2,minmax(0,1fr))}
+.labReplayGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);column-gap:12px}
+.labReplayGrid :is(.labCaption,.labController){grid-column:1/-1;min-width:0}
+.labRanks{border:1px solid #d1e1d9;background:#fff;border-radius:12px;padding:12px;min-width:0}
+.labRanks h3{font-size:16px;color:#174d41;margin:0 0 4px}
+.labRanks small{font-size:12px;display:block;color:#48675d}
+#labRanks{display:grid;gap:4px;margin-top:10px}
+.labRank{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left;width:100%;border:0;border-radius:7px;padding:8px 9px;color:#224940}
+.labRank[aria-pressed=true]{background:#e4f2ec}
+.labRank b{font-variant-numeric:tabular-nums}
+.labRank i{grid-column:1/-1;background:#27806a;border-radius:3px;height:4px}
+#labDifference{font-size:13px;font-weight:600;color:#914d18}
+.labMap{border:1px solid #d1e1d9;border-radius:12px;background:white;overflow:hidden;min-width:0}
+.labMapHead{padding:8px 13px;color:#145543;background:#edf6f1;font-size:14px;border-bottom:1px solid #cadfd4}
+.labMapHead span{font-size:12px;font-variant-numeric:tabular-nums}
+.labDual .labMap+article .labMapHead{color:#904b16;background:#fff4e8;border-color:#ecdac7}
+.labMap canvas{display:block;width:100%;height:clamp(235px,34dvh,390px);cursor:pointer}
+.labDual canvas{height:clamp(215px,30dvh,350px)}
+.labMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:white}
+.labMetrics>div{padding:9px 12px;font-variant-numeric:tabular-nums;min-width:0}
+.labMetrics>div+div{border-left:1px solid #e3ece7}
+.labMetrics b,.labMetrics small{display:block;line-height:1.4}
+.labMetrics b{font-size:clamp(16px,1.45vw,21px);color:#134a3d;letter-spacing:-.45px;margin:2px 0}
+.labMetrics small{font-size:12px;overflow-wrap:anywhere}
+.labCaption,.labChartTop{color:#566c63;font-size:12px;margin:6px 0}
+.labController{border-radius:11px;padding:10px 13px;background:#f7faf8;border:1px solid #dce9e1}
+.labController #labPlay,.labController #labPlay:hover{background:#0b5848;color:white;min-width:80px}
+.labController .labActions>*{width:auto}
+.labController .labActions strong{margin-left:auto;color:#165646;font-size:15px;font-variant-numeric:tabular-nums}
+.labController #labTimeInput{width:auto}
+.labChartTop em{font-weight:700;color:#0a6b56;font-style:normal}
+.labChartTop em+em{color:#a74d0b}
+.labGraph{display:block;width:100%;height:72px;overflow:visible}
+.labController .labGraph{height:49px}
+.labController input[type=range]{width:100%;height:22px;display:block;margin:0;padding:0;accent-color:#0b5848;cursor:pointer}
+.labChanges{margin:14px 0 0}
+.labChanges .labActions{margin-top:8px}
+.labSummary{margin:15px 0 0}
+.labSummary h3{font-size:17px;line-height:1.4;margin:12px 0;color:#18493d}
+.labSummary>.labMetrics{border:1px solid #d9e7e0;border-radius:11px;margin-bottom:13px}
+.labSummary>button,.labSummary>.labActions{margin-top:12px}
+.labSummary table{min-width:480px;font-size:13px;font-variant-numeric:tabular-nums}
+.labSummary :is(th,td){padding:9px 10px}
+.labSummary th{font-weight:600}
+.labSummary .labGraph{height:130px;background:#f6faf8;border-radius:8px;margin-bottom:12px}
+.labHistogram{height:135px;display:flex;gap:5px;padding:8px 14px 0;align-items:flex-end;border-bottom:1px solid #a4bdb2;background:#f6faf8;border-radius:10px 10px 0 0}
+.labHistogram div{flex:1;display:grid;text-align:center;gap:4px;color:#185042;font-size:12px}
+.labHistogram i{background:#257b65;border-radius:4px 4px 0 0}
+.labHistogram div:last-child i{background:#b35e1d}
+@media(min-width:681px) and (max-height:815px){
+ .labOpen #content{padding-block:8px}
+ .labMap canvas{height:220px}
+ .labDual canvas{height:195px}
+ .labMetrics>div{padding:6px 10px}
+ .labController .labGraph{height:38px}
+ .labIntro,.labToolbar{margin-block:7px}
+}
+@media(max-width:850px){
+ .labReplayGrid{grid-template-columns:minmax(0,1fr)}
+ .labRanks{order:1;margin-top:12px}
+ .labTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .labTabs button{min-width:0;font-size:13px;padding:8px 3px}
+ .labMetrics>div{padding:7px}
+ .labDual .labMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .labMapHead{padding:6px 9px;gap:4px}
+ .labMetrics b{font-size:16px}
+ .labMetrics small{font-size:11px}
+}
+@media(max-width:680px){
+ #dialog.labOpen{width:98vw;max-width:98vw;max-height:97dvh;border-radius:12px}
+ .labOpen .dhead,.labOpen #content,.labOpen .dfoot{padding:9px 10px}
+ .labOpen .dhead h2{font-size:18px}
+ .labOpen .dfoot{gap:2px}
+ .labOpen .dfoot #accept{width:100%;justify-content:flex-end;gap:5px}
+ .labOpen .dfoot #accept button{font-size:12px;min-height:36px;padding:5px 8px}
+ .labIntro p{font-size:13px}
+ .labActions{gap:5px}
+ .labActions button,.labOpen #labWorkspace button{font-size:12px;padding:6px 8px}
+ .lab .labFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab :is(input:not([type=range]),select){font-size:16px;max-width:100%}
+ .labToolbar .labActions{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);width:100%}
+ .labToolbar label{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+ .studyKey{gap:7px;font-size:11px}
+ .labDual{grid-template-columns:minmax(0,1fr);gap:8px}
+ .labDual canvas{height:200px}
+ .labMetrics,.labDual .labMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .labMetrics>div:nth-child(odd){border-left:none}
+ .labMetrics>div:nth-child(n+3){border-top:1px solid #e4ece7}
+ .labController .labActions strong{margin-left:0}
+ .labProgress>div,.labRun small{min-width:0}
+ .labRun{display:grid}
+ .labSummary h3{font-size:15px}
+}
+
 </style>
 <header>
 <div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small id="brandNote">Simulation · Estimates only</small></div></div>
 <nav id="pages" aria-label="Map shortcuts"></nav>
 <div class="actions">
 <button data-do="language" id="language" lang="ml" translate="no">മലയാളം</button>
-<button data-do="compare">Compare</button>
+<button data-do="analysis" id="analysisOpen" aria-haspopup="dialog">Analysis</button>
 <button data-do="sources">Sources &amp; limits</button>
 <a class="sourceLink" href="https://github.com/TechNeram/Sabarimala/tree/main/src" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub (opens in a new tab)">
 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
@@ -651,6 +781,10 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 <template id="references">
 <div class="inset caution">This is a scenario simulator with an illustrative reconstruction of the pilgrimage. Its queues are simulated and lack independent field validation. Reported queue updates appear separately. Never use its outputs to direct real crowds, deploy staff or plan safe capacity.</div>
 <p class="small">The public GitHub Pages site uses <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> to measure visits and whether a personal simulation finishes. Personal results stay in your browser unless you choose to share a summary. Opening WhatsApp passes the previewed text to that service. Offline copies do not load analytics.</p>
+<h3>Analysis and replay</h3>
+<p>Use Replay to choose a minute for Side by side, Optimize or Emergencies. Both scenarios start with the same crowd. Continue from here or Continue with B starts a new branch. Restore previous run keeps one earlier timeline available until you restart or reload.</p>
+<p>Optimize compares a limited set of options. A person waiting for five minutes contributes five person-minutes of delay. The 85% threshold is a modelling choice. Stress tests restart from minute zero with varied arrivals, rainfall and incidents. An evacuation drill sends ready pilgrims to an abstract refuge and counts them separately. It cannot identify a safe exit.</p>
+<p>AI forecast uses earlier values, recent changes and time of day. Short runs use four synthetic trajectories driven by published arrival totals. District reports and locally imported histories provide a separate forecast of waiting time. The error comparison uses samples withheld from training. Every forecast is experimental.</p>
 <h3>Live route and Sabarimala time</h3>
 <p>Choose Live in the top-right corner to see the route at normal speed. Its clock follows your device time in IST (UTC+05:30). Choose Simulator in the same corner to return to your run. Both 2D and 3D show simulated movement. The live illustration begins with the peak-rush scenario and 15 minutes of prior movement.</p>
 <p>The <a href="https://sabariportaldcpta.in/#routes" target="_blank" rel="noopener noreferrer">district map</a> supplies up to nine checkpoint cards. Times use each card’s age relative to the map timestamp. Estimates are marked Est. Waits expire after 45 minutes. They can overlap and should never be added. Forest trails and return paths have no checkpoint reports. The history lists past reports, including ones that have expired.</p>
@@ -1008,9 +1142,12 @@ function newState(k,item){
    zones:['Departure queue','Service areas','Booking queue'].map(title=>({title})),peakZone:0,worst:null,backlog:null,
    stops:desks,order:Object.keys(desks),ready:new Queue(),peakDensity:0,link:[],sent:0,blocked:'',last:0}
 }
+// Only the run on screen has a timeline. Worker trials and forecast copies
+// do not retain per-minute records or copy callbacks into the worker.
+const minuteObservers=new WeakMap()
 class Simulation{
  constructor(config){
-  this.cfg=clone(config);this.t=0;this.generated=0;this.total=0;this.done=0;this.seen=0;this.inFlight=0
+  this.cfg=clone(config);this.t=0;this.generated=0;this.sheltered=0;this.total=0;this.done=0;this.seen=0;this.inFlight=0
   this.sumMinutes=0;this.waitTotal=0;this.peakQ=0;this.peakPark=0;this.peakActive=0;this.parked=0;this.external=0
   this.peakPlace='';this.maxLocal=0;this.schedule=waveWeights(this.cfg);this.events=[];this.places={};this.history=[]
   this.spot=0;this.reserved=0;this.spotQ=new Queue();this.bookQ=new Queue();this.spotsWaiting=0
@@ -1031,7 +1168,7 @@ class Simulation{
  }
  get minute(){return (this.cfg.start+this.t)%1440}
  get day(){return Math.floor((this.cfg.start+this.t)/1440)+1}
- get active(){return this.total-this.done}
+ get active(){return this.total-this.done-this.sheltered}
  get complete(){return this.active===0&&this.generated===this.cfg.demand}
  get ended(){return this.complete||this.t>=10080}
  write(p,msg){if(p.log)p.log.push([this.t,msg])}
@@ -1297,7 +1434,10 @@ class Simulation{
   if(bus){
     const direction=Number(k==='back'),rt=c.places.nil.minutes+c.places.check.minutes+c.places.back.minutes+c.layover
     this.passengerBus[direction]+=Math.max(0,c.buses-this.fleetLoss)/Math.max(1,rt)
-    const buses=Math.floor(this.passengerBus[direction]+1e-9)
+    // With grouped dispatch, unused vehicle shares accumulate until
+    // the next scheduled minute. The boarding limit still applies.
+    const interval=c.busInterval||1
+    const buses=this.minute%interval===0?Math.floor(this.passengerBus[direction]+1e-9):0
     this.passengerBus[direction]-=buses
     limit=Math.min(limit,c.seats*buses)
     if(!limit&&!st.blocked)st.blocked='Waiting for a bus'
@@ -1361,6 +1501,7 @@ class Simulation{
   for(const k of ids)this.dispatch(this.places[k])
   this.t++;this.finishPaths();this.record()
   this.delayMinutes+=this.waiting+this.pathWait+this.vehicleWait
+  minuteObservers.get(this)?.(this)
   return true
  }
  run(n){for(let j=0;j<n;j++)if(!this.step())break}
@@ -1376,7 +1517,7 @@ class Simulation{
    if(q>worst){worst=q;waitingAt=k}
    if(q>this.maxLocal){this.peakPlace=k;this.maxLocal=q}
   }
-  if(at+transit+this.done!==this.total||transit!==this.inFlight||this.parked<0)throw Error('Unbalanced pilgrim ledger')
+  if(at+transit!==this.active||transit!==this.inFlight||this.parked<0)throw Error('Unbalanced pilgrim ledger')
   this.peakOnPath=Math.max(this.peakOnPath,this.pathWait)
   if(this.localPeak>this.peakLocalDensity){
    this.peakLocalDensity=this.localPeak;this.peakLocalName=names(this.localWhere)+' · '+this.localDetail
@@ -1393,7 +1534,9 @@ class Simulation{
 // Advance a separate simulation. structuredClone preserves the shared people,
 // vehicles, event destinations and trip references. Restore class methods only.
 function copyRun(live){
- const copy=structuredClone(live)
+ return restoreRun(structuredClone(live))
+}
+function restoreRun(copy){
  Object.setPrototypeOf(copy,Simulation.prototype)
  function restore(q){Object.setPrototypeOf(q,Queue.prototype)}
  restore(copy.spotQ);restore(copy.bookQ)
@@ -1485,6 +1628,502 @@ class CrowdOutlook{
   }
   this.alerts.sort((a,b)=>b.rank-a.rank||a.event.t-b.event.t||b.peak.n/b.cap-a.peak.n/a.cap)
  }
+}
+
+
+// Every comparison uses the same paused state, random seed and demand window.
+// Keep future times inside that window, shifting earlier near the end.
+function arrivalChoices(live,input,gap){
+ if(![30,60,120].includes(gap))throw Error('Invalid interval.')
+ const chosen=journeyStart(live,input.minute),times=[]
+ if(chosen>=1440)return []
+ for(let t=chosen;t<1440&&times.length<4;t+=gap)times.push(t)
+ for(let t=chosen-gap;t>=live.t&&times.length<4;t-=gap)times.unshift(t)
+ return times.map(t=>({...input,minute:(live.cfg.start+t)%1440}))
+}
+const tripWait=a=>a.queues+a.delays
+function shortestTrips(reports){
+ const complete=reports.filter(a=>a.exit!==null&&a.start<1440)
+ const best=Math.min(...complete.map(tripWait))
+ return complete.filter(a=>tripWait(a)===best)
+}
+
+// A pressure score measures queued person-minutes at a stop in the unchanged
+// trial. Never move assigned posts, exceed the pool or add beyond saturation.
+function reservePlan(c,pressure,budget){
+ const pool=Math.max(0,c.pool-teamCount(c))
+ let left=Math.min(pool,Math.max(0,Math.floor(budget)))
+ const additions=[]
+ for(const k of ids.slice().sort((a,b)=>pressure[b]-pressure[a])){
+  if(!left)break
+  if(!pressure[k])continue
+  const place=c.places[k],target=k==='steps'?c.team:stationPosts[k]
+  const n=Math.min(left,target-place.police)
+  if(n<=0)continue
+  const updated={...c,places:{...c.places,[k]:{...place,police:place.police+n}}}
+  if(effectiveRate(updated,k)<=effectiveRate(c,k)&&!(k==='steps'&&c.stairPenalty))continue
+  additions.push({k,n,from:place.police,pressure:pressure[k]})
+  left-=n
+ }
+ return additions
+}
+
+class StaffingTrial{
+ constructor(live,minutes,additions=[],meter=false){
+  this.run=copyRun(live)
+  this.until=Math.min(10080,live.t+minutes)
+  this.start={delay:live.delayMinutes,done:live.done,seen:live.seen}
+  this.additions=additions
+  this.meter=meter
+  this.run.metered=live.metered||meter
+  for(const {k,n} of additions)this.run.cfg.places[k].police+=n
+  this.pressure=Object.fromEntries(ids.map(k=>[k,0]))
+  this.excess=0
+  this.peakStopped=live.pathWait
+  this.density=live.localPeak
+  this.at=live.localWhere
+ }
+ get finished(){return this.run.ended||this.run.t>=this.until}
+ step(){
+  const r=this.run
+  if(this.finished)return
+  r.step()
+  this.peakStopped=Math.max(this.peakStopped,r.pathWait)
+  if(r.localPeak>this.density){this.density=r.localPeak;this.at=r.localWhere}
+  for(const k of ids){
+   const s=r.places[k]
+   this.pressure[k]+=r.waiters(s)
+   // Area above 85% of the scenario limit, summed across all stops.
+   this.excess+=Math.max(0,s.here-Math.floor(.85*r.cfg.places[k].cap))
+  }
+ }
+ report(){
+  const r=this.run
+  return {additions:this.additions,meter:this.meter,pressure:this.pressure,
+   delay:r.delayMinutes-this.start.delay,done:r.done-this.start.done,seen:r.seen-this.start.seen,
+   excess:this.excess,peakStopped:this.peakStopped,density:this.density,at:this.at}
+ }
+}
+function preferredTrial(results){
+ const base=results[0]
+ const eligible=results.filter(a=>a.delay<=base.delay&&a.excess<=base.excess&&
+  a.peakStopped<=base.peakStopped&&a.density<=base.density&&a.done>=base.done&&a.seen>=base.seen)
+ // A tie retains the unchanged plan when neither delay nor crowding improves.
+ return eligible.sort((a,b)=>a.excess-b.excess||a.delay-b.delay)[0]
+}
+
+
+// A compact frame captures every stop at the end of one model minute.
+// The complete person ledger is rebuilt only to branch from that minute.
+const frameStride=7
+const frameIndex=Object.fromEntries(ids.map((k,i)=>[k,i*frameStride]))
+function routeFrameAt(r){
+ const values=new Uint32Array(ids.length*frameStride)
+ for(const k of ids){
+  const s=r.places[k],i=frameIndex[k]
+  values[i]=s.here
+  values[i+1]=r.waiters(s)
+  values[i+2]=s.onLink
+  values[i+3]=roadKeys.includes(k)?s.link.reduce((n,v)=>n+(v.held?v.count:0),0):s.link.reduce((n,p)=>n+p.stopped,0)
+  values[i+4]=r.cfg.places[k].cap
+  values[i+5]=s.incoming
+  values[i+6]=s.sent
+ }
+ return {t:r.t,queue:r.waiting+r.pathWait+r.vehicleWait,delay:r.delayMinutes,seen:r.seen,
+  done:r.done,active:r.active,transit:r.inFlight,sheltered:r.sheltered,values}
+}
+function sameFrame(a,b){
+ return ['t','queue','delay','seen','done','active','transit','sheltered'].every(k=>a[k]===b[k])&&
+  a.values.length===b.values.length&&a.values.every((x,i)=>x===b.values[i])
+}
+function replayChange(r,entry){
+ if(entry.type==='add'){
+  delete r.starting[entry.k]
+  r.add(entry.k,entry.n,true);r.external+=entry.n
+  if(r.history.at(-1)?.[0]===r.t)r.history.pop()
+  r.record()
+ }else if(entry.type==='config'||entry.type==='weather'){
+  r.cfg=clone(entry.config)
+  if(entry.type==='weather')r.revision++
+ }else if(entry.type==='hold'){
+  r.places[entry.k].holdUntil=entry.until
+ }else if(entry.type==='incident'){
+  const e=entry.event
+  const added=r.addIncident(e.type,e.where,e.end-e.start,e.start-r.t)
+  if(added.id!==e.id)throw Error('Incident order changed during replay.')
+ }else if(entry.type==='end')r.endIncident(entry.id)
+ else throw Error('Unknown change in replay.')
+}
+function* rebuildRun(job){
+ const r=new Simulation(job.origin)
+ let index=0
+ while(true){
+  while(job.events[index]?.t===r.t)replayChange(r,job.events[index++])
+  if(r.t===job.cut)break
+  if(r.t>job.cut||!r.step())throw Error('The selected minute is outside the recorded run.')
+  if(r.t%20===0)yield {stage:'Replaying',count:r.t,total:job.cut}
+ }
+ if(job.expected&&!sameFrame(routeFrameAt(r),job.expected))throw Error('Replay mismatch. The original run is unchanged.')
+ return r
+}
+function planConfig(c,plan){
+ const result=clone(c)
+ if(!plan)return result
+ const {k,rate,buses,interval,staff}=plan
+ const valid=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
+ if(!ids.includes(k)||!valid(rate,1000)||!valid(buses,1200)||![1,2,3,5].includes(interval))throw Error('Check the trial settings.')
+ result.places[k].limit=rate
+ result.buses=buses;result.busInterval=interval
+ let added=0
+ for(const [id,n] of Object.entries(staff)){
+  if(!ids.includes(id)||!valid(n,2000-result.places[id].police))throw Error('Invalid reserve assignment.')
+  added+=n
+  result.places[id].police+=n
+ }
+ if(added>Math.max(0,c.pool-teamCount(c)))throw Error('This trial needs more reserve officers than are available.')
+ result.mode='custom'
+ return result
+}
+function baselinePlan(c,k){
+ return {k,rate:c.places[k].limit,buses:c.buses,interval:c.busInterval||1,staff:{}}
+}
+// The evacuation exercise has a separate, abstract refuge. Only people
+// ready to leave the affected stop can enter it. Nobody is counted twice.
+class EvacuationRun extends Simulation{
+ dispatch(s){
+  const e=this.drill
+  if(e.where!==s.id||this.t<e.start||this.t>=e.end)return super.dispatch(s)
+  s.sent=0;s.blocked='Evacuation drill'
+  let space=Math.min(e.rate,e.capacity-this.sheltered)
+  while(space-->0&&s.ready.n){
+   const p=s.ready.pop(this.t)
+   p.wait+=this.t-p.since
+   p.at='refuge';s.here--;this.sheltered++
+  }
+  s.stalled=s.ready.n?s.stalled+1:0
+ }
+}
+function setDrill(r,e){
+ if(e.type==='evacuate'){
+  if(!ids.includes(e.where)||![e.rate,e.capacity,e.duration,e.after].every(Number.isInteger)||
+     e.rate<1||e.capacity<1||e.duration<1||e.after<0)throw Error('Check the refuge inputs.')
+  Object.setPrototypeOf(r,EvacuationRun.prototype)
+  r.drill={...e,start:r.t+e.after,end:r.t+e.after+e.duration}
+ }else r.addIncident(e.type,e.where,e.duration,e.after)
+}
+function newTrialStats(r){
+ return {delay:0,excess:0,seen:0,done:0,peakQueue:0,peakStop:'',peakAt:0,peakHere:0,
+  peakLoad:0,blocked:0,peakT:0,sheltered:0,minutes:0}
+}
+function sampleTrial(stats,r){
+ const q=r.waiting+r.pathWait+r.vehicleWait
+ if(q>stats.peakQueue){stats.peakQueue=q;stats.peakT=r.t}
+ stats.blocked=Math.max(stats.blocked,r.pathWait+r.vehicleWait)
+ for(const k of ids){
+  const here=r.places[k].here,limit=r.cfg.places[k].cap
+  const ratio=here/limit
+  if(ratio>stats.peakLoad){
+   stats.peakLoad=ratio;stats.peakStop=k;stats.peakAt=r.t;stats.peakHere=here
+  }
+  stats.excess+=Math.max(0,here-Math.floor(.85*limit))
+ }
+}
+function* measureTrial(r,minutes,frames,stage){
+ const start=r.t,delay=r.delayMinutes,seen=r.seen,done=r.done
+ const stats=newTrialStats(r)
+ if(frames)frames.push(routeFrameAt(r))
+ for(let i=1;i<=minutes;i++){
+  if(!r.step())break
+  sampleTrial(stats,r)
+  if(frames)frames.push(routeFrameAt(r))
+  if(stage&&i%15===0)yield {stage,count:i,total:minutes}
+ }
+ stats.delay=r.delayMinutes-delay;stats.seen=r.seen-seen;stats.done=r.done-done
+ stats.minutes=r.t-start;stats.sheltered=r.sheltered
+ return stats
+}
+function* compareBranches(a,job){
+ const b=copyRun(a)
+ if(job.drill)setDrill(b,job.drill)
+ else b.cfg=planConfig(a.cfg,job.plan)
+ const left=[],right=[]
+ const statsA=yield* measureTrial(a,job.minutes,left,'Scenario A')
+ const statsB=yield* measureTrial(b,job.minutes,right,'Scenario B')
+ return {left,right,statsA,statsB}
+}
+function buildCandidates(c,settings,pressure){
+ const {k,budget,extra}=settings
+ const base=baselinePlan(c,k)
+ const pool=Math.min(budget,Math.max(0,c.pool-teamCount(c)))
+ const byQueue=Object.fromEntries(reservePlan(c,pressure,pool).map(x=>[x.k,x.n]))
+ const priority={...pressure,[k]:Math.max(1,...Object.values(pressure))+1}
+ const byTarget=Object.fromEntries(reservePlan(c,priority,pool).map(x=>[x.k,x.n]))
+ // Include a plan for upstream/downstream queues even if the selected
+ // gate could absorb the entire reserve on its own.
+ const elsewhere=Object.fromEntries(reservePlan(c,{...pressure,[k]:0},pool).map(x=>[x.k,x.n]))
+ const plans=new Map()
+ function add(p){
+  const plan={...base,...p}
+  plans.set(JSON.stringify(plan),plan)
+ }
+ const buses=Math.min(1200,c.buses+extra)
+ const low=Math.round(base.rate*.8),high=Math.min(k==='steps'?180:1000,Math.round(base.rate*1.15))
+ add({});add({staff:byTarget});add({staff:byQueue});add({staff:elsewhere})
+ add({buses});add({interval:1});add({interval:2});add({interval:3})
+ for(const rate of [low,base.rate,high]){
+  add({rate})
+  add({rate,staff:byTarget,buses,interval:1})
+  add({rate,staff:byQueue,buses,interval:2})
+  add({rate,staff:byQueue,buses:Math.round((c.buses+buses)/2),interval:1})
+ }
+ return [...plans.values()]
+}
+function* optimizeTrial(r,job){
+ const probe=copyRun(r),pressure=Object.fromEntries(ids.map(k=>[k,0]))
+ for(let t=0;t<job.minutes&&probe.step();t++){
+  for(const k of ids)pressure[k]+=probe.waiters(probe.places[k])
+  if(t%30===0)yield {stage:'Checking queues',count:t+1,total:job.minutes}
+ }
+ const plans=buildCandidates(r.cfg,job,pressure),results=[]
+ for(const [index,plan] of plans.entries()){
+  const trial=copyRun(r)
+  trial.cfg=planConfig(r.cfg,plan)
+  const stats=yield* measureTrial(trial,job.minutes,null)
+  results.push({plan,stats,index})
+  yield {stage:'Testing plans',count:index+1,total:plans.length}
+ }
+ const score=s=>job.objective==='seen'?-s.seen:job.objective==='excess'?s.excess:s.delay
+ results.sort((a,b)=>score(a.stats)-score(b.stats)||a.stats.excess-b.stats.excess||
+  a.stats.delay-b.stats.delay||b.stats.seen-a.stats.seen||a.index-b.index)
+ return results
+}
+function quantile(values,p){
+ if(!values.length)return null
+ const sorted=values.slice().sort((a,b)=>a-b)
+ return sorted[Math.max(0,Math.ceil(p*sorted.length)-1)]
+}
+function stressInputs(c,j,i){
+ const draw=n=>luck(i+1,j.seed+n)
+ const seed=1+((j.seed-1+7919*i)%99999)
+ const initial=ids.reduce((a,k)=>a+c.places[k].initial,0)
+ const demand=Math.min(500000-initial,Math.round(c.demand*(1+(2*draw(1)-1)*j.variation/100)))
+ const rain=Math.round(draw(2)*j.rain*10)/10
+ const type=draw(3)*100<j.chance?['block','medical','breakdown','closure'][Math.floor(draw(4)*4)]:'none'
+ const options=type==='breakdown'?['nil','check','back']:['pamba','neeli','appa','mar','sara','hall','steps']
+ const where=type==='none'?'':options[Math.floor(draw(5)*options.length)]
+ const after=type==='none'?0:Math.floor(draw(6)*j.minutes*.6)
+ const duration=type==='none'?0:Math.min(j.minutes-after,10+Math.floor(draw(7)*51))
+ return {trial:i+1,seed,demand,rain,type,where,after,duration}
+}
+function stressRun(c,x){
+ const settings=clone(c)
+ settings.seed=x.seed;settings.demand=x.demand
+ settings.weather={type:'manual',zone:'all',rate:x.rain,start:0,duration:10080}
+ const r=new Simulation(settings)
+ if(x.type!=='none')r.addIncident(x.type,x.where,x.duration,x.after)
+ return r
+}
+function* stressTest(job){
+ const results=[]
+ for(let i=0;i<job.count;i++){
+  const x=stressInputs(job.config,job,i)
+  const r=stressRun(job.config,x)
+  const stats=yield* measureTrial(r,job.minutes,null)
+  const row={...x,...stats}
+  results.push(row)
+  yield {stage:'Stress testing',count:i+1,total:job.count,row}
+ }
+ return results
+}
+function* analysisJob(job){
+ if(job.kind==='stress')return yield* stressTest(job)
+ if(job.kind==='forecast')return yield* trainForecast(job)
+ const run=yield* rebuildRun(job)
+ if(job.kind==='restore'){
+  if(job.plan)run.cfg=planConfig(run.cfg,job.plan)
+  return run
+ }
+ if(job.kind==='stressPreview'){
+  const frames=[]
+  yield* measureTrial(run,job.minutes,frames,'Reviewing trial')
+  return frames
+ }
+ if(run.ended)throw Error('Move the starting minute back to an active part of the run.')
+ if(job.kind==='optimize')return yield* optimizeTrial(run,job)
+ if(job.kind==='compare'||job.kind==='drill')return yield* compareBranches(run,job)
+ throw Error('Unknown analysis.')
+}
+
+
+// A time series is a sorted list of [minute, value] pairs. Observations
+// use absolute UTC minutes shifted to IST, simulations use elapsed minutes.
+// Features at i read only that observation and its past.
+function forecastFeatures(points,i,offset){
+ const [t,v]=points[i]
+ let j=i
+ while(j>0&&t-points[j-1][0]<=20)j--
+ const age=t-points[j][0],slope=age?(v-points[j][1])/age:0
+ const recent=i>0&&points[i-1][0]>=t-20?(v-points[i-1][1])/(t-points[i-1][0]):0
+ const angle=2*Math.PI*((t+offset)%1440)/1440
+ return [v,slope,recent,Math.sin(angle),Math.cos(angle)]
+}
+function forecastSamples(points,horizon,offset){
+ const samples=[],tolerance=Math.min(5,Math.floor(horizon/3))
+ for(let i=0,j=1;i<points.length-1;i++){
+  const [t,v]=points[i],target=t+horizon
+  // A truncated final window would bias changes towards zero.
+  if(target>points.at(-1)[0])break
+  j=Math.max(j,i+1)
+  while(j+1<points.length&&Math.abs(points[j+1][0]-target)<Math.abs(points[j][0]-target))j++
+  if(Math.abs(points[j][0]-target)>tolerance)continue
+  samples.push({t,end:points[j][0],v,change:points[j][1]-v,features:forecastFeatures(points,i,offset)})
+ }
+ return samples
+}
+// Fit scales on the training subset only. Neighbours vote on change
+// instead of level, so a locally flat series predicts its latest value.
+function fitNeighbours(train){
+ const scales=[0,1,2,3,4].map(k=>{
+  const mean=train.reduce((n,s)=>n+s.features[k],0)/train.length
+  const spread=Math.sqrt(train.reduce((n,s)=>n+(s.features[k]-mean)**2,0)/train.length)
+  return Math.max(k===0?1:k<3?.05:1,spread)
+ })
+ const k=Math.min(12,Math.max(3,Math.round(Math.sqrt(train.length))))
+ return function predict(f){
+  const neighbours=train.map(s=>{
+   let d=0
+   for(let i=0;i<5;i++)d+=((s.features[i]-f[i])/scales[i])**2
+   return {d,delta:s.change}
+  }).sort((a,b)=>a.d-b.d).slice(0,k)
+  let sum=0,total=0
+  for(const n of neighbours){
+   const weight=1/(.05+Math.sqrt(n.d))
+   sum+=weight*n.delta;total+=weight
+  }
+  return Math.max(0,f[0]+sum/total)
+ }
+}
+function learnSeries(past,current,horizon,offset=0){
+ if(!current.length)throw Error('No readings for this stop. Choose another stop or import a queue history CSV.')
+ const examples=forecastSamples(current,horizon,offset)
+ const prior=past.flatMap(points=>forecastSamples(points,horizon,offset))
+ // Leave a gap between training labels and validation origins. Historical
+ // simulation days are independent runs and never form one continuous series.
+ const split=Math.floor(.75*examples.length)
+ const boundary=examples[split]?.t
+ const fit=prior.concat(examples.filter(s=>s.end<boundary))
+ const validation=examples.slice(split)
+ if(fit.length<12||validation.length<4)throw Error('Too few dated pairs. Choose a shorter lead time, a different stop or more history.')
+ const model=fitNeighbours(fit)
+ const errors=[],flat=[]
+ for(const sample of validation){
+  const actual=sample.v+sample.change
+  errors.push(Math.abs(model(sample.features)-actual))
+  flat.push(Math.abs(sample.change))
+ }
+ const mean=a=>a.reduce((n,x)=>n+x,0)/a.length
+ const predict=fitNeighbours(prior.concat(examples))
+ const f=forecastFeatures(current,current.length-1,offset)
+ const estimate=predict(f),error=quantile(errors,.90)
+ return {estimate,error,mae:mean(errors),baseline:mean(flat),training:fit.length,validation:validation.length,
+  latest:current.at(-1),horizon,points:current.slice(-180),cut:boundary,trainEnd:examples.filter(s=>s.end<boundary).at(-1)?.end}
+}
+function* trainForecast(job){
+ const {points,horizon,offset}=job
+ if(job.source==='observed'||points.length>=Math.max(150,horizon*3+30)){
+  return {...learnSeries([],points.slice(-1500),horizon,offset),basis:job.source}
+ }
+ // A short run has no validation window yet. Replay four different daily
+ // demand totals under the scenario assumptions, train on the first three
+ // and test on the last. Current points only supply the query.
+ const prior=[]
+ for(const [index,count] of job.counts.entries()){
+  const config=clone(job.config)
+  config.demand=count
+  config.seed=1+((config.seed+101*index)%99999)
+  const r=new Simulation(config),series=[[0,r.places[job.k].here]]
+  for(let i=0;i<240;i++){
+   if(!r.step())break
+   series.push([r.t,r.places[job.k].here])
+   if(i%30===29)yield {stage:'Simulating reference days',count:index*240+i+1,total:job.counts.length*240}
+  }
+  prior.push(series)
+ }
+ const days=prior.map(s=>forecastSamples(s,horizon,offset))
+ const test=days.pop(),train=days.flat()
+ if(!points.length||train.length<12||test.length<4)throw Error('Insufficient simulation history.')
+ const model=fitNeighbours(train)
+ const errors=test.map(s=>Math.abs(model(s.features)-s.v-s.change))
+ const avg=a=>a.reduce((total,v)=>total+v,0)/a.length
+ const f=forecastFeatures(points,points.length-1,offset)
+ const estimate=fitNeighbours(train.concat(test))(f)
+ return {estimate,error:quantile(errors,.90),mae:avg(errors),baseline:avg(test.map(s=>Math.abs(s.change))),
+  training:train.length,validation:test.length,latest:points.at(-1),horizon,points:points.slice(-180),basis:'reference'}
+}
+
+
+// pack.py places this boundary immediately after all DOM-free worker code.
+// The exact same model runs in a Blob worker, including from an offline file.
+function analysisWorkerMain(){
+ self.onmessage=({data})=>{
+  try{
+   const it=analysisJob(data)
+   for(let item=it.next();;item=it.next()){
+    if(item.done){self.postMessage({result:item.value});return}
+    self.postMessage({progress:item.value})
+   }
+  }catch(e){self.postMessage({failure:e.message})}
+ }
+}
+// END OF ANALYSIS ENGINE
+const inlineAnalysisSource=document.currentScript?.textContent?.split('\n// END OF ANALYSIS ENGINE')[0]
+function launchAnalysis(job,progress,complete,failed){
+ let worker=null,stopped=false,timer,objectURL
+ const stop=()=>{
+  stopped=true
+  worker?.terminate()
+  clearTimeout(timer)
+  if(objectURL)URL.revokeObjectURL(objectURL)
+  objectURL=null
+ }
+ function receive(msg){
+  if(stopped)return
+  if(msg.progress){progress(msg.progress);return}
+  stop()
+  if(msg.failure)failed(msg.failure)
+  else complete(msg.result)
+ }
+ function fallback(){
+  const it=analysisJob(job)
+  function next(){
+   if(stopped)return
+   const start=performance.now()
+   try{
+    do{
+     const item=it.next()
+     if(item.done){receive({result:item.value});return}
+     receive({progress:item.value})
+    }while(!stopped&&performance.now()-start<12)
+    if(!stopped)timer=setTimeout(next,5)
+   }catch(e){receive({failure:e.message})}
+  }
+  timer=setTimeout(next,0)
+ }
+ if(typeof Worker!=='undefined'&&inlineAnalysisSource){
+  try{
+   objectURL=URL.createObjectURL(new Blob([inlineAnalysisSource,'\nanalysisWorkerMain()'],{type:'text/javascript'}))
+   worker=new Worker(objectURL)
+   worker.onmessage=e=>receive(e.data)
+   worker.onerror=e=>{
+    e.preventDefault()
+    if(stopped)return
+    worker.terminate();worker=null
+    fallback()
+   }
+   worker.postMessage(job)
+  }catch{worker?.terminate();fallback()}
+ }else fallback()
+ return stop
 }
 
 
@@ -1609,88 +2248,6 @@ class JourneyTrial{
    visits:this.visits,darshan:this.darshan,reason:this.reason,entryWait,queues,delays,services,
    moving:end-this.start-queues-delays-services}
  }
-}
-
-
-// Every comparison uses the same paused state, random seed and demand window.
-// Keep future times inside that window, shifting earlier near the end.
-function arrivalChoices(live,input,gap){
- if(![30,60,120].includes(gap))throw Error('Invalid interval.')
- const chosen=journeyStart(live,input.minute),times=[]
- if(chosen>=1440)return []
- for(let t=chosen;t<1440&&times.length<4;t+=gap)times.push(t)
- for(let t=chosen-gap;t>=live.t&&times.length<4;t-=gap)times.unshift(t)
- return times.map(t=>({...input,minute:(live.cfg.start+t)%1440}))
-}
-const tripWait=a=>a.queues+a.delays
-function shortestTrips(reports){
- const complete=reports.filter(a=>a.exit!==null&&a.start<1440)
- const best=Math.min(...complete.map(tripWait))
- return complete.filter(a=>tripWait(a)===best)
-}
-
-// A pressure score measures queued person-minutes at a stop in the unchanged
-// trial. Never move assigned posts, exceed the pool or add beyond saturation.
-function reservePlan(c,pressure,budget){
- const pool=Math.max(0,c.pool-teamCount(c))
- let left=Math.min(pool,Math.max(0,Math.floor(budget)))
- const additions=[]
- for(const k of ids.slice().sort((a,b)=>pressure[b]-pressure[a])){
-  if(!left)break
-  if(!pressure[k])continue
-  const place=c.places[k],target=k==='steps'?c.team:stationPosts[k]
-  const n=Math.min(left,target-place.police)
-  if(n<=0)continue
-  const updated={...c,places:{...c.places,[k]:{...place,police:place.police+n}}}
-  if(effectiveRate(updated,k)<=effectiveRate(c,k)&&!(k==='steps'&&c.stairPenalty))continue
-  additions.push({k,n,from:place.police,pressure:pressure[k]})
-  left-=n
- }
- return additions
-}
-
-class StaffingTrial{
- constructor(live,minutes,additions=[],meter=false){
-  this.run=copyRun(live)
-  this.until=Math.min(10080,live.t+minutes)
-  this.start={delay:live.delayMinutes,done:live.done,seen:live.seen}
-  this.additions=additions
-  this.meter=meter
-  this.run.metered=live.metered||meter
-  for(const {k,n} of additions)this.run.cfg.places[k].police+=n
-  this.pressure=Object.fromEntries(ids.map(k=>[k,0]))
-  this.excess=0
-  this.peakStopped=live.pathWait
-  this.density=live.localPeak
-  this.at=live.localWhere
- }
- get finished(){return this.run.ended||this.run.t>=this.until}
- step(){
-  const r=this.run
-  if(this.finished)return
-  r.step()
-  this.peakStopped=Math.max(this.peakStopped,r.pathWait)
-  if(r.localPeak>this.density){this.density=r.localPeak;this.at=r.localWhere}
-  for(const k of ids){
-   const s=r.places[k]
-   this.pressure[k]+=r.waiters(s)
-   // Area above 85% of the scenario limit, summed across all stops.
-   this.excess+=Math.max(0,s.here-Math.floor(.85*r.cfg.places[k].cap))
-  }
- }
- report(){
-  const r=this.run
-  return {additions:this.additions,meter:this.meter,pressure:this.pressure,
-   delay:r.delayMinutes-this.start.delay,done:r.done-this.start.done,seen:r.seen-this.start.seen,
-   excess:this.excess,peakStopped:this.peakStopped,density:this.density,at:this.at}
- }
-}
-function preferredTrial(results){
- const base=results[0]
- const eligible=results.filter(a=>a.delay<=base.delay&&a.excess<=base.excess&&
-  a.peakStopped<=base.peakStopped&&a.density<=base.density&&a.done>=base.done&&a.seen>=base.seen)
- // A tie retains the unchanged plan when neither delay nor crowding improves.
- return eligible.sort((a,b)=>a.excess-b.excess||a.delay-b.delay)[0]
 }
 
 
@@ -1916,6 +2473,16 @@ if(typeof module!=='undefined'&&module.exports)Object.assign(module.exports,{rea
 let language='en'
 const tr=(english,ml)=>language==='ml'?ml:english
 const malayalam={
+ 'Analysis':'വിശകലനം','Side by side':'താരതമ്യം','Optimize':'മെച്ചപ്പെടുത്തുക',
+ 'Stress test':'സമ്മർദ്ദപരീക്ഷണം','Emergencies':'അടിയന്തര സാഹചര്യങ്ങൾ','AI forecast':'എഐ പ്രവചനം',
+ 'Dispatch interval':'ബസ് ഇടവേള','Every minute':'ഓരോ മിനിറ്റിലും','Every 2 minutes':'2 മിനിറ്റിൽ ഒരിക്കൽ',
+ 'Every 3 minutes':'3 മിനിറ്റിൽ ഒരിക്കൽ','Every 5 minutes':'5 മിനിറ്റിൽ ഒരിക്കൽ',
+ 'Minimize total waiting':'ആകെ കാത്തിരിപ്പ് കുറയ്ക്കുക','Minimize crowding above 85%':'85% ന് മുകളിലെ തിരക്ക് കുറയ്ക്കുക',
+ 'Maximize darshan completions':'കൂടുതൽ പേർക്ക് ദർശനം','Evacuation to a refuge':'സുരക്ഷാ കേന്ദ്രത്തിലേക്ക് മാറ്റൽ',
+ 'Blocked walking path':'നടപ്പാതയിലെ തടസ്സം',
+ 'Recorded changes':'രേഖപ്പെടുത്തിയ മാറ്റങ്ങൾ',
+ 'Checking queues':'ക്യൂ പരിശോധിക്കുന്നു','Testing plans':'പദ്ധതികൾ പരീക്ഷിക്കുന്നു','Replaying':'വീണ്ടും പ്രവർത്തിപ്പിക്കുന്നു',
+ 'Stress testing':'പരീക്ഷിക്കുന്നു','Reviewing trial':'പരീക്ഷണം പരിശോധിക്കുന്നു','Simulating reference days':'മാതൃകാ ദിവസങ്ങൾ തയ്യാറാക്കുന്നു',
  'Sabarimala':'ശബരിമല','Simulation · Estimates only':'സിമുലേഷൻ · ഏകദേശ കണക്ക്',
  'Full route':'മുഴുവൻ വഴി','Map shortcuts':'ഭൂപടം','Compare':'താരതമ്യം','Sources & limits':'സ്രോതസ്സുകൾ',
  'Source':'സോഴ്സ്','code':'കോഡ്','Source code on GitHub (opens in a new tab)':'ഗിറ്റ്ഹബിലെ സോഴ്സ് കോഡ് പുതിയ ടാബിൽ തുറക്കുക',
@@ -3880,7 +4447,7 @@ function setRun(v){
  refresh()
 }
 function restart(c){
- cfg=clone(c);sim=new Simulation(cfg);frac=0;detail=false;recording=[];focusTrace=null;current='nil'
+ cfg=clone(c);sim=new Simulation(cfg);frac=0;detail=false;recording=[];startTimeline();focusTrace=null;current='nil'
  invalidate();sideDraw();$('side').scrollTop=0;setRun(false)
 }
 function advance(n){
@@ -3996,6 +4563,7 @@ function toggleHold(k){
  const s=sim.places[k]
  const holding=s.holdUntil>sim.t
  s.holdUntil=holding?0:sim.t+15
+ recording.push({t:sim.t,type:'hold',k,until:s.holdUntil})
  outlook.invalidate();refresh()
  showToast(names(k)+(holding?' · manual hold ended':' · releases paused for 15 simulated minutes'))
 }
@@ -4070,7 +4638,7 @@ function modal(title,html,buttons=''){
  dialog.scrollTop=0
 }
 function issue(txt){$('problem').innerText=txt;return false}
-function closeModal(){cancelWeather();stopQueueUpdates();dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
+function closeModal(){if(typeof stopAnalysis==='function')stopAnalysis();cancelWeather();stopQueueUpdates();dialog.close();if(wasRunning&&!sim.ended)setRun(true);wasRunning=false}
 function address(c,path){const a=path.split('.'),key=a.pop();return [a.reduce((s,n)=>s[n],c),key]}
 function inp(path,name,min=0,max=200000,step=1){
  const [p,k]=address(draft,path)
@@ -4142,6 +4710,8 @@ function editPage(t){
   body+=tabular(['Location','Officers','Full flow / min','Staffed / min'],['steps',...ids.filter(k=>k!=='steps')].map(k=>[names(k),inp(p(k,'police'),'',0,2000),inp(p(k,'limit'),'',0,1000),'<strong id="effective-'+k+'"></strong>']))
  }else if(t==='transport'){
   body+=note('A finite bus fleet serves both directions. The 43-minute outbound journey is split at the Chalakkayam checkpoint. Inspection waits are additional.')
+  c.busInterval??=1
+  body+=grid(choice('busInterval','Dispatch interval',{1:'Every minute',2:'Every 2 minutes',3:'Every 3 minutes',5:'Every 5 minutes'}))
   body+=grid(inp('buses','Shuttle buses',0,1200)+inp('seats','Passengers per bus',1,100)+inp('layover','Round-trip layover · min',0,120)+inp('places.nil.minutes','To Chalakkayam · min',1,180)+inp('places.check.minutes','Then to Pamba · min',1,180)+inp('places.back.minutes','Return ride · min',1,300))
   body+='<h3>Parking at Nilakkal</h3>'+grid(inp('parking','Vehicle spaces',0,50000)+inp('parkShare','Groups driving %',0,100)+inp('carLoad','People per vehicle',1,55))
   body+='<p class="small">Spaces are reserved on release from the road. New groups wait if parking is full. A space is freed when its last passenger departs. Existing groups at Nilakkal can be seeded with cars up to the parking limit. Other initial groups arrive without vehicles.</p>'
@@ -4193,7 +4763,7 @@ function applySettings(live){
   const fixedKeys=['start','demand','profile','seed','mix','speeds','spread','seedPark']
   if(fixedKeys.some(k=>JSON.stringify(draft[k])!==JSON.stringify(sim.cfg[k]))||ids.some(k=>draft.places[k].initial!==sim.cfg.places[k].initial))return issue('Start time, population and age changes require a restart.')
   recording.push({t:sim.t,type:'config',config:clone(draft)})
-  cfg=clone(draft);sim.cfg=clone(draft);wasRunning=false;closeModal();invalidate();sideDraw();showToast('Changes apply to future service and travel. Press Start to resume.')
+  cfg=clone(draft);sim.cfg=clone(draft);captureMinute(sim);wasRunning=false;closeModal();invalidate();sideDraw();showToast('Changes apply to future service and travel. Press Start to resume.')
  }else{wasRunning=false;closeModal();restart(draft);showToast(fmt(sim.total)+' people placed · press Start to run.')}
 }
 function saveFile(name,body,mime='text/plain'){
@@ -4237,6 +4807,10 @@ function sanitizeSettings(x,ref=preset()){
  }
  restore(out,x)
  if(x.weather!==undefined)out.weather=validateRain(x.weather)
+ if(x.busInterval!==undefined){
+  if(![1,2,3,5].includes(x.busInterval))throw Error('Invalid shuttle interval')
+  out.busInterval=x.busInterval
+ }
  if(![720,780].includes(out.forestClose)||!['flat','waves','rush'].includes(out.profile)||out.speeds.some(n=>n<30||n>180)||out.places.home.minutes!==0)throw Error('Invalid settings.')
  out.mode='custom';return out
 }
@@ -4346,7 +4920,7 @@ function injectNow(){
  delete sim.starting[k]
  sim.add(k,n,true);recording.push({t:sim.t,type:'add',k,n});sim.external+=n
  if(sim.history.at(-1)[0]===sim.t)sim.history.pop()
- sim.record();wasRunning=false;closeModal();selectPlace(k);refresh();invalidate()
+ sim.record();captureMinute(sim);wasRunning=false;closeModal();selectPlace(k);refresh();invalidate()
  showToast(fmt(sim.total-old)+' added at '+names(k))
 }
 
@@ -4471,6 +5045,7 @@ function scheduleEvent(){
  if(!duration.reportValidity()||!after.reportValidity())return
  if(sim.t+(+after.value)>=10080)return issue('Start the event before the seven-day horizon.')
  const e=sim.addIncident($('eventType').value,$('eventWhere').value,+duration.value,+after.value)
+ recording.push({t:sim.t,type:'incident',event:clone(e)})
  refresh();closeModal()
  if(e.type==='block')focusWalk(e.where)
  else if(e.where!=='all')selectPlace(pathStart(e.where))
@@ -5471,6 +6046,7 @@ function applyWeather(){
  else c.weather=w
  if(c.mode==='rain')c.mode='custom'
  cfg=c;sim.cfg=clone(c);sim.revision++
+ recording.push({t:sim.t,type:'weather',config:clone(c)})
  outlook.invalidate();refresh();closeModal()
  showToast(weatherNote()||tr('Weather profile cleared','മഴ ക്രമീകരണം നീക്കി'))
 }
@@ -6786,14 +7362,782 @@ function drawLiveLabels(frame){
 }
 
 
+// The comparison maps use the same terrain, paths and landmark coordinates
+// as the simulator. Marker colour is shared across both scenarios.
+const studyColours=['#087560','#c27a0a','#bd4726','#962237']
+function studyBand(ratio){
+ return ratio>=1?3:ratio>=.85?2:ratio>=.7?1:0
+}
+function studyLegend(){
+ const levels=[tr('Below 70%','70% താഴെ'),'70–84%','85–99%','100%+']
+ return '<div class="studyKey">'+tr('Holding limit','പരിധി')+levels.map((t,i)=>'<span><i style="background:'+studyColours[i]+'"></i>'+t+'</span>').join('')+'</div>'
+}
+function studyRoute(node,frame,focus,zoom){
+ const box=node.getBoundingClientRect()
+ if(!box.width||!box.height)return
+ const w=box.width,h=box.height,dpr=Math.min(2,window.devicePixelRatio||1)
+ const width=Math.round(w*dpr),height=Math.round(h*dpr)
+ if(node.width!==width||node.height!==height){node.width=width;node.height=height}
+ const g=node.getContext('2d')
+ const [x0,y0,spanX,spanY]=zoom==='place'?[...xy[focus],240,164]:
+  zoom==='climb'?[1130,373,595,515]:[889,509,1120,765]
+ const s=Math.min((w-34)/spanX,(h-34)/spanY)
+ const u=(x)=>w/2+(x-x0)*s,v=(y)=>h/2+(y-y0)*s
+ g.setTransform(dpr,0,0,dpr,0,0)
+ g.fillStyle='#e7efe6';g.fillRect(0,0,w,h)
+ if(distantWoods){
+  g.globalAlpha=.32
+  g.drawImage(distantWoods,u(-80),v(-230),2080*s,1520*s)
+  g.globalAlpha=1
+  // Blend the edge of the terrain tile on a wide, shallow viewport.
+  for(const [x,dx] of [[u(-80),1],[u(2000),-1]]){
+   if(x<0||x>w)continue
+   const fade=g.createLinearGradient(x,0,x+dx*340*s,0)
+   fade.addColorStop(0,'#e7efe6');fade.addColorStop(1,'#e7efe600')
+   g.fillStyle=fade;g.fillRect(x,0,dx*340*s,h)
+  }
+ }
+ g.lineCap='round';g.lineJoin='round'
+ const value=(k,j)=>frame.values[frameIndex[k]+j]
+ const marks=[]
+ for(const [k,edge] of Object.entries(edges)){
+  if((k==='alt'||k==='up')&&!value('up',0)&&!value('up',2)&&!value('up',5))continue
+  const id=pathStart(k),road=roadKeys.includes(k),count=value(id,2)
+  g.beginPath()
+  for(const [x,y] of edge.p)g.lineTo(u(x),v(y))
+  g.lineWidth=road?6:5;g.strokeStyle='#fffffff5';g.stroke()
+  g.lineWidth=road?3.4:2.6
+  g.strokeStyle=value(id,3)>0?'#bf5833':road?'#457597':'#438373'
+  g.stroke()
+  // Dashes indicate the volume on a link, not individual coordinates.
+  if(count>0){
+   g.setLineDash([2,Math.max(4,18-Math.log2(count+1))])
+   g.lineDashOffset=-(frame.t%20)*1.5
+   g.strokeStyle='#fff';g.lineWidth=1.4;g.stroke()
+   g.setLineDash([]);g.lineDashOffset=0
+  }
+ }
+ const order=new Set([focus,'temple','nil','pamba','mar','neeli','sara','erum','sath','swamy','kari','check','road',...ids])
+ for(const k of order){
+  if(k==='up'&&k!==focus&&!value(k,0)&&!value(k,5)&&!value(k,2))continue
+  const x=u(xy[k][0]),y=v(xy[k][1])
+  if(x<0||y<0||x>w||y>h||marks.some(a=>Math.hypot(a.x-x,a.y-y)<10))continue
+  const ratio=value(k,0)/value(k,4)
+  const color=studyColours[studyBand(ratio)]
+  const circle=(r,fill)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=fill;g.fill()}
+  if(k===focus){circle(14,'#073d3830');circle(10,'#093e35')}
+  circle(k===focus?8:6,'#fff');circle(k===focus?6:4.5,color)
+  marks.push({x,y,k,color})
+ }
+ const occupied=[]
+ for(const {x,y,k,color} of marks){
+  const active=k===focus
+  if(!active&&occupied.length>=(w<600?6:10))continue
+  const title=translate(names(k))+'   '+fmt(value(k,1))
+  const size=w<460?11:12
+  g.font='600 '+size+'px "Helvetica Neue",Arial,sans-serif'
+  const tw=Math.ceil(g.measureText(title).width)+18,th=24
+  const possible=[[0,-26],[0,27],[tw/2+13,0],[-tw/2-13,0],[0,-49],[0,49]]
+  for(const [dx,dy] of possible){
+   const a=clamp(x+dx-tw/2,4,w-tw-4),b=y+dy-th/2
+   if(b<3||b+th>h-3||occupied.some(r=>a<r.x+r.w+4&&a+tw+4>r.x&&b<r.y+th+3&&b+th+3>r.y))continue
+   if(!active&&marks.some(m=>m.x>a-6&&m.x<a+tw+6&&m.y>b-6&&m.y<b+th+6))continue
+   g.beginPath();g.moveTo(x,y);g.lineTo(clamp(x,a,a+tw),clamp(y,b,b+th))
+   g.strokeStyle='#536f64';g.lineWidth=1;g.stroke()
+   g.beginPath();g.roundRect(a,b,tw,th,6)
+   g.fillStyle=active?'#0b5144':'#fffffffa';g.fill()
+   g.strokeStyle=active?'#0b5144':'#cedbd4';g.stroke()
+   g.fillStyle=active?'#fff':color;g.textBaseline='middle'
+   g.fillText(title,a+9,b+th/2)
+   occupied.push({x:a,y:b,w:tw,k})
+   break
+  }
+ }
+ node.onclick=e=>{
+  const rect=node.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top
+  const hit=occupied.find(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+24)||
+   marks.find(m=>Math.hypot(x-m.x,y-m.y)<13)
+  if(hit){study.focus=hit.k;$('labFocus').value=hit.k;paintStudyFrame()}
+ }
+}
+function studyGraph(series,label,position=null){
+ const n=Math.max(...series.map(a=>a.length)),width=800,h=76
+ const ceiling=Math.max(1,...series.map(a=>Math.max(...a)))
+ const x=i=>Math.round(i*width/Math.max(1,n-1)),y=v=>h-4-Math.round((h-9)*v/ceiling)
+ const line=(a,index)=>{
+  const step=Math.max(1,Math.floor(a.length/800)),pts=[]
+  for(let i=0;i<a.length;i+=step)pts.push(x(i)+','+y(Math.max(...a.slice(i,i+step))))
+  if(pts.length===1)pts.push(width+','+y(a[0]))
+  return '<polyline points="'+pts.join(' ')+'" stroke="'+(index?'#b45c14':'#0a6b56')+'" stroke-width="2.2" vector-effect="non-scaling-stroke" fill="none"/>'
+ }
+ return '<svg class="labGraph" viewBox="0 0 800 76" preserveAspectRatio="none" aria-label="'+label+'" role="img">'+
+  [0,1,2].map(i=>'<path d="M0 '+(5+i*33)+'h800" stroke="#dce7e2" stroke-dasharray="3 5"/>').join('')+
+  series.map(line).join('')+(position===null?'':'<path id="labCursor" d="M0 0V76" transform="translate('+x(position)+' 0)" stroke="#193f36" stroke-width="2"/>')+'</svg>'
+}
+
+
+// The original scenario stays paused while an analysis dialog is open.
+// Timeline snapshots contain counts, never the full pilgrim population.
+let study=null,runTimeline=null,previousTimeline=null
+function captureMinute(r){
+ runTimeline.frames[r.t]=routeFrameAt(r)
+}
+function startTimeline(){
+ previousTimeline=null
+ runTimeline={origin:clone(sim.cfg),frames:[],events:recording}
+ minuteObservers.set(sim,captureMinute)
+ captureMinute(sim)
+}
+function labConfigAt(t){
+ for(let i=recording.length-1;i>=0;i--){
+  if(recording[i].t<=t&&recording[i].config)return recording[i].config
+ }
+ return runTimeline.origin
+}
+function labClock(t,start=sim.cfg.start){
+ return tr('Day ','ദിവസം ')+(1+Math.floor((start+t)/1440))+' · '+clockFmt(start+t)+' IST'
+}
+function labPick(id,label,options,selected){
+ return '<label>'+label+'<select id="'+id+'">'+selectHTML(options,selected)+'</select></label>'
+}
+function labNumber(id,label,value,min,max){
+ return '<label>'+label+'<input id="'+id+'" type="number" value="'+value+'" min="'+min+'" max="'+max+'" step="1" required></label>'
+}
+function labMetrics(rows){
+ return '<div class="labMetrics">'+rows.map(([name,value,help])=>'<div><small>'+name+'</small><b>'+value+'</b>'+(help?'<small>'+help+'</small>':'')+'</div>').join('')+'</div>'
+}
+const labPlaces=(keys=ids)=>Object.fromEntries(keys.map(k=>[k,names(k)]))
+const labTabs={replay:'Replay',compare:'Side by side',optimize:'Optimize',stress:'Stress test',drill:'Emergencies',forecast:'AI forecast'}
+const labHorizon=(n=60)=>labPick('labMinutes',tr('Duration','ദൈർഘ്യം'),{30:'30 min',60:'1 hour',120:'2 hours',180:'3 hours',360:'6 hours'},n)
+function pauseStudy(){
+ if(!study)return
+ clearInterval(study.play)
+ study.play=null
+ const btn=$('labPlay')
+ if(btn)btn.innerHTML=ic('play',16)+tr('Play','തുടങ്ങുക')
+}
+function cancelStudyWork(){
+ if(!study)return
+ pauseStudy()
+ study.abort?.();study.abort=null
+ study.resize?.disconnect();study.resize=null
+}
+function stopAnalysis(){
+ if(!study)return
+ cancelStudyWork()
+ study=null
+ dialog.classList.remove('labOpen')
+}
+function openAnalysis(){
+ if(live.active)return
+ const cut=sim.ended?Math.max(0,sim.t-60):sim.t
+ study={cut,focus:detail?current:'mar',zoom:'all',tab:'replay',position:cut,imported:null}
+ dialog.classList.add('labOpen')
+ showStudy('replay')
+}
+function showStudy(tab){
+ cancelStudyWork()
+ const s=study
+ s.tab=tab;s.result=null;s.exportRows=null;s.maps=null;s.override=null;s.partial=[]
+ const bar=Object.entries(labTabs).map(([k,t])=>'<button class="'+(k===tab?'chosen':'')+'" data-do="lab-tab-'+k+'" aria-pressed="'+(tab===k)+'">'+t+'</button>').join('')
+ const header='<div class="labTabs" role="group" aria-label="Analysis tools">'+bar+'</div>'
+ const footer=but('lab-classic',tr('Custom A/B','മറ്റൊരു താരതമ്യം'),'smallbtn')+but('lab-strategies',tr('Five strategies','അഞ്ച് തന്ത്രങ്ങൾ'),'smallbtn')+but('close','Close')
+ const intro={
+  replay:tr('Review any recorded minute. Choose where to start a comparison or continue the simulation.','രേഖപ്പെടുത്തിയ ഏത് മിനിറ്റും പരിശോധിക്കാം. അവിടെ നിന്ന് താരതമ്യമോ സിമുലേഷനോ തുടങ്ങാം.'),
+  compare:tr('A keeps the starting rules. B changes the selected gate and shuttle service. Both start with the same people.','ഒരേ ജനക്കൂട്ടത്തിൽ രണ്ട് ക്രമീകരണങ്ങൾ താരതമ്യം ചെയ്യുന്നു.'),
+  optimize:tr('Search a limited set of gate, shuttle and reserve staffing plans. Existing posts stay assigned.','ഗേറ്റ്, ബസ്, അധിക പോലീസ് വിന്യാസങ്ങൾ പരിശോധിക്കുന്നു. നിലവിലെ ജീവനക്കാരെ മാറ്റില്ല.'),
+  stress:tr('Run independent trials from minute zero with the current settings. Vary arrivals, rain and incidents across seeds.','തുടക്കം മുതൽ വരവ്, മഴ, തടസ്സങ്ങൾ എന്നിവ മാറ്റി പല പരീക്ഷണങ്ങൾ നടത്തുക.'),
+  drill:tr('Compare a simulated disruption with an unchanged route. This exercise cannot establish safe routes or capacities.','ഒരു തടസ്സത്തിന്റെ ഫലം മാതൃകയിൽ മാത്രം പരിശോധിക്കുക. ഇത് സുരക്ഷാ നിർദ്ദേശമല്ല.'),
+  forecast:tr('Predict a stop’s occupancy or a reported queue wait. Check model error against keeping the latest value unchanged.','തിരക്കോ കാത്തിരിപ്പോ പ്രവചിച്ച് നിലവിലെ മൂല്യവുമായി പിശക് താരതമ്യം ചെയ്യുക.')
+ }
+ const pivot=['compare','optimize','drill'].includes(tab)?but('lab-tab-replay',labClock(s.cut)+' · '+tr('Change','മാറ്റുക'),'smallbtn','clock'):''
+ modal(tr('Analysis','വിശകലനം'),header+'<div class="labIntro"><p>'+intro[tab]+'</p>'+pivot+'</div>'+
+  '<section class="lab" id="labWorkspace"></section><div id="labStatus" role="status"></div><section class="lab" id="labOutput"></section>',footer)
+ if(tab==='replay')replayView()
+ else if(tab==='forecast')forecastForm()
+ else trialForm(tab)
+}
+function labJob(kind,params={}){
+ const cut=study.cut
+ return {kind,origin:runTimeline.origin,events:recording.filter(e=>e.t<=cut),cut,expected:runTimeline.frames[cut],...params}
+}
+function studyBusy(text){
+ $('labStatus').innerHTML='<div class="labProgress"><div><strong id="labProgressText">'+text+'</strong><progress id="labProgress"></progress></div>'+but('lab-cancel',tr('Cancel','റദ്ദാക്കുക'),'smallbtn')+'</div>'
+ $('labWorkspace').inert=true
+ $('labOutput').inert=true
+}
+function studyReady(){
+ $('labStatus').innerHTML=''
+ $('labWorkspace').inert=false
+ $('labOutput').inert=false
+ study.abort=null
+}
+function performStudy(job,done){
+ const s=study
+ if(s.abort)return
+ pauseStudy()
+ $('problem').textContent=''
+ studyBusy(tr('Preparing simulation…','ഒരുക്കുന്നു…'))
+ s.abort=launchAnalysis(job,p=>{
+  if(study!==s)return
+  if(p.row)s.partial.push(p.row)
+  const bar=$('labProgress')
+  bar.max=p.total;bar.value=p.count
+  $('labProgressText').textContent=translate(p.stage)+' · '+p.count+' / '+p.total
+ },result=>{
+  if(study!==s)return
+  studyReady()
+  done(result)
+ },msg=>{if(study===s){studyReady();issue(msg)}})
+}
+function continueStudy(plan,undo=false){
+ const s=study
+ const source=undo?previousTimeline:runTimeline
+ const cut=undo?source.frames.length-1:s.cut
+ const events=source.events.filter(e=>e.t<=cut)
+ performStudy({kind:'restore',origin:source.origin,events,cut,expected:source.frames[cut],plan},run=>{
+  if(plan)events.push({t:cut,type:'config',config:clone(run.cfg)})
+  previousTimeline=runTimeline
+  minuteObservers.delete(sim)
+  sim=restoreRun(run);cfg=clone(sim.cfg);recording=events
+  runTimeline={origin:source.origin,events,frames:source.frames.slice(0,cut+1)}
+  minuteObservers.set(sim,captureMinute)
+  captureMinute(sim)
+  focusTrace=null;frac=0;detail=false;flight=null;current=s.focus
+  wasRunning=false;closeModal();outlook.invalidate();invalidate();sideDraw();activeButtons()
+  setRun(!sim.ended)
+  showToast(tr('Restored ','പുനഃസ്ഥാപിച്ചു ')+labClock(cut))
+ })
+}
+function changeCaption(e){
+ if(e.type==='add')return '+'+fmt(e.n)+' · '+names(e.k)
+ if(e.type==='hold')return names(e.k)+' · '+(e.until?'Hold':'Release')
+ if(e.type==='incident')return incidentTypes[e.event.type]+' · '+incidentLabel(e.event)
+ return {end:'Incident ended',config:'Settings changed',weather:'Rain updated'}[e.type]
+}
+function replayView(){
+ const changes=recording.map(e=>but('lab-jump-'+e.t,labClock(e.t)+' · '+changeCaption(e),'smallbtn')).join('')
+ $('labWorkspace').innerHTML='<div class="labActions">'+
+  but('lab-tab-compare',tr('Compare from here','ഇവിടെ നിന്ന് താരതമ്യം'),'primary','chart')+
+  but('lab-continue',tr('Continue from here','ഇവിടെ നിന്ന് തുടരുക'),'','play')+
+  (previousTimeline?but('lab-undo',tr('Restore previous run','മുമ്പത്തെ റൺ തിരിച്ചെടുക്കുക')):'')+
+  but('lab-saveReplay',tr('Timeline CSV','സമയക്രമം CSV'),'smallbtn')+'</div>'
+ displayMaps([runTimeline.frames],study.cut)
+ if(!study.max)$('labWorkspace').insertAdjacentHTML('beforeend','<p class="small">'+tr('Advance the simulation to record more minutes for playback.','കൂടുതൽ സമയങ്ങൾ രേഖപ്പെടുത്താൻ സിമുലേഷൻ മുന്നോട്ട് കൊണ്ടുപോകുക.')+'</p>')
+ if(changes)$('labOutput').insertAdjacentHTML('beforeend','<details class="labChanges"><summary>'+tr('Recorded changes','രേഖപ്പെടുത്തിയ മാറ്റങ്ങൾ')+' ('+recording.length+')</summary><div class="labActions">'+changes+'</div></details>')
+}
+function labMapMarkup(i,name){
+ return '<article class="labMap"><div class="labMapHead"><b>'+name+'</b><span id="labTime'+i+'"></span></div>'+
+  '<canvas id="labCanvas'+i+'" aria-label="'+name+' · '+tr('Simulated queues','സിമുലേഷൻ ക്യൂ')+'"></canvas>'+
+  '<div id="labStats'+i+'"></div></article>'
+}
+function rankQueues(row,selected){
+ const places=ids.map(k=>{
+  const i=frameIndex[k]
+  return {k,waiting:row.values[i+1],stopped:row.values[i+3]}
+ }).filter(x=>x.waiting+x.stopped>0)
+ places.sort((a,b)=>b.waiting+b.stopped-a.waiting-a.stopped)
+ const top=places.slice(0,5),high=top[0]
+ if(!high)return '<p>'+tr('Nobody is waiting at this minute.','ഈ മിനിറ്റിൽ ആരും കാത്തിരിക്കുന്നില്ല.')+'</p>'
+ return top.map(({k,waiting,stopped})=>{
+  const percent=100*(waiting+stopped)/(high.waiting+high.stopped)
+  return '<button class="labRank" data-do="lab-inspect-'+k+'" aria-pressed="'+(selected===k)+'">'+
+   '<span>'+translate(names(k))+'</span><b>'+fmt(waiting+stopped)+'</b>'+
+   '<i style="width:'+percent+'%"></i></button>'
+ }).join('')
+}
+function displayMaps(maps,position,summary=''){
+ const s=study,dual=maps.length===2
+ s.maps=maps;s.max=Math.max(...maps.map(a=>a.length))-1
+ s.position=Math.min(s.max,position)
+ const rows=maps.map(a=>a.map(x=>x.queue))
+ const names=dual?['A · '+tr('Unchanged','മാറ്റമില്ല'),s.tab==='drill'?'B · '+tr('Exercise','പരിശീലനം'):'B · '+tr('Modified','മാറ്റിയത്')]:[tr('Recorded route','രേഖപ്പെടുത്തിയ വഴി')]
+ const currentFrame=maps[0][0]
+ const timeInput=dual?'':'<input id="labTimeInput" type="time" step="60" aria-label="Go to time in current simulated day">'
+ const days=1+Math.floor((sim.cfg.start+s.max)/1440)
+ const dayInput=!dual&&days>1?labPick('labDay','',Object.fromEntries(Array.from({length:days},(_,i)=>[i,'Day '+(i+1)])),0):''
+ const toolbar='<div class="labToolbar"><div class="labActions">'+
+  labPick('labFocus',tr('Inspect','പരിശോധിക്കുക'),labPlaces(),s.focus)+labPick('labZoom',tr('View','കാഴ്ച'),{all:'Full route',climb:'Ascent',place:tr('At stop','സ്ഥലത്ത്')},s.zoom)+'</div>'+studyLegend()+'</div>'
+ const controller='<div class="labController"><div class="labActions">'+
+  '<button id="labPlay" data-do="lab-play">'+ic('play',16)+tr('Play','തുടങ്ങുക')+'</button>'+
+  but('lab-prev','−1 min','smallbtn')+but('lab-next','+1 min','smallbtn')+
+  labPick('labRate','',{1:'1 min/s',5:'5 min/s',15:'15 min/s',30:'30 min/s'},5)+dayInput+timeInput+
+  (dual?'<span id="labDifference"></span>':'')+'<strong id="labTimeRead"></strong></div>'+
+  '<div class="labChartTop"><span>'+tr('Waiting across the route','ആകെ കാത്തിരിപ്പ്')+' · '+(dual?'<em>A</em> / <em>B</em> · ':'')+
+  tr('Peak ','പരമാവധി ')+fmt(Math.max(...rows.map(a=>Math.max(...a))))+'</span><span>'+labClock(currentFrame.t)+' — '+labClock(currentFrame.t+s.max)+'</span></div>'+
+  studyGraph(rows,'Waiting across the route',s.position)+
+  '<input id="labRange" type="range" aria-label="Playback minute" min="0" max="'+s.max+'" step="1" value="'+s.position+'"></div>'
+ const ranks=dual?'':'<div class="labRanks"><h3>'+tr('Longest queues','വലിയ ക്യൂകൾ')+'</h3><small>'+
+  tr('Waiting here and stopped on the way out.','ഇവിടെ കാത്തിരിക്കുന്നവരും യാത്രയിൽ തടഞ്ഞുനിർത്തിയവരും.')+'</small><div id="labRanks"></div></div>'
+ $('labOutput').innerHTML=toolbar+'<div class="'+(dual?'labPair':'labReplayGrid')+'"><div class="labMaps '+(dual?'labDual':'')+'">'+names.map((name,i)=>labMapMarkup(i,name)).join('')+'</div>'+ranks+
+  '<div class="labCaption">'+tr('Labels show people waiting. Select a map marker or use Inspect. Colours show occupancy against simulated holding limits.','ലേബലുകളിൽ കാത്തിരിക്കുന്നവരുടെ എണ്ണം. നിറം മാതൃകയിലെ സ്ഥലപരിധിയുമായി താരതമ്യം കാണിക്കുന്നു.')+'</div>'+
+  controller+'</div>'+summary
+ $('labRate').setAttribute('aria-label','Replay speed')
+ $('labRange').oninput=e=>seekStudy(+e.target.value)
+ $('labFocus').onchange=e=>{s.focus=e.target.value;paintStudyFrame()}
+ $('labZoom').onchange=e=>{s.zoom=e.target.value;paintStudyFrame()}
+ $('labRate').onchange=()=>{if(s.play){pauseStudy();playStudy()}}
+ if(!dual){
+  const jump=()=>{
+   const minutes=$('labTimeInput').valueAsNumber/60000
+   if(Number.isFinite(minutes))seekStudy(clamp(Math.round(minutes)+Number($('labDay')?.value||0)*1440-sim.cfg.start,0,s.max))
+  }
+  $('labTimeInput').onchange=jump
+  if(days>1){$('labDay').onchange=jump;$('labDay').setAttribute('aria-label','Simulation day')}
+ }
+ s.resize=new ResizeObserver(()=>{if(study===s&&s.maps)paintStudyFrame()})
+ s.resize.observe($('labCanvas0'))
+ paintStudyFrame()
+}
+function seekStudy(position){
+ pauseStudy()
+ study.position=clamp(position,0,study.max)
+ paintStudyFrame()
+}
+function playStudy(){
+ const s=study
+ if(s.play)return pauseStudy()
+ if(!s.max)return
+ if(s.position===s.max)s.position=0
+ $('labPlay').innerHTML=ic('pause',16)+tr('Pause','പോസ്')
+ paintStudyFrame()
+ s.play=setInterval(()=>{
+  s.position++
+  paintStudyFrame()
+  if(s.position>=s.max)pauseStudy()
+ },1000/Number($('labRate').value))
+}
+function paintStudyFrame(){
+ const s=study
+ if(!s?.maps)return
+ const index=s.position,dual=s.maps.length>1
+ if(!dual){
+  s.cut=index
+  $('labTimeInput').value=clockFmt(sim.cfg.start+index)
+  if($('labDay'))$('labDay').value=String(Math.floor((sim.cfg.start+index)/1440))
+  $('labWorkspace').querySelector('[data-do="lab-continue"]').disabled=index===sim.t
+  $('labRanks').innerHTML=rankQueues(s.maps[0][index],s.focus)
+ }else{
+  const [a,b]=s.maps.map(frames=>frames[Math.min(index,frames.length-1)].queue)
+  $('labDifference').textContent=tr('Waiting · B − A ','കാത്തിരിപ്പ് · B − A ')+labDelta(b-a)
+ }
+ $('labRange').value=index
+ $('labPlay').disabled=!s.max
+ $('labTimeRead').textContent=dual?'+'+index+' min':labClock(index)
+ $('labCursor').setAttribute('transform','translate('+800*index/Math.max(1,s.max)+' 0)')
+ for(const [i,frames] of s.maps.entries()){
+  const row=frames[Math.min(index,frames.length-1)]
+  const base=frameIndex[s.focus],here=row.values[base],waiting=row.values[base+1],cap=row.values[base+4]
+  $('labTime'+i).textContent=labClock(row.t)+(index>=frames.length?' · '+tr('Ended','അവസാനിച്ചു'):'')
+  studyRoute($('labCanvas'+i),row,s.focus,s.zoom)
+  $('labStats'+i).innerHTML=labMetrics([
+   [tr('Waiting','കാത്തിരിപ്പ്'),fmt(row.queue),tr('Whole route','എല്ലായിടത്തും')],
+   [names(s.focus),fmt(waiting),tr('Waiting here','ഇവിടെ കാത്തിരിപ്പ്')],
+   [tr('Occupancy','തിരക്ക്'),Math.round(100*here/cap)+'%',fmt(here)+' / '+fmt(cap)],
+   [row.sheltered?tr('In refuge','കേന്ദ്രത്തിൽ'):tr('Darshan done','ദർശനം പൂർത്തിയായി'),fmt(row.sheltered||row.seen),
+    tr('Departed ','മടങ്ങിയത് ')+fmt(row.done)]])
+ }
+}
+function exportStudy(replay=false){
+ const s=study
+ const cell=x=>'"'+String(x).replaceAll('"','""')+'"'
+ const lines=[]
+ const emit=row=>lines.push(row.map(cell).join(','))
+ if(replay||s.maps){
+  emit(['scenario','minute','clock_ist','waiting','in_transit','darshan_total','departed_total','sheltered','delay_since_start','stop','present','queue','in_transit_from_stop','stopped_from_stop','limit'])
+  const maps=replay?[runTimeline.frames]:s.maps
+  for(const [i,frames] of maps.entries()){
+   for(const f of frames){
+    for(const k of ids){
+     const start=frameIndex[k]
+     emit([replay?'Replay':i?'B':'A',f.t,labClock(f.t),f.queue,f.transit,f.seen,f.done,f.sheltered,
+      f.delay-frames[0].delay,names(k),...f.values.subarray(start,start+5)])
+    }
+   }
+  }
+ }else if(s.exportRows)s.exportRows.forEach(emit)
+ if(lines.length)saveFile('sabarimala-'+s.tab+'.csv',lines.join('\r\n')+'\r\n','text/csv')
+}
+function analysisAction(action){
+ if(!study)return
+ const s=study
+ if(action.startsWith('tab-')&&Object.hasOwn(labTabs,action.slice(4)))return showStudy(action.slice(4))
+ if(action.startsWith('jump-'))return seekStudy(+action.slice(5))
+ if(action.startsWith('inspect-')&&ids.includes(action.slice(8))){
+  pauseStudy()
+  s.focus=action.slice(8)
+  $('labFocus').value=s.focus
+  if(s.zoom==='climb')$('labZoom').value=s.zoom='place'
+  return paintStudyFrame()
+ }
+ if(action.startsWith('plan-')){
+  const plan=s.result[+action.slice(5)].plan
+  showStudy('compare')
+  s.override=plan
+  trialForm('compare');runStudyTrial()
+  return
+ }
+ if(action.startsWith('stressReplay-'))return previewStress(+action.slice(13))
+ switch(action){
+  case 'continue':return continueStudy(null)
+  case 'branch':return continueStudy(s.job.plan)
+  case 'undo':return continueStudy(null,true)
+  case 'prev':return seekStudy(s.position-1)
+  case 'next':return seekStudy(s.position+1)
+  case 'play':return playStudy()
+  case 'saveReplay':return exportStudy(true)
+  case 'export':return exportStudy()
+  case 'strategies':stopAnalysis();return strategyPanel()
+  case 'classic':stopAnalysis();return compare()
+  case 'cancel':
+   s.abort?.();studyReady()
+   if(s.tab==='stress'&&s.partial.length&&!s.result)stressResults(s.partial)
+   else issue(tr('Cancelled. The simulation is unchanged.','റദ്ദാക്കി. സിമുലേഷൻ മാറ്റിയിട്ടില്ല.'))
+ }
+}
+
+
+function shuttleOptions(){
+ return {1:'Every minute',2:'Every 2 minutes',3:'Every 3 minutes',5:'Every 5 minutes'}
+}
+function trialForm(tab){
+ const s=study,c=labConfigAt(s.cut)
+ const pool=Math.max(0,c.pool-teamCount(c))
+ const k=s.focus
+ const place=labPick('labTarget',tr('Gate','ഗേറ്റ്'),labPlaces(),k)
+ let fields='',action='',hint=''
+ if(tab==='compare'){
+  const plan=s.override||baselinePlan(c,k)
+  fields=labPick('labTarget',tr('Gate','ഗേറ്റ്'),labPlaces(),plan.k)+
+   labNumber('labLimit',tr('Release / min','മിനിറ്റിൽ വിടുന്നത്'),s.override?plan.rate:Math.round(plan.rate*.8),0,1000)+
+   labNumber('labOfficers',tr('Add officers','അധിക പോലീസ്'),plan.staff[plan.k]||0,0,pool)+
+   labNumber('labBuses',tr('Buses','ബസുകൾ'),plan.buses,0,1200)+labPick('labInterval',tr('Dispatch','പുറപ്പെടൽ'),shuttleOptions(),plan.interval)+labHorizon(s.minutes)
+  action=tr('Run comparison','താരതമ്യം ചെയ്യുക')
+  hint=tr('B starts with a 20% lower gate limit. Adjust the values before running.','ബി യിലെ ഗേറ്റ് പരിധി 20% കുറച്ചിരിക്കുന്നു. മാറ്റങ്ങൾ വരുത്താം.')
+ }else if(tab==='optimize'){
+  fields=place+labPick('labGoal',tr('Objective','ലക്ഷ്യം'),{delay:'Minimize total waiting',excess:'Minimize crowding above 85%',seen:'Maximize darshan completions'},'delay')+
+   labNumber('labBudget',tr('Reserve budget','അധിക പോലീസ്'),Math.min(pool,12),0,pool)+
+   labNumber('labExtra',tr('Extra bus budget','അധിക ബസുകൾ'),Math.min(20,1200-c.buses),0,1200-c.buses)+labHorizon(s.minutes)
+  action=tr('Find plans','പരീക്ഷിക്കുക')
+  hint=fmt(pool)+tr(' officers in reserve. The model adds officers only where they can improve service.',' ഉദ്യോഗസ്ഥർ കരുതൽ സംഘത്തിലുണ്ട്. സേവനം മെച്ചപ്പെടുന്ന സ്ഥലങ്ങളിൽ മാത്രമേ അധിക വിന്യാസം പരീക്ഷിക്കൂ.')
+ }else if(tab==='stress'){
+  fields=labPick('labCount',tr('Trials','പരീക്ഷണങ്ങൾ'),{20:'20',100:'100',200:'200',500:'500'},100)+labHorizon(60)+
+   labNumber('labVariation',tr('Arrivals ± %','വരവ് ± %'),25,0,100)+labNumber('labRain',tr('Max rain · mm/h','പരമാവധി മഴ'),24,0,150)+
+   labNumber('labChance',tr('Incident chance %','തടസ്സ സാധ്യത %'),40,0,100)+labNumber('labSeed',tr('Seed','സീഡ്'),sim.cfg.seed,1,99999)
+  action=tr('Run stress test','പരീക്ഷിക്കുക')
+  hint=tr('The trials replace the rain profile and exclude mid-run edits. They randomize a possible path block, gate closure, medical incident or breakdown. Cancel to keep completed trials.',
+   'ഓരോ പരീക്ഷണത്തിലും മഴയും തടസ്സങ്ങളും വ്യത്യസ്തമായിരിക്കും. ഇടയ്ക്ക് വരുത്തിയ മാറ്റങ്ങൾ ഉൾപ്പെടില്ല. റദ്ദാക്കിയാൽ പൂർത്തിയായ ഫലങ്ങൾ ലഭിക്കും.')
+ }else{
+  fields=labPick('labIncident',tr('Exercise','സാഹചര്യം'),{evacuate:'Evacuation to a refuge',medical:'Medical emergency',block:'Blocked walking path',closure:'Gate closure',breakdown:'Vehicle breakdown'},'evacuate')+
+   labPick('labTarget',tr('Location','സ്ഥലം'),labPlaces(),k)+
+   labNumber('labAfter',tr('Start in · min','തുടക്കം · മിനിറ്റ്'),5,0,1439)+labNumber('labDuration',tr('Active · min','ദൈർഘ്യം · മിനിറ്റ്'),30,1,1440)+
+   labNumber('labRateOut',tr('To refuge / min','കേന്ദ്രത്തിലേക്ക് / മിനിറ്റ്'),40,1,1000)+
+   labNumber('labRefuge',tr('Refuge spaces','കേന്ദ്രത്തിലെ പരിധി'),1000,1,100000)+labHorizon(s.minutes)
+  action=tr('Run exercise','പരിശീലനം നടത്തുക')
+ }
+ $('labWorkspace').innerHTML='<form id="labForm"><div class="labFields">'+fields+'</div><div class="labRun"><small id="labHint">'+hint+'</small>'+
+  '<button class="primary" type="submit">'+ic('play',17)+action+'</button></div></form>'
+ const form=$('labForm')
+ form.onsubmit=e=>{e.preventDefault();runStudyTrial()}
+ form.oninput=()=>{if(study.result)clearStudyOutput()}
+ if(tab==='compare'){
+  $('labTarget').onchange=()=>{
+   const id=$('labTarget').value
+   s.override=null
+   $('labLimit').value=Math.round(c.places[id].limit*.8)
+   $('labOfficers').value=0
+   compareHint(c,true)
+  }
+  compareHint(c,!s.override)
+ }else if(tab==='drill'){
+  $('labIncident').onchange=chooseDrill
+  chooseDrill()
+ }
+}
+function compareHint(c,initial){
+ const k=$('labTarget').value,def=c.places[k]
+ let text=tr('A · ','A · ')+def.limit+tr(' / min',' / മിനിറ്റ്')+' · '+def.police+tr(' assigned officers',' പോലീസ്')+' · '+c.buses+tr(' buses',' ബസുകൾ')+' · '+shuttleOptions()[c.busInterval||1]
+ const staff=study.override?.staff
+ const rest=staff?Object.keys(staff).filter(id=>id!==k).map(id=>names(id)+' +'+staff[id]):[]
+ if(rest.length)text+=tr(' · B also adds ',' · B അധികമായി ')+rest.join(', ')
+ if(initial)text+=tr(' · B defaults to 20% less at the gate.',' · B ഗേറ്റിൽ 20% കുറവ്.')
+ $('labHint').textContent=text
+}
+function chooseDrill(){
+ const type=$('labIncident').value
+ const places=type==='breakdown'?labPlaces(roadKeys):type==='block'?Object.fromEntries(pathKeys.map(k=>[k,pathName(k)])):labPlaces()
+ $('labTarget').innerHTML=selectHTML(places,study.focus)
+ for(const key of ['labRateOut','labRefuge']){
+  $(key).parentElement.hidden=type!=='evacuate'
+  $(key).disabled=type!=='evacuate'
+ }
+ $('labHint').textContent={
+  evacuate:tr('Normal exits pause. Ready pilgrims transfer to a hypothetical refuge until it fills. Arrivals and services continue. No real evacuation path is assumed.',
+   'സാധാരണ പുറപ്പെടൽ നിർത്തുന്നു. തയ്യാറായവർ സാങ്കൽപ്പിക കേന്ദ്രത്തിലേക്ക് മാറും. വരവും സേവനവും തുടരും.'),
+  medical:tr('Halves the gate release rate during the incident. No clinical outcomes are modelled.','ഗേറ്റിലെ നിരക്ക് പകുതിയാകും.'),
+  block:tr('Walkers queue at a barrier halfway along the selected path.','പാതയുടെ മധ്യത്തിൽ തടസ്സം ഉണ്ടാകും.'),
+  closure:tr('Stops departures from one gate for the selected period.','ഗേറ്റ് നിശ്ചിത സമയം അടയ്ക്കും.'),
+  breakdown:tr('Holds one vehicle and its passengers on the selected road.','ഒരു വാഹനവും അതിലെ യാത്രക്കാരും നിൽക്കും.')
+ }[type]
+}
+function clearStudyOutput(){
+ cancelStudyWork()
+ study.result=null;study.maps=null;study.exportRows=null;study.partial=[]
+ $('labOutput').innerHTML=''
+ $('problem').textContent=''
+}
+function labInteger(id){return Number($(id).value)}
+function runStudyTrial(){
+ if(study.abort||!$('labForm').reportValidity())return
+ clearStudyOutput()
+ const s=study,minutes=labInteger('labMinutes'),tab=s.tab
+ if(tab==='stress'){
+  const job={kind:'stress',config:sim.cfg,minutes,count:labInteger('labCount'),seed:labInteger('labSeed'),
+   rain:labInteger('labRain'),chance:labInteger('labChance'),variation:labInteger('labVariation')}
+  s.job=job
+  return performStudy(job,stressResults)
+ }
+ const k=$('labTarget').value
+ s.focus=pathStart(k);s.minutes=minutes
+ if(s.cut+minutes>10080)return issue(tr('This trial would exceed the seven-day horizon.','ഏഴു ദിവസത്തെ പരിധി കവിയും.'))
+ if(tab==='optimize'){
+  const job=labJob(tab,{minutes,k,objective:$('labGoal').value,budget:labInteger('labBudget'),extra:labInteger('labExtra')})
+  s.job=job
+  return performStudy(job,optimizationResults)
+ }
+ const changes={minutes}
+ if(tab==='drill'){
+  changes.drill={type:$('labIncident').value,where:k,after:labInteger('labAfter'),duration:labInteger('labDuration'),rate:labInteger('labRateOut'),capacity:labInteger('labRefuge')}
+  if(changes.drill.after>=minutes)return issue(tr('Start the incident before the trial ends.','പരീക്ഷണം തീരുന്നതിനുമുമ്പ് തുടങ്ങണം.'))
+ }else{
+  const staff={...s.override?.staff,[k]:labInteger('labOfficers')}
+  if(!staff[k])delete staff[k]
+  changes.plan={k,rate:labInteger('labLimit'),buses:labInteger('labBuses'),interval:labInteger('labInterval'),staff}
+ }
+ s.job=labJob(tab,changes)
+ performStudy(s.job,comparisonResults)
+}
+function labDelta(n){return (n>0?'+':'')+fmt(n)}
+function comparisonResults(result){
+ const s=study
+ s.result=result
+ const {left,right,statsA:a,statsB:b}=result
+ const metrics=[
+  [tr('Wait · person-minutes','കാത്തിരിപ്പ് · വ്യക്തി മിനിറ്റ്'),'delay'],
+  [tr('Peak waiting','പരമാവധി ക്യൂ'),'peakQueue'],
+  [tr('Peak stopped in transit','വഴിയിൽ നിൽക്കുന്നവർ'),'blocked'],
+  [tr('Above 85% · person-minutes','85% ന് മുകളിൽ'),'excess'],
+  [tr('Darshan completed','ദർശനം കഴിഞ്ഞവർ'),'seen'],
+  [tr('Departures','മടങ്ങിയവർ'),'done']
+ ]
+ if(s.job.drill?.type==='evacuate')metrics.push([tr('Transferred to refuge','കേന്ദ്രത്തിലെത്തിയവർ'),'sheltered'])
+ const table=tabular([tr('Over the trial','പരീക്ഷണം'),'A','B','B − A'],metrics.map(([title,key])=>[title,fmt(a[key]),fmt(b[key]),labDelta(b[key]-a[key])]))
+ const end=Math.max(left.length,right.length)-1
+ let notice=tr('Change in total waiting','ആകെ കാത്തിരിപ്പിലെ മാറ്റം')+' · '+labDelta(b.delay-a.delay)+tr(' person-minutes',' വ്യക്തി മിനിറ്റ്')
+ const e=s.job.drill
+ if(e?.type==='evacuate'){
+  const at=right[Math.min(right.length-1,e.after+e.duration)]
+  notice+=' · '+fmt(b.sheltered)+' / '+fmt(e.capacity)+tr(' refuge spaces used',' ഇടങ്ങൾ ഉപയോഗിച്ചു')+' · '+
+   fmt(at.values[frameIndex[e.where]])+tr(' still at the stop when the exercise ended',' പേർ സ്ഥലത്ത് ശേഷിക്കുന്നു')
+ }
+ if(e&&e.after+e.duration>s.job.minutes)notice+=tr(' · Exercise continues beyond the displayed window.',' · പരിശീലനം തുടരും.')
+ const summary='<div class="labSummary"><h3>'+notice+'</h3>'+table+
+  '<div class="labActions">'+but('lab-export',tr('Comparison CSV','താരതമ്യം CSV'),'smallbtn')+
+  (e?'':but('lab-branch',tr('Continue with B from ','B ഉപയോഗിച്ച് തുടരുക ')+labClock(s.cut),'primary'))+'</div></div>'
+ displayMaps([left,right],end,summary)
+}
+function planStaff(plan){
+ return Object.entries(plan.staff).map(([k,n])=>names(k)+' +'+n).join(', ')||'—'
+}
+function optimizationResults(results){
+ const s=study
+ s.result=results
+ const best=results[0],base=results.find(r=>r.index===0),k=s.job.k
+ const rows=results.map(({stats:v,plan:p,index},i)=>[
+  index===0?tr('Unchanged','മാറ്റമില്ല'):'#'+index,fmt(p.rate),p.buses+' / '+p.interval+' min',planStaff(p),
+  fmt(v.delay),fmt(v.excess),fmt(v.seen),but('lab-plan-'+i,tr('Compare','താരതമ്യം'),'smallbtn')])
+ const deltas=labMetrics([
+  [tr('Plans tested','പരീക്ഷിച്ചവ'),results.length,best.index?'#'+best.index:tr('Unchanged','മാറ്റമില്ല')],
+  [tr('Wait change','കാത്തിരിപ്പ് മാറ്റം'),labDelta(best.stats.delay-base.stats.delay),tr('person-minutes','വ്യക്തി മിനിറ്റ്')],
+  [tr('Above 85%','85% ന് മുകളിൽ'),labDelta(best.stats.excess-base.stats.excess),tr('person-minutes','വ്യക്തി മിനിറ്റ്')],
+  [tr('Darshan change','ദർശന മാറ്റം'),labDelta(best.stats.seen-base.stats.seen),tr('people','ആളുകൾ')]])
+ const head=[tr('Plan','പദ്ധതി'),names(k)+' / min',tr('Buses / interval','ബസുകൾ / ഇടവേള'),tr('Added officers','അധിക പോലീസ്'),tr('Wait','കാത്തിരിപ്പ്'),'>85%',tr('Darshan','ദർശനം'),'']
+ const noStaff=results.every(r=>!Object.keys(r.plan.staff).length)
+ $('labOutput').innerHTML='<div class="labSummary"><h3>'+tr('Best tested plan against current rules','നിലവിലെ രീതിയുമായുള്ള താരതമ്യം')+'</h3>'+deltas+
+  '<p class="small">'+tr('Waiting and occupancy above 85% of each holding limit are summed in person-minutes. The first row leads on the selected objective.',
+  'കാത്തിരിപ്പും പരിധിയുടെ 85 ശതമാനത്തിന് മുകളിലുള്ള തിരക്കും വ്യക്തി മിനിറ്റിലാണ്.')+(noStaff?' '+tr('No useful reserve assignments within this budget.','ഉപയോഗപ്രദമായ അധിക വിന്യാസം ലഭ്യമല്ല.'):'')+'</p>'+
+  tabular(head,rows)+but('lab-export',tr('Plans CSV','പദ്ധതികൾ CSV'),'smallbtn')+'</div>'
+ s.exportRows=[['plan','gate','rate','fleet','dispatch_minutes','extra_staff','wait_person_min','excess_person_min','darshan','departed','peak_queue'],
+ ...results.map(({index,plan:p,stats:v})=>[index,names(k),p.rate,p.buses,p.interval,planStaff(p),v.delay,v.excess,v.seen,v.done,v.peakQueue])]
+}
+function stressResults(rows){
+ if(!rows.length)return
+ const s=study
+ s.result=rows
+ const waits=rows.map(x=>x.peakQueue),worst=rows.reduce((a,b)=>b.peakQueue>a.peakQueue?b:a)
+ const max=Math.max(...waits),span=Math.max(1,Math.ceil((max-Math.min(...waits)+1)/10)),low=Math.min(...waits)
+ const bins=Array(10).fill(0)
+ for(const v of waits)bins[Math.floor((v-low)/span)]++
+ const peak=Math.max(...bins)
+ const columns=bins.map((n,i)=>'<div title="'+fmt(low+span*i)+'–'+fmt(low+span*(i+1)-1)+'"><b>'+n+'</b><i style="height:'+n*92/peak+'px"></i></div>').join('')
+ const metrics=labMetrics([
+  [tr('Trials completed','പൂർത്തിയായവ'),rows.length+' / '+s.job.count],
+  [tr('Median peak queue','മധ്യസ്ഥ ക്യൂ'),fmt(quantile(waits,.5))],
+  [tr('95th percentile','95 ശതമാനനില'),fmt(quantile(waits,.95))],
+  [tr('Worst peak','ഏറ്റവും ഉയർന്നത്'),fmt(max),'#'+worst.trial]])
+ const top=rows.slice().sort((a,b)=>b.peakQueue-a.peakQueue).slice(0,10)
+ $('labOutput').innerHTML='<div class="labSummary"><h3>'+tr('Peak waiting across trials','പരീക്ഷണങ്ങളിലെ ഉയർന്ന ക്യൂ')+'</h3>'+metrics+
+  '<div class="labHistogram">'+columns+'</div><div class="labChartTop"><span>'+fmt(low)+'</span>'+tr('People waiting · trial counts above bars','കാത്തിരിപ്പ് · പരീക്ഷണങ്ങൾ')+'<span>'+fmt(low+span*10-1)+'</span></div>'+
+  '<h3>'+tr('Largest queues','വലിയ ക്യൂകൾ')+'</h3>'+
+  tabular(['#',tr('Arrivals','വരവ്'),tr('Rain','മഴ'),tr('Disruption','തടസ്സം'),tr('Peak waiting','പരമാവധി ക്യൂ'),tr('Busiest by occupancy','ഉയർന്ന തിരക്ക്'),''],
+  top.map(x=>[x.trial,fmt(x.demand),x.rain+' mm/h',x.where?incidentTypes[x.type]+' · '+names(x.where):'—',fmt(x.peakQueue),x.peakStop?names(x.peakStop)+' · '+Math.round(x.peakLoad*100)+'%':'—',but('lab-stressReplay-'+(x.trial-1),tr('Review','കാണുക'),'smallbtn')]))+
+  but('lab-export',tr('All trials CSV','എല്ലാം CSV'),'smallbtn')+'<div id="labStressPreview"></div></div>'
+ const keys=Object.keys(rows[0])
+ s.exportRows=[keys,...rows.map(row=>keys.map(k=>row[k]))]
+}
+function previewStress(i){
+ const x=study.result[i]
+ const r=stressRun(study.job.config,x),events=[]
+ const extra=x.type!=='none'?r.incidents.at(-1):null
+ if(extra)events.push({type:'incident',t:0,event:extra})
+ const origin=clone(r.cfg)
+ performStudy({kind:'stressPreview',origin,events,cut:0,minutes:study.job.minutes},frames=>{
+  const data=frames.map(row=>row.queue)
+  $('labStressPreview').innerHTML='<h3>'+tr('Trial ','പരീക്ഷണം ')+x.trial+' · '+tr('Seed ','സീഡ് ')+x.seed+'</h3>'+
+   studyGraph([data],'Queue over time')+'<div class="labChartTop"><span>'+labClock(0,origin.start)+'</span><strong>'+tr('Peak ','പരമാവധി ')+fmt(x.peakQueue)+' · '+labClock(x.peakT,origin.start)+'</strong><span>'+labClock(frames.at(-1).t,origin.start)+'</span></div>'
+  $('labStressPreview').scrollIntoView({block:'nearest'})
+ })
+}
+
+
+// Read the dashboard's own five-column CSV. Do not render file contents.
+// Future stamps, duplicate minutes and unrecognised stops are never training rows.
+function readWaitCSV(text,now=Date.now()){
+ const lines=text.replace(/^\ufeff/,'').trim().split(/\r?\n/)
+ if(lines.shift()!=='checkpoint,report_time_ist,wait_minutes,level,flow')throw Error('Use a queue history CSV from All readings.')
+ const records=Object.fromEntries(routeKeys.map(k=>[k,new Map()]))
+ for(const line of lines){
+  if(!line.trim())continue
+  const [name,stamp,minutes,level,flow,...extra]=line.split(',')
+  const k=routeKeys.find(id=>liveStops[id]===name),date=Date.parse(stamp)
+  if(!k||extra.length||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+05:30$/.test(stamp)||
+     !Number.isFinite(date)||date>now||new Date(date+istOffset).toISOString().slice(0,19)!==stamp.slice(0,19)||
+     !/^\d{1,4}$/.test(minutes)||+minutes>1440||!liveLevels.includes(level)||!liveFlows.includes(flow))
+   throw Error('Invalid queue history row. Check the date, time and wait.')
+  records[k].set(Math.floor((date+istOffset)/minuteMs),Number(minutes))
+ }
+ return Object.fromEntries(routeKeys.map(k=>[k,[...records[k]].sort((a,b)=>a[0]-b[0])]))
+}
+function forecastForm(){
+ const s=study
+ $('labWorkspace').innerHTML='<form id="labForm"><div class="labFields">'+
+  labPick('labSource',tr('Learn from','ഉറവിടം'),{simulation:tr('Simulation history','സിമുലേഷൻ ചരിത്രം'),observed:tr('District queue reports','ജില്ലാ ക്യൂ റിപ്പോർട്ടുകൾ'),file:tr('Queue history CSV','ക്യൂ ചരിത്രം CSV')},'simulation')+
+  labPick('labTarget',tr('Stop','സ്ഥലം'),labPlaces(),s.focus)+
+  labPick('labHorizon',tr('Predict ahead','പ്രവചനം'),{15:'15 min',30:'30 min',60:'60 min'},15)+
+  '<label id="labUpload" hidden>'+tr('Queue history file','ക്യൂ ചരിത്ര ഫയൽ')+'<input type="file" id="labFile" accept=".csv,text/csv"></label></div>'+
+  '<div class="labRun"><small id="labHint"></small><button class="primary" type="submit">'+ic('chart')+tr('Train & predict','പരിശീലിച്ച് പ്രവചിക്കുക')+'</button></div></form>'
+ function change(){
+  const source=$('labSource').value
+  const model=source==='simulation'
+  $('labUpload').hidden=source!=='file'
+  $('labFile').required=source==='file'
+  $('labTarget').innerHTML=selectHTML(model?labPlaces():liveStops,model?s.focus:liveStops[s.focus]?s.focus:'temple')
+  $('labHint').textContent=model?labClock(s.cut)+' · '+tr('Predict occupancy from the selected replay minute. Short runs use four simulated reference days with published demand totals.','തിരഞ്ഞെടുത്ത സമയം മുതൽ തിരക്ക് പ്രവചിക്കുന്നു. ചരിത്രം കുറവാണെങ്കിൽ നാല് ദിവസത്തെ ആകെ കണക്കുകളോടെ മാതൃകകൾ ഉപയോഗിക്കും.'):
+   source==='file'?tr('Use the CSV downloaded from Live → All readings. The file stays in your browser.','ലൈവ് → വിവരങ്ങൾ എന്നതിൽ നിന്നുള്ള CSV ഉപയോഗിക്കുക.'):
+   tr('Request the last 24 hours of dated waits. Excludes estimates, missing reports and undated summaries.','അവസാന 24 മണിക്കൂറിലെ സമയമുള്ള റിപ്പോർട്ടുകൾ മാത്രം ഉപയോഗിക്കും.')
+ }
+ change()
+ $('labSource').onchange=change
+ $('labForm').oninput=()=>{if(s.result)clearStudyOutput()}
+ $('labForm').onsubmit=e=>{e.preventDefault();predictStudy()}
+}
+async function predictStudy(){
+ const s=study
+ if(s.abort||!$('labForm').reportValidity())return
+ clearStudyOutput()
+ const source=$('labSource').value,k=$('labTarget').value,horizon=labInteger('labHorizon')
+ let points
+ if(source==='simulation'){
+  points=runTimeline.frames.slice(0,s.cut+1).map(row=>[row.t,row.values[frameIndex[k]]])
+ }else{
+  const req=new AbortController()
+  const cancel=()=>req.abort()
+  s.abort=cancel
+  studyBusy(tr('Reading wait history…','ക്യൂ ചരിത്രം പരിശോധിക്കുന്നു…'))
+  const timeout=setTimeout(()=>req.abort(),localDistrict?45000:12000)
+  try{
+   if(source==='file'){
+    const file=$('labFile').files[0]
+    if(!file||file.size>3000000)throw Error('Choose a queue history file under 3 MB.')
+    points=readWaitCSV(await file.text())[k]
+   }else{
+    const history=readObservations(await districtJSON('history.json',req))
+    const byTime=new Map()
+    for(const [wait,time] of seriesFor(history,k)){
+     if(Date.parse(time)<=Date.now())byTime.set(Math.floor((Date.parse(time)+istOffset)/minuteMs),wait)
+    }
+    points=[...byTime].sort((a,b)=>a[0]-b[0])
+   }
+   if(study!==s||s.abort!==cancel)return
+   if(req.signal.aborted)throw Error('Timed out reading history.')
+   studyReady()
+  }catch(e){
+   if(study===s&&s.abort===cancel){
+    studyReady()
+    issue(source==='file'?e.message:tr('District history is unavailable. Try an exported CSV or Simulation history.','ജില്ലാ ചരിത്രം ലഭ്യമല്ല. CSV അല്ലെങ്കിൽ സിമുലേഷൻ ചരിത്രം ഉപയോഗിക്കുക.'))
+   }
+   return
+  }finally{clearTimeout(timeout)}
+ }
+ s.job={kind:'forecast',source:source==='simulation'?'simulation':'observed',k,points,horizon,
+  offset:source==='simulation'?sim.cfg.start:0,config:labConfigAt(s.cut),counts:dailyCounts.map(d=>d.count)}
+ performStudy(s.job,forecastResults)
+}
+function forecastResults(model){
+ const s=study,observed=model.basis==='observed',generated=model.basis==='reference'
+ s.result=model
+ const k=s.job.k
+ const date=t=>observed?new Date(t*minuteMs).toISOString().slice(0,16).replace('T',' ')+' IST':labClock(t)
+ const [time,value]=model.latest,end=time+model.horizon
+ const past=observed&&time*minuteMs-istOffset+reportExpiry*minuteMs<=Date.now()
+ const historic=past||observed&&end*minuteMs-istOffset<=Date.now()
+ const unit=observed?tr('min','മി.'):tr('people','ആളുകൾ')
+ const title=observed?reportName(k)+(k==='nil'?tr(' · spot booking',' · സ്പോട്ട് ബുക്കിങ്'):''):names(k)
+ const rows=labMetrics([
+  [tr('Last value','അവസാന മൂല്യം'),fmt(value)+' '+unit,date(time)],
+  [tr('Model estimate','മാതൃകയുടെ പ്രവചനം'),fmt(model.estimate)+' '+unit,date(end)],
+  [tr('Model error','മാതൃകാ പിശക്'),num(model.mae)+' '+unit, tr('Mean absolute error','ശരാശരി പിശക്')],
+  [tr('Unchanged forecast error','മാറ്റമില്ലാത്ത പ്രവചന പിശക്'),num(model.baseline)+' '+unit,tr('Mean absolute error','ശരാശരി പിശക്')]])
+ const valid=model.mae<model.baseline
+ let why=valid?tr('The model had lower error than repeating the last value.','മാതൃകയുടെ പിശക് കുറവായിരുന്നു.'):
+  tr('The model did not beat the unchanged forecast. Treat its estimate with caution.','നിലവിലെ മൂല്യം തുടരുന്നതിനെക്കാൾ മെച്ചമില്ല.')
+ if(historic)why=tr('Historical estimate only. The last observation or prediction window has expired.','ചരിത്ര കണക്ക് മാത്രം. പുതിയ വിവരമല്ല.')+' '+why
+ const explain=generated?tr('Short run. Training used three simulated demand days and testing used a separate fourth day. Only the daily totals came from government bulletins.','ചെറിയ റൺ. മൂന്ന് മാതൃകാ ദിവസങ്ങളിൽ പരിശീലിപ്പിച്ച് നാലാമത്തെ ദിവസം പരിശോധിച്ചു. ആകെ വരവ് മാത്രം സർക്കാർ കണക്കാണ്.'):
+  observed?tr('Only timestamped district reports were used. Each target uses the closest reading within five minutes of the requested lead.','സമയമുള്ള ജില്ലാ റിപ്പോർട്ടുകൾ മാത്രം ഉപയോഗിച്ചു.'):
+  tr('Uses this run’s simulated stop occupancy. No measured crowd counts are included.','ഈ സിമുലേഷനിലെ ആളുകളുടെ എണ്ണം മാത്രം ഉപയോഗിച്ചു.')
+ const series=model.points.map(p=>p[1])
+ $('labOutput').innerHTML='<div class="labSummary"><h3>'+title+' · '+(observed?tr('Reported wait','കാത്തിരിപ്പ്'):tr('Simulated occupancy','സിമുലേഷനിലെ തിരക്ക്'))+'</h3>'+rows+
+  note(why,valid&&!historic?'':'caution')+
+  (series.length>1?'<div class="labChartTop"><span>'+date(model.points[0][0])+'</span><span>'+tr('Recent samples','സമീപകാല കണക്കുകൾ')+' · '+series.length+'</span><span>'+date(time)+'</span></div>'+studyGraph([series],'Recent samples in observation order'):'')+
+  '<p>'+explain+'</p><p class="small">'+tr('Nearest-neighbour regression uses the current value, recent changes and time of day. Training pairs','സമീപ മൂല്യങ്ങൾ, മാറ്റം, സമയം ഉപയോഗിച്ച് പരിശീലിപ്പിക്കുന്നു. പരിശീലന ജോഡികൾ')+' · '+fmt(model.training)+
+  ' · '+tr('Test pairs','പരിശോധന ജോഡികൾ')+' · '+fmt(model.validation)+' · '+tr('90th percentile absolute error','90 ശതമാനനിലയിലെ പിശക്')+' · '+num(model.error)+' '+unit+'. '+
+  tr('The final estimate refits on all available pairs. For simulation experiments only.','ലഭ്യമായ എല്ലാ ജോഡികളും ഉപയോഗിച്ചാണ് അവസാനം പരിശീലിപ്പിച്ചത്. പരീക്ഷണത്തിന് മാത്രം.')+'</p>'+
+  but('lab-export',tr('Forecast CSV','പ്രവചനം CSV'),'smallbtn')+'</div>'
+ s.exportRows=[['stop','source','last_time','last_value','forecast_time','estimate','unit','mean_absolute_error','unchanged_error','p90_error','training_pairs','test_pairs'],
+  [title,model.basis,date(time),value,date(end),num(model.estimate),unit,num(model.mae),num(model.baseline),num(model.error),model.training,model.validation]]
+}
+
+
 function handle(a){
  if(!a)return
+ if(a==='analysis')return openAnalysis()
+ if(a.startsWith('lab-'))return analysisAction(a.slice(4))
  if(a==='showLive'||a==='showModel')return useDistrict(a==='showLive')
  if(a==='queueCSV')return exportReports()
  if(live.active&&a==='play')return
  if(a.startsWith('rainRate-')){$('rainInput').value=a.slice(9);return previewManualRain()}
  if(/^tripResult-[0-3]$/.test(a))return journeyResults(comparedTrips[+a.slice(-1)],true)
- if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));refresh();return incidentPanel()}
+ if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));recording.push({type:'end',t:sim.t,id:+a.slice(9)});refresh();return incidentPanel()}
  if(a.startsWith('walkway-'))return focusWalk(a.slice(8))
  if(a.startsWith('hold-'))return toggleHold(a.slice(5))
  if(a.startsWith('hours-')){
@@ -7070,6 +8414,7 @@ $('scenario').onchange=e=>{
  if(mode==='blockage'){advance(15);focusWalk('mar');showToast('Path blocked for another 20 min · select a walker or open Path queues')}
  if(mode==='midday')showToast('Temple gate closes at 13:00 IST · advance 15 min to see the hold')
 }
+startTimeline()
 startLanguage()
 mountainControls()
 activeButtons();sideDraw();resize();draw()

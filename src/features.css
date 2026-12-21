@@ -90,7 +90,7 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
  .pilgrimLaunch{padding:4px 10px 7px}
  #extras button{font-size:12px;gap:4px;padding:6px 2px}
  .actions>:not(#language){font-size:12px}
- .actions>:is(.sourceLink,[data-do=compare],[data-do=sources]){display:none}
+ .actions>:is(.sourceLink,[data-do=analysis],[data-do=sources]){display:none}
  #mobileLinks{display:flex;gap:6px;justify-content:center;margin:9px 0 1px}
  #mobileLinks>*{min-height:40px;white-space:normal;font-size:13px;padding:6px 9px;text-align:center}
  #mobileLinks .sourceLink span span{display:none}
@@ -258,7 +258,7 @@ html:lang(ml) .tripRow,html:lang(ml) .tripMilestones{overflow-wrap:anywhere}
 #districtInfo:not([hidden]){display:flex;align-items:center;gap:16px;background:#f4f9f6;border-bottom:1px solid var(--line);padding:10px 16px}
 .localClock{display:grid;flex:none;color:#425d55;font-size:12px;padding-right:15px;border-right:1px solid #ceddd6}
 #istTime{font-size:16px;color:#0b5144;font-variant-numeric:tabular-nums;white-space:nowrap}
-.districtMode :is(#meters,#alerts,#progress,.bottom,#tracked,#extras,[data-do=compare]),
+.districtMode :is(#meters,#alerts,#progress,.bottom,#tracked,#extras,[data-do=analysis]),
 .districtMode .pad>:not(#mobileLinks){display:none!important}
 .districtMode .pad{display:none}
 .districtMode .brand small{font-size:11px}

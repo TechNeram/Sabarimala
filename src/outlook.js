@@ -1,7 +1,9 @@
 // Advance a separate simulation. structuredClone preserves the shared people,
 // vehicles, event destinations and trip references. Restore class methods only.
 function copyRun(live){
- const copy=structuredClone(live)
+ return restoreRun(structuredClone(live))
+}
+function restoreRun(copy){
  Object.setPrototypeOf(copy,Simulation.prototype)
  function restore(q){Object.setPrototypeOf(q,Queue.prototype)}
  restore(copy.spotQ);restore(copy.bookQ)

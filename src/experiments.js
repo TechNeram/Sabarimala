@@ -118,6 +118,7 @@ function scheduleEvent(){
  if(!duration.reportValidity()||!after.reportValidity())return
  if(sim.t+(+after.value)>=10080)return issue('Start the event before the seven-day horizon.')
  const e=sim.addIncident($('eventType').value,$('eventWhere').value,+duration.value,+after.value)
+ recording.push({t:sim.t,type:'incident',event:clone(e)})
  refresh();closeModal()
  if(e.type==='block')focusWalk(e.where)
  else if(e.where!=='all')selectPlace(pathStart(e.where))

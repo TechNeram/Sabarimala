@@ -69,6 +69,7 @@ function toggleHold(k){
  const s=sim.places[k]
  const holding=s.holdUntil>sim.t
  s.holdUntil=holding?0:sim.t+15
+ recording.push({t:sim.t,type:'hold',k,until:s.holdUntil})
  outlook.invalidate();refresh()
  showToast(names(k)+(holding?' · manual hold ended':' · releases paused for 15 simulated minutes'))
 }

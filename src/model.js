@@ -284,9 +284,12 @@ function newState(k,item){
    zones:['Departure queue','Service areas','Booking queue'].map(title=>({title})),peakZone:0,worst:null,backlog:null,
    stops:desks,order:Object.keys(desks),ready:new Queue(),peakDensity:0,link:[],sent:0,blocked:'',last:0}
 }
+// Only the run on screen has a timeline. Worker trials and forecast copies
+// do not retain per-minute records or copy callbacks into the worker.
+const minuteObservers=new WeakMap()
 class Simulation{
  constructor(config){
-  this.cfg=clone(config);this.t=0;this.generated=0;this.total=0;this.done=0;this.seen=0;this.inFlight=0
+  this.cfg=clone(config);this.t=0;this.generated=0;this.sheltered=0;this.total=0;this.done=0;this.seen=0;this.inFlight=0
   this.sumMinutes=0;this.waitTotal=0;this.peakQ=0;this.peakPark=0;this.peakActive=0;this.parked=0;this.external=0
   this.peakPlace='';this.maxLocal=0;this.schedule=waveWeights(this.cfg);this.events=[];this.places={};this.history=[]
   this.spot=0;this.reserved=0;this.spotQ=new Queue();this.bookQ=new Queue();this.spotsWaiting=0
@@ -307,7 +310,7 @@ class Simulation{
  }
  get minute(){return (this.cfg.start+this.t)%1440}
  get day(){return Math.floor((this.cfg.start+this.t)/1440)+1}
- get active(){return this.total-this.done}
+ get active(){return this.total-this.done-this.sheltered}
  get complete(){return this.active===0&&this.generated===this.cfg.demand}
  get ended(){return this.complete||this.t>=10080}
  write(p,msg){if(p.log)p.log.push([this.t,msg])}
@@ -573,7 +576,10 @@ class Simulation{
   if(bus){
     const direction=Number(k==='back'),rt=c.places.nil.minutes+c.places.check.minutes+c.places.back.minutes+c.layover
     this.passengerBus[direction]+=Math.max(0,c.buses-this.fleetLoss)/Math.max(1,rt)
-    const buses=Math.floor(this.passengerBus[direction]+1e-9)
+    // With grouped dispatch, unused vehicle shares accumulate until
+    // the next scheduled minute. The boarding limit still applies.
+    const interval=c.busInterval||1
+    const buses=this.minute%interval===0?Math.floor(this.passengerBus[direction]+1e-9):0
     this.passengerBus[direction]-=buses
     limit=Math.min(limit,c.seats*buses)
     if(!limit&&!st.blocked)st.blocked='Waiting for a bus'
@@ -637,6 +643,7 @@ class Simulation{
   for(const k of ids)this.dispatch(this.places[k])
   this.t++;this.finishPaths();this.record()
   this.delayMinutes+=this.waiting+this.pathWait+this.vehicleWait
+  minuteObservers.get(this)?.(this)
   return true
  }
  run(n){for(let j=0;j<n;j++)if(!this.step())break}
@@ -652,7 +659,7 @@ class Simulation{
    if(q>worst){worst=q;waitingAt=k}
    if(q>this.maxLocal){this.peakPlace=k;this.maxLocal=q}
   }
-  if(at+transit+this.done!==this.total||transit!==this.inFlight||this.parked<0)throw Error('Unbalanced pilgrim ledger')
+  if(at+transit!==this.active||transit!==this.inFlight||this.parked<0)throw Error('Unbalanced pilgrim ledger')
   this.peakOnPath=Math.max(this.peakOnPath,this.pathWait)
   if(this.localPeak>this.peakLocalDensity){
    this.peakLocalDensity=this.localPeak;this.peakLocalName=names(this.localWhere)+' · '+this.localDetail
