@@ -10,7 +10,7 @@ const selectHTML=(opts,v)=>Object.entries(opts).map(([k,t])=>'<option value="'+k
 const grid=body=>'<div class="grid">'+body+'</div>'
 const note=(msg,extra='')=>'<div class="inset '+extra+'">'+msg+'</div>'
 const tabular=(head,rows)=>'<div style="overflow:auto"><table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
-let cfg=preset(),sim=new Simulation(cfg),current='nil',running=false,frac=0,baseTime=0
+let cfg=preset('surge'),sim=new Simulation(cfg),current='nil',running=false,frac=0,baseTime=0
 let detail=false,heat=false,guards=false,boxes=[],tipTimer,bufferDirty=true
 let canvas=$('scene'),dialog=$('dialog'),focusTrace=null,draft={},lastReport=0,recording=[]
 const grouped={road:'Road & shuttle',ghat:'Uphill trail',hall:'Temple precinct',chan:'Return route',erum:'Erumeli forest trail',sath:'Sathram forest trail'}
