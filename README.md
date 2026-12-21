@@ -2,6 +2,16 @@
 
 A standalone browser-based research prototype. No build, account, database, map key or internet connection is needed to run the included HTML. The external references open only when selected.
 
+## Simulate my pilgrimage
+
+Open **Simulate my pilgrimage** above the scenario selector. Pick an inbound stop, arrival time in IST, age and walking speed, then choose **Run my journey**. A time earlier than the simulator clock means the next day. At 100% speed, the walker uses the configured pace for their age band. The speed control replaces the random variation applied to other pilgrims. Weather, walking conditions, rest and crowding still affect progress.
+
+The trial copies the current run, including existing queues, holds, active incidents and future arrivals. One pilgrim with admission already arranged joins the selected stop, waits for space if needed and requests darshan. The journey excludes earlier travel, booking and parking. The original clock and population stay unchanged while the dialog is open. No form data is sent to a server.
+
+Results separate arrival at Sannidhanam from the start of darshan service. The return durations to Pamba and Nilakkal start at the end of that service. Expand a stop for each queue wait, time in service, any overlapping scheduled closure and the outgoing walk or ride. Peak load compares observed occupancy to the stop's configured capacity. Path occupancy is sampled in the walker's own section. Delays while stationary on paths or in vehicles are separate from queue waits.
+
+The arrival wave runs once for 24 hours from the scenario start. The model stops at seven simulated days. A closed route or missing service can produce a partial journey with no time for later stops. Results are illustrative and have no live data or independent validation.
+
 ## Try the queue model
 
 Open **dist/index.html**. Choose **Blocked trail · Marakkoottam**. The clock jumps to minute 15 of a 35-minute obstruction. The default run has 268 stationary walkers and roughly 92 m of queue at this point. These values are simulation outputs. Use **+15 min** twice to watch the queue grow and then start to clear. **Incidents** lets you end the event early or start a new one.
@@ -68,15 +78,23 @@ python3 pack.py
 node tests/simulation.cjs
 node tests/route.cjs
 node tests/flow.cjs
+node tests/journey.cjs
 ```
 
 The tests exercise population balance, all 30 starting locations, a complete 5,000-person trip, admission schedules, police assistance, mixed speeds, parking, facility queues, route choice, full stops, no buses, quota rollover and high demand. Route checks cover the camera, each stop and path, entry windows, phased release, legacy settings, alerts and forecast agreement with an independent simulation. Flow checks verify ID uniqueness, line spacing, full queues and recovery on each path, breakdowns on each road, incident expiry, area counts, forecast agreement and isolated strategy trials. A test pass checks program behaviour only. It does not establish predictive accuracy.
 
-## GitHub Pages later
+## Updating GitHub Pages
 
-Keep this project private until you intend to make it public. To publish the standalone version, upload the bundled index.html to the root of a GitHub repository. If rebuilding, use the contents of dist. In repository Settings, choose Pages, then Deploy from a branch, main, and the root folder. Save and check the resulting Pages URL. Source files and tests need not be public. See [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+The [public simulator](https://techneram.github.io/Sabarimala/) serves the root of the `gh-pages` branch. After running `python3 pack.py`, testing the build and committing the source and `dist/index.html` on `main`, push the changes and publish the contents of `dist`.
+
+```sh
+git push origin main
+git subtree push --prefix dist origin gh-pages
+```
 
 ## Model records
+
+Version 0.4, 20 December 2026. Added personal journeys with individual age and walking pace, timed queues, local crowding and separate arrival, darshan and return estimates. The simulation disclaimer remains visible on small screens.
 
 Version 0.3, 20 December 2026. Added individual movement across the route, finite queues, density by section, timed incidents, strategy trials and calibration checks. Earlier saved settings use the new default path dimensions.
 

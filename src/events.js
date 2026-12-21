@@ -16,6 +16,9 @@ function handle(a){
  if(a in fields)return edit(a)
  if(/^add[0-9]+$/.test(a))return advance(Number(a.slice(3)))
  switch(a){
+  case 'journey':return journeyForm()
+  case 'reviseJourney':return journeyForm(true)
+  case 'expandJourney':return toggleJourneyDetails()
   case 'incidents':return incidentPanel()
   case 'scheduleEvent':return scheduleEvent()
   case 'segments':return segmentPanel()
@@ -221,6 +224,7 @@ document.addEventListener('keydown',e=>{
 })
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeModal()})
 $('logo').innerHTML=ic('temple',31);$('x').innerHTML=ic('cross',22)
+$('journeyOpen').innerHTML=ic('walk',21)+'Simulate my pilgrimage'+ic('arrow',18)
 $('quick').innerHTML=but('ages','Age & pace','','walk')+but('police','Police','','shield')+but('facilities','Facilities','','meal')+but('transport','Transport','','bus')+but('inject','Add people','','plus')+but('trace','Follow','','route')+but('timing','Timings','','clock')+but('alerts','Forecast','','chart')+
  '<button data-do="incidents">'+ic('warning')+'<span id="incidentBadge">Incidents</span></button>'+but('segments','Path queues','','layers')
 $('reset').innerHTML=ic('refresh')

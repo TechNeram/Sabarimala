@@ -24,7 +24,7 @@ header{height:68px;padding:0 20px;border-bottom:1px solid var(--line);justify-co
 @media(max-width:590px){.sourceLink{font-size:12px;padding:5px;text-transform:capitalize}.sourceLink span span{display:none}}
 nav{background:#edf2ef;gap:1px;padding:4px;border-radius:11px}nav button{background:transparent;border:0;color:#435b53;padding:8px 13px}
 nav button.sel,.tabs .sel{background:white;box-shadow:0 1px 5px #1e3a2924;color:var(--g)}.sel:not(nav button):not(.tabs button){background:#e4f2ec;color:var(--g);border-color:#7cafa0}
-main{display:grid;grid-template-columns:322px minmax(0,1fr);height:calc(100dvh - 68px);min-height:636px}
+main{display:grid;grid-template-columns:322px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - 68px);min-height:636px}
 aside{background:white;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .pad{padding:15px 16px 12px;border-bottom:1px solid var(--line)}
 #scenario{width:100%;font-weight:600;font-size:16px;margin-bottom:10px}
@@ -38,7 +38,7 @@ aside{background:white;border-right:1px solid var(--line);display:flex;flex-dire
 .place{border:0;padding:8px 14px;gap:9px;display:flex;width:100%;border-radius:0;justify-content:flex-start;font-size:14px;font-weight:500}
 .place strong{margin-left:auto;font-variant-numeric:tabular-nums}.place i,.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;flex-shrink:0}
 #placeFocus{padding:15px 16px}.row{justify-content:space-between}.smallbtn{font-size:14px;padding:6px 9px}
-#desk{display:flex;flex-direction:column;min-width:0;min-height:0}
+#desk{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-width:0;min-height:0}
 .stats{background:white;gap:0;justify-content:space-around;padding:13px 0;border-bottom:1px solid var(--line)}
 .stat{flex:1;padding:0 13px;border-left:1px solid var(--line);display:flex;flex-direction:column}.stat:first-child{border-left:none}
 .stat b{font-size:clamp(17px,1.6vw,26px);letter-spacing:-.65px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--sub)}
@@ -152,6 +152,94 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 .segmentTable td:nth-child(2){min-width:105px}
 .eventTag{display:inline-flex;align-items:center;color:#99341a;background:#fff0e7;padding:2px 7px;border-radius:5px;font-weight:600}
 @media(max-width:590px){.dhead h2{font-size:18px}.dfoot{align-items:flex-start;flex-direction:column;gap:4px}.dfoot button{font-size:13px;padding:7px 8px}.segmentTable td:nth-child(2){min-width:72px}.segmentTable button{max-width:120px}.segmentTable td{white-space:nowrap}#quick button{font-size:13px}}
+.pilgrimLaunch{background:white;border-right:1px solid var(--line);padding:12px 15px 0}
+#journeyOpen{width:100%;gap:10px;background:#0b5144;color:white;border:0;padding:11px 14px;font-size:15px}
+#journeyOpen:hover{background:#083f35}
+#journeyOpen svg:first-child{color:#ffdc82}
+#journeyOpen svg:last-child{margin-left:auto}
+.pilgrimLaunch+aside .pad{padding-top:9px}
+.trip{font-variant-numeric:tabular-nums}
+.tripIntro,.tripLine,.tripPace,.tripLegend,.tripStatus{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tripIntro{justify-content:space-between;color:var(--sub);font-size:14px;margin-bottom:15px}
+.tripIntro strong{color:var(--g)}
+.tripFields{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:18px 0}
+.tripFields label{min-width:0;font-weight:600;gap:6px}
+.tripFields select,.tripFields input{width:100%;height:45px;font-size:16px;padding-left:12px}
+.tripFields small{font-weight:400}
+.tripFields input[type=range]{padding:0;margin:0;height:24px;accent-color:var(--g);cursor:pointer}
+.tripPace{justify-content:space-between}
+.tripPace output{font-weight:700;color:var(--g)}
+.tripPace small{font-size:12px}
+.tripCard{padding:17px 20px;border-radius:13px;background:#eff6f2;color:#174f42}
+.tripLine{flex-wrap:nowrap;justify-content:space-between;text-align:center;font-weight:600;font-size:14px}
+.tripLine span{flex:1;min-width:0;overflow-wrap:anywhere}
+.tripLine svg{display:block;margin:0 auto 5px}
+.tripLine i{flex:.5;height:1px;background:#90b6a8;position:relative}
+.tripLine i:after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-right:1px solid #689684;border-top:1px solid #689684;transform:rotate(45deg)}
+.tripNotice{font-size:13px;color:#655029;background:#fff7e7;padding:10px 12px;border-radius:8px;margin:13px 0 0}
+.tripStatus{font-size:14px;margin:10px 0;color:var(--sub)}
+.tripStatus svg{flex:none}
+.tripTotals{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tripTotals b{font-size:24px;letter-spacing:-.6px}
+.tripBar,.tripMeter{height:8px;display:flex;overflow:hidden;border-radius:8px;background:#dce9e2}
+.tripBar{margin:12px 0 9px;gap:2px;height:10px}
+.tripBar i,.tripLegend i{background:var(--tone)}
+.tripLegend{font-size:13px;justify-content:space-between;gap:5px 14px}
+.tripLegend i{display:inline-block;border-radius:50%;width:8px;height:8px;margin-right:5px}
+.tripMilestones{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:8px}
+.tripMilestones div{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;font-size:13px}
+.tripMilestones b{font-size:21px;color:#104d40;margin:3px 0;line-height:1.25}
+.tripMilestones small{font-size:12px}
+.tripRoute{margin-top:20px}
+.tripRoute h3{margin:0}
+.tripRow{display:grid;grid-template-columns:76px minmax(0,1fr) 105px 106px 16px;align-items:center;gap:10px;padding:11px 7px;font-size:14px}
+.tripRow span:nth-child(3),.tripRow span:nth-child(4){text-align:right}
+.tripHead{font-size:12px;font-weight:600;color:var(--sub);border-bottom:1px solid var(--line)}
+.trip details{margin-bottom:0;border-bottom:1px solid var(--line)}
+.trip summary{color:inherit;list-style:none}
+.trip summary::-webkit-details-marker{display:none}
+.trip summary:hover,.trip details[open] summary{background:#f2f7f4}
+.trip summary:after{content:"+";color:var(--g);font-size:19px;text-align:center}
+.trip details[open] summary:after{content:"−"}
+.tripTime,.tripWait{font-weight:500}
+.tripTime small{display:block;font-size:11px}
+.tripMeter{height:5px;margin-top:3px;background:#e6ece9}
+.tripMeter i{background:currentColor}
+.tripBreakdown{padding:4px 12px 10px;background:#f7faf8;font-size:13px}
+.tripBreakdown p{margin:6px 0}
+.tripBreakdown td,.tripBreakdown th{font-size:13px;padding:6px 5px}
+.tripBreakdown table{margin:0 0 8px}
+.tripBreakdown td:first-child{width:38%}
+.tripBusy{padding:25px 10px;text-align:center}
+.tripBusy progress{width:100%;accent-color:var(--g);margin:10px 0}
+@media(max-width:920px){
+ .pilgrimLaunch{order:1;border:0;padding:8px 12px}
+ #journeyOpen{padding:9px 12px;justify-content:center}
+ #journeyOpen svg:last-child{margin-left:0}
+}
+@media(max-width:650px){
+ .tripFields{gap:13px 10px}
+ .tripCard{padding:13px}
+ .tripMilestones{grid-template-columns:1fr 1fr}
+ .tripMilestones div{padding:9px}
+ .tripRow{gap:6px;grid-template-columns:46px minmax(0,1fr) 66px 57px 12px;padding:10px 2px;font-size:13px}
+ .tripHead{font-size:11px}
+ .tripRow span{overflow-wrap:anywhere}
+ .tripBreakdown{padding:4px 6px 8px}
+ .tripBreakdown td,.tripBreakdown th{font-size:12px;padding:6px 2px}
+ .tripIntro,.tripLine{font-size:13px}
+ .tripLine i{flex:.18}
+ .tripLegend{font-size:12px}
+}
+@media(max-width:590px){
+ .brand small{display:block;font-size:10px;margin:0}
+ .tripFields{grid-template-columns:minmax(0,1fr)}
+ .tripFields label{gap:3px}
+ .tripFields input,.tripFields select{height:40px}
+ .tripPace{font-size:13px}
+ .tripTotals{font-size:13px}
+ .tripTotals b{font-size:21px}
+}
 </style>
 <header>
 <div class="brand"><div class="logo" id="logo"></div><div><h1>Sabarimala</h1><small>Simulation · No live data</small></div></div>
@@ -166,10 +254,11 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 </div>
 </header>
 <main>
+<div class="pilgrimLaunch"><button id="journeyOpen" data-do="journey" aria-haspopup="dialog">Simulate my pilgrimage</button></div>
 <aside>
 <div class="pad">
 <select id="scenario" aria-label="Simulation preset" autocomplete="off"></select>
-<div class="buttons"><button class="primary" data-do="crowds">Set starting crowds</button><button data-do="setup">Settings</button></div>
+<div class="buttons"><button data-do="crowds">Set starting crowds</button><button data-do="setup">Settings</button></div>
 <div id="quick"></div>
 </div>
 <button id="alerts" data-do="alerts"><span class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 19 11 4Q12 2.5 13 4L22 19Q23 21 21 21H3Q1 21 2 19ZM12 9V13M12 17v.1"/></svg>Crowd alerts <span id="alertCount"></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></span><span id="alertLead"></span></button>
@@ -201,9 +290,12 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 </div>
 </section>
 </main>
-<dialog id="dialog"><div class="dhead"><h2 id="dt"></h2><button data-do="close" aria-label="Close dialog" id="x"></button></div><div id="content"></div><div class="dfoot"><span id="problem" role="alert"></span><div id="accept" class="wrap"></div></div></dialog>
+<dialog id="dialog" aria-labelledby="dt"><div class="dhead"><h2 id="dt"></h2><button data-do="close" aria-label="Close dialog" id="x"></button></div><div id="content"></div><div class="dfoot"><span id="problem" role="alert"></span><div id="accept" class="wrap"></div></div></dialog>
 <template id="references">
 <div class="inset caution">This is a scenario simulator with an illustrative reconstruction of the pilgrimage. It has no live feed or independent field validation. Never use its outputs to direct real crowds, deploy staff or plan safe capacity.</div>
+<h2>Simulate my pilgrimage</h2>
+<p>Choose a starting place on the approach to Sannidhanam, the time you reach it in IST, your age and a walking speed. An earlier time means the next day. At 100%, the model uses the typical pace configured for your age group. This is one simulated journey. It assumes admission is already arranged and excludes travel to the starting place.</p>
+<p>The trial copies the current queues, holds and incidents. It adds one person who seeks darshan and returns through Pamba to Nilakkal. New background arrivals stop after the first 24 hours of the scenario. Select any stop to see individual queues, services and the next walk or ride. Path occupancy samples the sections you travel through. Return durations start when darshan service ends. Closing the dialog resumes the original run if it was playing before.</p>
 <h2>How to test a starting crowd</h2>
 <p>Choose “Only 5,000 at Nilakkal” or open Set starting crowds, clear the places, enter your own numbers and apply. Use the clock controls to watch the trip. Select a stop for queue counts, a sample person's journey and local settings. Compare offers five strategies from the current state and two fresh 24-hour trials. Save settings downloads a configuration, while Results exports counts.</p>
 <h3>Exploring the route</h3>
@@ -255,6 +347,7 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 <h3>Transport context</h3>
 <p>Nilakkal is the main transfer between road arrivals and the Pamba shuttle. The <a target="_blank" rel="noopener noreferrer" href="https://sabarimala.kerala.gov.in/uploads/press/pdf_6b067ff634e3f1.98559406.pdf#page=4">November board estimate</a> was up to 12,000 vehicles at Nilakkal. On 19 December <a target="_blank" rel="noopener noreferrer" href="https://infra.economictimes.indiatimes.com/amp/news/urban-infrastructure/sabarimala-rush-exceeds-capacity-parking-facilities-stretched-adgp-vijayan/136874019">police cited around 9,000 across Nilakkal and Pamba</a>. Usable capacity needs verification. <a target="_blank" rel="noopener noreferrer" href="https://prd.kerala.gov.in/sites/default/files/inline-files/Kerala%20Calling_November%202026_0.pdf#page=24">Kerala Calling, November 2026</a> lists a planned 180 buses for Mandala Pooja and 220 for Makaravilakku at Nilakkal. Actual dispatches may differ.</p>
 </template>
+
 <script>
 'use strict'
 /* The model uses one-minute steps. A person occupies exactly one place or
@@ -502,7 +595,7 @@ class Simulation{
   this.paths={};this.pathOrder=pathKeys.slice();this.incidents=[];this.revision=0;this.currentEvents=[];this.metered=false
   this.vehicleId=0;this.vehicleWait=0;this.pathWait=0;this.fleetLoss=0
   this.peakLocalDensity=0;this.peakLocalName='';this.peakOnPath=0;this.delayMinutes=0
-  this.passengerBus=[0,0];this.traces=new Map();this.freshSeed=null
+  this.passengerBus=[0,0];this.traces=new Map();this.freshSeed=null;this.nextPersonId=1
   this.ageStats=ageLabels.map(()=>({entered:0,done:0,total:0,wait:0,step:0}));this.starting={};this.tripTimes=[]
   for(const id of ids)this.places[id]=newState(id,this.cfg.places[id])
   for(const id of this.pathOrder){
@@ -520,14 +613,20 @@ class Simulation{
  get complete(){return this.active===0&&this.generated===this.cfg.demand}
  get ended(){return this.complete||this.t>=10080}
  write(p,msg){if(p.log)p.log.push([this.t,msg])}
- makePerson(k,vehicle,initial){
-  const id=++this.total
+ makePerson(k,vehicle,initial,journey=null){
+  // Reserve zero for a single guest in a private trial. The background
+  // arrivals keep their original IDs, service draws and vehicle assignments.
+  const id=journey?0:this.nextPersonId++
+  this.total++
   let age=0,u=100*luck(id,this.cfg.seed+193)
   while(age<3 && u>=this.cfg.mix[age]){u-=this.cfg.mix[age];age++}
-  const pace=this.cfg.speeds[age]/100*(1+this.cfg.spread/100*(luck(id,this.cfg.seed+38)*2-1))
+  if(journey)age=journey.group
+  const variation=journey?journey.input.pace/100:1+this.cfg.spread/100*(luck(id,this.cfg.seed+38)*2-1)
+  const pace=this.cfg.speeds[age]/100*variation
   this.ageStats[age].entered++
   let p={id,age,vehicle,start:this.t,since:this.t,part:0,at:k,walk:1/pace,walked:0,wait:0,flag:0,log:null,ride:null,path:null,lane:0,pos:0,prev:0,mpm:0,stopped:false}
-  if(!this.starting[k]||!initial&&!this.freshSeed){
+  if(journey)p.journey=journey
+  else if(!this.starting[k]||!initial&&!this.freshSeed){
     p.log=[];this.traces.set(id,p);if(!initial&&!this.freshSeed)this.freshSeed=id;this.starting[k]??=id
   }
   if(initial&&['malik','prasad','chan','swamy','back','home'].includes(k))p.flag=1
@@ -538,7 +637,7 @@ class Simulation{
   let remain=n
   while(remain>0){
    const size=Math.min(remain,c.carLoad)
-   const cars=luck(this.total+1,c.seed+126)*100<c.parkShare
+   const cars=luck(this.nextPersonId,c.seed+126)*100<c.parkShare
    let car=null
    if(k==='road'||k==='nil'&&initial&&c.seedPark&&this.parked<c.parking){
      if(cars){car={left:size,parked:k==='nil'};if(car.parked)this.parked++}
@@ -583,6 +682,7 @@ class Simulation{
  }
  enter(p,k){
   p.path=null;p.stopped=false;p.at=k;p.since=this.t;p.part=0;let st=this.places[k];st.here++
+  p.journey?.arrive(k,st.here)
   this.write(p,'Arrived · '+names(k))
   if(k==='nil'&&p.needsSpot){
    p.needsSpot=false;this.spotQ.push(p);this.write(p,'Joined · Nilakkal spot booking');return
@@ -594,6 +694,7 @@ class Simulation{
   while(p.part<st.order.length){
    const t=st.order[p.part++]
    let chance=this.cfg.services[t].chance
+   if(p.journey&&t==='darshan')chance=100
    if(t==='rest'||t==='aid')chance*=Math.min(2,p.walk*(1+p.walked/900))
    if(t==='wc'&&st.id==='sabari')chance*=.11
    if(t==='wc'&&st.id==='road')chance*=.25
@@ -601,8 +702,10 @@ class Simulation{
    if(t==='rest'&&['neeli','appa','mar','swamy'].includes(st.id))chance*=.48
    if(t==='food'&&st.id==='malik'&&!admitHours('meal',this.minute,this.cfg))continue
    if(luck(p.id,this.cfg.seed+ids.indexOf(st.id)*19+p.part)*100>=chance)continue
+   p.journey?.join(t)
    p.since=this.t;st.stops[t].q.push(p);this.write(p,'Joined · '+facilityTitle(t));return
   }
+  p.journey?.join('gate')
   p.since=this.t;st.ready.push(p)
  }
  later(min,e){(this.events[this.t+min]??=[]).push(e)}
@@ -625,6 +728,7 @@ class Simulation{
    if(name==='darshan'&&!admitHours('darshan',this.minute,this.cfg))continue
    while(desk.q.n&&desk.using<cap){
     const p=desk.q.pop(this.t),wait=this.t-p.since
+    p.journey?.finishQueue(wait,svc.time)
     desk.wait+=wait;p.wait+=wait;desk.using++;desk.active.add(p)
     this.write(p,facilityTitle(name)+' · service')
     this.later(svc.time,{p,st,desk})
@@ -803,6 +907,7 @@ class Simulation{
     if(k==='steps')this.ageStats[p.age].step++
     st.ready.pop(this.t);st.here--;st.sent++;st.passed++;limit--
     st.wait+=this.t-p.since;st.waits++;p.wait+=this.t-p.since
+    p.journey?.depart(next,this.t-p.since)
     if(!next){
      if(p.vehicle&&p.vehicle.parked&&--p.vehicle.left===0)this.parked--
      const ag=this.ageStats[p.age];ag.done++;ag.total+=this.t-p.start;ag.wait+=p.wait
@@ -824,8 +929,9 @@ class Simulation{
   if(!st.ready.n)st.blocked=''
   st.stalled=st.sent===0&&this.waiters(st)>0?st.stalled+1:0
  }
- step(){
-  if(this.ended)return false
+ step(allowEmpty=false){
+  // A journey can be scheduled after the last background pilgrim exits.
+  if(this.t>=10080||(!allowEmpty&&this.complete))return false
   this.currentEvents=activeIncidents(this)
   this.releaseEvents();this.moveVehicles();this.moveWalkers();this.admit()
   for(const k of ids)this.serve(this.places[k])
@@ -955,6 +1061,130 @@ class CrowdOutlook{
    if(event)this.alerts.push(row)
   }
   this.alerts.sort((a,b)=>b.rank-a.rank||a.event.t-b.event.t||b.peak.n/b.cap-a.peak.n/a.cap)
+ }
+}
+
+
+// One booked pilgrim on a private copy. All times are minutes on the
+// original scenario clock, including time spent approaching the first stop.
+const journeyOrigins=ids.filter(k=>!['malik','prasad','chan','swamy','back','home'].includes(k))
+function journeyGroup(age){return age<=12?0:age<45?1:age<60?2:3}
+function journeyStart(live,minute){return live.t+(minute-live.minute+1440)%1440}
+
+class JourneyTrial{
+ constructor(live,input){
+  const {origin,minute,age,pace}=input
+  if(!journeyOrigins.includes(origin))throw Error('Choose a starting place on the way to Sannidhanam.')
+  if(!Number.isInteger(minute)||minute<0||minute>=1440)throw Error('Enter a valid arrival time.')
+  if(!Number.isInteger(age)||age<0||age>120)throw Error('Enter an age from 0 to 120.')
+  if(!Number.isInteger(pace)||pace<50||pace>150)throw Error('Choose a walking speed between 50% and 150%.')
+  this.start=journeyStart(live,minute)
+  if(this.start>=10080)throw Error('Arrival is beyond day seven of this run. Restart the scenario or choose an earlier time.')
+  this.input={...input}
+  this.group=journeyGroup(age)
+  this.run=copyRun(live)
+  this.visits=[]
+  this.person=null
+  this.pending=null
+  this.darshan=null
+  this.exit=null
+  this.reason=''
+ }
+ // These four callbacks receive actual service and dispatch events. They
+ // also catch stops entered and left within a single simulation tick.
+ arrive(k,count){
+  const {t,cfg}=this.run
+  if(this.visit){
+   const leg=this.visit.leg
+   leg.end=t
+   leg.delay=this.person.wait-leg.waitAtStart
+  }
+  this.visit={k,at:t,cap:cfg.places[k].cap,peak:count,peakAt:t,queues:[],leave:null,leg:null}
+  this.visits.push(this.visit)
+ }
+ join(key){
+  this.pending={key,at:this.run.t,wait:0,closed:0,began:null,service:0}
+  this.visit.queues.push(this.pending)
+ }
+ finishQueue(wait,minutes){
+  const q=this.pending
+  q.wait=wait
+  q.began=this.run.t
+  q.service=minutes
+  if(q.key==='darshan')this.darshan={start:q.began,end:q.began+minutes}
+  this.pending=null
+ }
+ depart(next,wait){
+  this.finishQueue(wait,0)
+  this.visit.leave=this.run.t
+  if(!next){this.exit=this.run.t;return}
+  this.visit.leg={to:next,path:this.person.path,end:null,delay:0,waitAtStart:this.person.wait,peak:0}
+ }
+ observe(){
+  const p=this.person,r=this.run,v=this.visit
+  if(v.leg){
+   const leg=v.leg
+   leg.delay=p.wait-leg.waitAtStart
+   if(p.path){
+    // Observe the section occupied by this person, not a distant bottleneck.
+    const l=r.paths[p.path],bin=Math.floor(p.pos*l.bins.length/l.length)
+    leg.peak=Math.max(leg.peak,l.bins[bin]*pitch*laneWidth/l.area)
+   }
+   return
+  }
+  if(r.places[v.k].here>v.peak){
+   v.peak=r.places[v.k].here
+   v.peakAt=r.t-1
+  }
+  if(!this.pending)return
+  const q=this.pending,c=r.cfg,k=v.k
+  q.wait=r.t-q.at
+  const windowKey=q.key==='gate'?k:q.key==='darshan'?'darshan':k==='malik'&&q.key==='food'?'meal':null
+  if(windowKey&&!admitHours(windowKey,(r.minute+1439)%1440,c))q.closed++
+  // End only on permanent constraints. Timed closures, bus intervals,
+  // incidents and holds are allowed to play out normally.
+  if(q.key==='gate'){
+   if(!effectiveRate(c,k))this.reason='Departures are disabled at '+names(k)+'.'
+   else if(hoursFor(k,c)==='closed')this.reason=names(k)+' is closed in this scenario.'
+   else if((k==='nil'||k==='back')&&!c.buses)this.reason='No shuttle buses are operating at '+names(k)+'.'
+  }else if(!c.places[k].units[q.key])this.reason=facilityTitle(q.key)+' is unavailable at '+names(k)+'.'
+  else if(q.key==='darshan'&&hoursFor('darshan',c)==='closed')this.reason='Darshan is closed in this scenario.'
+ }
+ get finished(){return this.exit!==null||!!this.reason}
+ step(){
+  const r=this.run,k=this.input.origin
+  if(this.finished)return
+  if(!this.person&&r.t>=this.start){
+   const station=r.places[k]
+   // Motor passengers have reserved space in their destination.
+   const reserved=['nil','check','pamba'].includes(k)?station.incoming:0
+   if(station.here+reserved<r.cfg.places[k].cap){
+    this.person=r.makePerson(k,null,true,this)
+    r.external++
+    r.enter(this.person,k)
+   }else if(!effectiveRate(r.cfg,k)||hoursFor(k,r.cfg)==='closed'){
+    this.reason=names(k)+' is full and has no departures in this scenario.'
+    return
+   }
+  }
+  r.step(true)
+  if(this.person&&this.exit===null)this.observe()
+  if(!this.finished&&r.t>=10080)this.reason='The seven-day simulation ended before the journey finished.'
+ }
+ report(){
+  const end=this.exit??this.run.t
+  const entryWait=(this.visits[0]?.at??end)-this.start
+  let queues=entryWait,delays=0,services=0
+  for(const v of this.visits){
+   for(const q of v.queues){
+    queues+=q.wait
+    if(q.began!==null)services+=Math.min(q.service,end-q.began)
+   }
+   if(v.leg)delays+=v.leg.delay
+  }
+  return {input:this.input,group:this.group,start:this.start,base:this.run.cfg.start,end,exit:this.exit,
+   visits:this.visits,darshan:this.darshan,reason:this.reason,entryWait,queues,delays,services,
+   moving:end-this.start-queues-delays-services}
  }
 }
 
@@ -1223,6 +1453,7 @@ function pilgrim(x,y,s,index,phase=0){
 
 const ink='#132e2a', green='#05644f', muted='#576961',rule='#e2e8e4',white='#ffffff',gold='#e87b10',sea='#018f89'
 const icons={
+ arrow:'M4 12h16m-6-6 6 6-6 6',
  warning:'M12 3 2 21H22ZM12 9V14M12 17V17.3',
  shield:'M12 2L21 6V12C21 17 17 20 12 22C7 20 3 17 3 12V6ZM9 12h6M12 9v6',
  play:'M6 4l13 8-13 8Z',pause:'M8 4v16M16 4v16',refresh:'M3 10a9 9 0 1 1 1 7M3 3v7h7',
@@ -3253,6 +3484,177 @@ function benchmarkPanel(){
 }
 
 
+// A personal trial borrows the simulator clock while the dialog is open.
+// Persist only the last form values in this page, never the cloned crowd.
+let journeyInput=null
+const tripDay=(base,t)=>1+Math.floor((base+t)/1440)
+const tripStamp=(base,t)=>'Day '+tripDay(base,t)+' · '+clockFmt(base+t)
+const tripNotice='<p class="tripNotice">Simulation only · No live data. These estimates depend on the scenario and have not been validated for real travel.</p>'
+
+function journeyForm(revise=false){
+ const allowed=journeyOrigins.filter(k=>k!=='up'||altVisible())
+ const selected=detail&&allowed.includes(current)?current:'nil'
+ const input=revise&&journeyInput?journeyInput:{origin:selected,minute:sim.minute,age:35,pace:100}
+ const options=keys=>selectHTML(Object.fromEntries(keys.map(k=>[k,names(k)])),input.origin)
+ const entries=['nil','pamba','road','erum','sath']
+ const trail=allowed.filter(k=>!entries.includes(k))
+ const forest=k=>ids.indexOf(k)>ids.indexOf('temple')&&k!=='up'
+ const groups=[['Common starting places',entries],['Uphill trail and temple',trail.filter(k=>!forest(k))],
+  ['Forest checkpoints',trail.filter(forest)]]
+ const form='<form id="tripForm" class="trip">'+
+  '<div class="tripIntro"><strong>'+cases[sim.cfg.mode]+'</strong><span>Clock · '+tripStamp(sim.cfg.start,sim.t)+' IST</span></div>'+
+  '<div class="tripCard tripLine"><span id="tripFrom"></span><i></i><span>'+ic('temple',23)+'Sannidhanam</span><i></i><span>'+ic('bus',23)+'Nilakkal return</span></div>'+
+  '<div class="tripFields">'+
+  '<label for="tripOrigin">Starting location<select id="tripOrigin" required>'+groups.map(([name,keys])=>'<optgroup label="'+name+'">'+options(keys)+'</optgroup>').join('')+'</select></label>'+
+  '<label for="tripArrival">Arrival time (IST)<input type="time" id="tripArrival" value="'+clockFmt(input.minute)+'" required aria-describedby="tripDay"><small id="tripDay"></small></label>'+
+  '<label for="tripAge">Age (years)<input type="number" inputmode="numeric" id="tripAge" min="0" max="120" value="'+input.age+'" required><small id="tripAgeGroup"></small></label>'+
+  '<div><div class="tripPace"><label for="tripPace">Walking speed</label><output for="tripPace" id="tripSpeed"></output></div>'+
+  '<input id="tripPace" type="range" min="50" max="150" step="5" value="'+input.pace+'" aria-describedby="tripPaceGuide">'+
+  '<div class="tripPace"><small>Slower</small><small>Typical</small><small>Faster</small></div></div></div>'+
+  '<p id="tripPaceGuide" class="small"></p>'+
+  '<p class="small">You join as one booked pilgrim. All routes return through Pamba to Nilakkal. The main simulation stays paused. New crowds enter only during the scenario’s first 24 hours.</p>'+
+  tripNotice+'</form>'
+ modal('Simulate my pilgrimage',form,but('close','Cancel')+'<button class="primary" type="submit" form="tripForm">'+ic('play')+'Run my journey</button>')
+ const read=()=>({origin:$('tripOrigin').value,minute:$('tripArrival').valueAsNumber/60000,age:$('tripAge').valueAsNumber,pace:Number($('tripPace').value)})
+ function explain(){
+  const {origin,minute,age,pace}=read(),group=journeyGroup(age),c=sim.cfg
+  $('tripFrom').innerHTML=ic('pin',23)+names(origin)
+  const start=journeyStart(sim,minute)
+  $('tripDay').textContent=Number.isFinite(start)?'Day '+tripDay(c.start,start)+' · '+(start===sim.t?'Now':durationText(start-sim.t)+' from now'):'Choose the next arrival time.'
+  $('tripSpeed').textContent=pace+'%'
+  $('tripPace').setAttribute('aria-valuetext',pace+'% of typical speed for your age group')
+  const valid=$('tripAge').validity.valid
+  $('tripAgeGroup').textContent=valid?ageLabels[group]:'Enter your age in years.'
+  const first=roadKeys.includes(origin)?'pamba':origin
+  const leg=first==='ghat'&&c.alt===100?'alt':first
+  const minutes=leg==='alt'?c.altMinutes:c.places[first].minutes
+  const speed=c.paths[leg].metres*.06/minutes*(c.speeds[group]/100)*(pace/100)*(c.walking/100)
+  $('tripPaceGuide').textContent='100% uses your age group’s typical pace.'+(valid?' On the '+names(first)+' to '+names(pathEnd(leg))+' path, this setting gives about '+num(speed)+' km/h before crowding, incidents or fatigue.':'')
+ }
+ $('tripForm').oninput=explain
+ $('tripForm').onsubmit=e=>{e.preventDefault();runJourney(read())}
+ explain()
+}
+
+function runJourney(input){
+ journeyInput=input
+ modal('Simulating your pilgrimage','<div class="tripBusy">'+ic('walk',34)+'<h3 id="tripProgress">Preparing the crowd…</h3>'+
+  '<progress id="tripProgressBar" aria-label="Simulating journey"></progress><p class="small" id="tripProgressTime"></p></div>',but('reviseJourney','Cancel calculation'))
+ const output=$('tripProgress')
+ let trial
+ // Break longer forecasts into short tasks so the dialog can be closed or
+ // edited while the trial is in progress, even on the long forest routes.
+ function batch(){
+  if(!dialog.open||$('tripProgress')!==output)return
+  try{
+   trial??=new JourneyTrial(sim,input)
+   const deadline=performance.now()+28
+   do{trial.step()}while(!trial.finished&&performance.now()<deadline)
+   if(trial.finished){journeyResults(trial.report());return}
+   const r=trial.run,p=trial.person
+   output.textContent=p?p.at.split('>').map(names).join(' → '):r.t<trial.start?'Advancing to your arrival…':'Waiting for space at '+names(input.origin)
+   $('tripProgressTime').textContent=tripStamp(r.cfg.start,r.t)+' IST'
+   setTimeout(batch,0)
+  }catch(error){
+   journeyForm(true);issue(error.message)
+  }
+ }
+ setTimeout(batch,0)
+}
+
+function journeyTotals(a){
+ const total=a.end-a.start
+ const items=[['Moving',a.moving,'#04715d'],['Queues',a.queues,'#c17813'],['Stopped in transit',a.delays,'#a94330'],['Services & rest',a.services,'#5973ae']]
+ return '<div class="tripCard"><div class="tripTotals"><strong>'+(a.exit===null?'Time simulated':'Total journey')+'</strong><b>'+durationText(total)+'</b></div>'+
+  '<div class="tripBar" aria-hidden="true">'+items.filter(([,m])=>m>0).map(([,m,c])=>'<i style="flex:'+m+';--tone:'+c+'"></i>').join('')+'</div>'+
+  '<div class="tripLegend">'+items.map(([label,m,c])=>'<span><i style="--tone:'+c+'"></i>'+label+' <b>'+durationText(m)+'</b></span>').join('')+'</div></div>'
+}
+function journeyMilestones(a){
+ const reached=k=>a.visits.find(v=>v.k===k)?.at
+ const back=t=>t===undefined?'':durationText(t-a.darshan.end)+' after darshan'
+ const points=[
+  ['Reach Sannidhanam',reached('temple'),durationText((reached('temple')??a.start)-a.start)+' from start'],
+  ['Darshan starts',a.darshan?.start,a.darshan&&a.darshan.end<=a.end?'Ends '+tripStamp(a.base,a.darshan.end):'In progress'],
+  ['Return to Pamba',reached('back'),back(reached('back'))],
+  ['Return to Nilakkal',reached('home'),back(reached('home'))]
+ ]
+ return '<div class="tripMilestones">'+points.map(([title,t,caption])=>'<div>'+title+(t===undefined?'<b>—</b><small>Not reached</small>':
+  '<b>'+clockFmt(a.base+t)+' <small>Day '+tripDay(a.base,t)+'</small></b><small>'+caption+'</small>')+'</div>').join('')+'</div>'
+}
+function journeyQueueName(k,q){
+ if(q.key!=='gate')return facilityTitle(q.key)
+ const gates={road:'Approach gate',nil:'Shuttle boarding',check:'Shuttle release',pamba:'Uphill release',ghat:'Bridge approach',
+  sara:'Waiting bay release',hall:'Release to the steps',steps:'Assisted climb',temple:'Temple exit',back:'Return shuttle',home:'Departure gate'}
+ return gates[k]||'Departure queue'
+}
+function journeyCrowd(load){
+ const rank=outlook.level(load)
+ const percentText=load>0&&load<.01?'&lt;1%':Math.floor(load*100)+'%'
+ return '<span style="color:'+warningColors[rank]+'">'+['','Watch ','High ','Full '][rank]+percentText+
+  '<span class="tripMeter" aria-hidden="true"><i style="width:'+Math.min(100,100*load)+'%"></i></span></span>'
+}
+function visitDetails(a,v,first){
+ const stamp=t=>tripStamp(a.base,t)
+ const rows=v.queues.map(q=>[journeyQueueName(v.k,q),stamp(q.at),durationText(q.wait),
+  q.began===null?'Waiting':q.service?durationText(Math.min(q.service,a.end-q.began)):'—'])
+ if(first&&a.entryWait)rows.unshift(['Space to enter',stamp(a.start),durationText(a.entryWait),'—'])
+ let body=tabular(['Queue','Joined','Wait','Service'],rows)+
+  '<p>Peak at '+stamp(v.peakAt)+' · '+fmt(v.peak)+' of '+fmt(v.cap)+' places occupied.</p>'
+ for(const q of v.queues)if(q.closed)body+='<p class="holdNote">'+journeyQueueName(v.k,q)+' was closed by schedule for '+durationText(q.closed)+' of your wait.</p>'
+ if(v.leg){
+  const leg=v.leg
+  const mode=leg.path?'Walk':v.k==='road'?'Ride':'Shuttle'
+  body+='<p><strong>'+stamp(v.leave)+' · '+mode+' to '+names(leg.to)+'</strong></p>'+
+   '<p>'+durationText((leg.end??a.end)-v.leave)+' in transit'+(leg.end===null?' so far':'')+' · '+durationText(leg.delay)+' stopped'+
+   (leg.path?' · Peak path occupancy '+(leg.peak>0&&leg.peak<.01?'&lt;1':Math.floor(leg.peak*100))+'%':'')+'</p>'
+ }else if(v.leave!==null)body+='<p>Departed · '+stamp(v.leave)+' IST</p>'
+ return body
+}
+function journeyRoute(a){
+ if(!a.visits.length)return ''
+ const heading='<div class="tripRow tripHead"><span>Arrive</span><span>Stop</span><span>Queue wait</span><span>Peak load</span></div>'
+ let body='<div class="tripRoute"><div class="row"><h3>To Sannidhanam</h3>'+but('expandJourney','Expand all','smallbtn')+'</div>'+
+  '<p class="small">Select a stop for each queue and the next stretch. Peak load is the highest share of that stop’s capacity used during your visit.</p>'+heading
+ for(const [i,v] of a.visits.entries()){
+  if(v.k==='malik')body+='<h3>Return journey</h3>'+heading
+  const wait=v.queues.reduce((sum,q)=>sum+q.wait,i===0?a.entryWait:0)
+  const at=i===0?a.start:v.at
+  body+='<details><summary class="tripRow"><span class="tripTime">'+clockFmt(a.base+at)+'<small>Day '+tripDay(a.base,at)+'</small></span>'+
+   '<span>'+names(v.k)+'</span><span class="tripWait">'+durationText(wait)+'</span>'+journeyCrowd(v.peak/v.cap)+'</summary>'+
+   '<div class="tripBreakdown">'+visitDetails(a,v,i===0)+'</div></details>'
+ }
+ return body+'<p class="small" style="margin-top:12px">Watch starts at '+outlook.watch+'% and high at '+outlook.high+'% of the simulated holding limit. Path load uses the section occupied by your walker. Stops in transit are counted separately from queue waits.</p></div>'
+}
+function toggleJourneyDetails(){
+ const list=$('content').querySelectorAll('.tripRoute details')
+ const button=$('content').querySelector('[data-do="expandJourney"]')
+ const expand=button.textContent==='Expand all'
+ for(const el of list)el.open=expand
+ button.textContent=expand?'Collapse all':'Expand all'
+ button.setAttribute('aria-label',button.textContent)
+}
+function journeyResults(a){
+ const {origin,age,pace}=a.input
+ const wait=a.queues+a.delays
+ let body='<div class="trip"><div class="tripIntro"><strong>'+names(origin)+' · '+tripStamp(a.base,a.start)+' IST</strong><span>'+cases[sim.cfg.mode]+' · Age '+age+' · '+pace+'% pace</span></div>'
+ if(a.reason)body+=note('<strong>Journey incomplete</strong> · '+a.reason+' Times and waits cover only the part simulated.','caution')
+ body+=journeyTotals(a)+journeyMilestones(a)
+ const delays=a.visits.flatMap(v=>v.queues.map(q=>({name:journeyQueueName(v.k,q)+' at '+names(v.k),wait:q.wait})))
+ if(a.entryWait)delays.push({name:'Entry to '+names(origin),wait:a.entryWait})
+ const longest=delays.sort((x,y)=>y.wait-x.wait)[0]
+ body+='<div class="tripStatus">'+ic('clock')+'<strong>Total waiting · '+durationText(wait)+'</strong>'+(longest?.wait?'<span>Longest queue wait · '+longest.name+' ('+durationText(longest.wait)+')</span>':'')+'</div>'
+ const busiest=a.visits.reduce((best,v)=>!best||v.peak/v.cap>best.peak/best.cap?v:best,null)
+ if(busiest){
+  const pct=busiest.peak/busiest.cap
+  body+='<div class="tripStatus">'+ic('people')+'<strong>Highest stop occupancy · '+names(busiest.k)+'</strong><span>'+
+   (pct<.01?'&lt;1':Math.floor(100*pct))+'% at '+tripStamp(a.base,busiest.peakAt)+' IST</span></div>'
+ }
+ if(a.end>1440)body+='<p class="small">This trip extends beyond the scenario’s first 24 hours. No new arrivals are generated after that point.</p>'
+ body+=tripNotice+journeyRoute(a)+'</div>'
+ modal('Your simulated journey',body,but('reviseJourney','Change details','','settings')+but('close','Done','primary'))
+}
+
+
 function handle(a){
  if(!a)return
  if(a.startsWith('endEvent-')){sim.endIncident(+a.slice(9));refresh();return incidentPanel()}
@@ -3271,6 +3673,9 @@ function handle(a){
  if(a in fields)return edit(a)
  if(/^add[0-9]+$/.test(a))return advance(Number(a.slice(3)))
  switch(a){
+  case 'journey':return journeyForm()
+  case 'reviseJourney':return journeyForm(true)
+  case 'expandJourney':return toggleJourneyDetails()
   case 'incidents':return incidentPanel()
   case 'scheduleEvent':return scheduleEvent()
   case 'segments':return segmentPanel()
@@ -3476,6 +3881,7 @@ document.addEventListener('keydown',e=>{
 })
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeModal()})
 $('logo').innerHTML=ic('temple',31);$('x').innerHTML=ic('cross',22)
+$('journeyOpen').innerHTML=ic('walk',21)+'Simulate my pilgrimage'+ic('arrow',18)
 $('quick').innerHTML=but('ages','Age & pace','','walk')+but('police','Police','','shield')+but('facilities','Facilities','','meal')+but('transport','Transport','','bus')+but('inject','Add people','','plus')+but('trace','Follow','','route')+but('timing','Timings','','clock')+but('alerts','Forecast','','chart')+
  '<button data-do="incidents">'+ic('warning')+'<span id="incidentBadge">Incidents</span></button>'+but('segments','Path queues','','layers')
 $('reset').innerHTML=ic('refresh')

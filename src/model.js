@@ -243,7 +243,7 @@ class Simulation{
   this.paths={};this.pathOrder=pathKeys.slice();this.incidents=[];this.revision=0;this.currentEvents=[];this.metered=false
   this.vehicleId=0;this.vehicleWait=0;this.pathWait=0;this.fleetLoss=0
   this.peakLocalDensity=0;this.peakLocalName='';this.peakOnPath=0;this.delayMinutes=0
-  this.passengerBus=[0,0];this.traces=new Map();this.freshSeed=null
+  this.passengerBus=[0,0];this.traces=new Map();this.freshSeed=null;this.nextPersonId=1
   this.ageStats=ageLabels.map(()=>({entered:0,done:0,total:0,wait:0,step:0}));this.starting={};this.tripTimes=[]
   for(const id of ids)this.places[id]=newState(id,this.cfg.places[id])
   for(const id of this.pathOrder){
@@ -261,14 +261,20 @@ class Simulation{
  get complete(){return this.active===0&&this.generated===this.cfg.demand}
  get ended(){return this.complete||this.t>=10080}
  write(p,msg){if(p.log)p.log.push([this.t,msg])}
- makePerson(k,vehicle,initial){
-  const id=++this.total
+ makePerson(k,vehicle,initial,journey=null){
+  // Reserve zero for a single guest in a private trial. The background
+  // arrivals keep their original IDs, service draws and vehicle assignments.
+  const id=journey?0:this.nextPersonId++
+  this.total++
   let age=0,u=100*luck(id,this.cfg.seed+193)
   while(age<3 && u>=this.cfg.mix[age]){u-=this.cfg.mix[age];age++}
-  const pace=this.cfg.speeds[age]/100*(1+this.cfg.spread/100*(luck(id,this.cfg.seed+38)*2-1))
+  if(journey)age=journey.group
+  const variation=journey?journey.input.pace/100:1+this.cfg.spread/100*(luck(id,this.cfg.seed+38)*2-1)
+  const pace=this.cfg.speeds[age]/100*variation
   this.ageStats[age].entered++
   let p={id,age,vehicle,start:this.t,since:this.t,part:0,at:k,walk:1/pace,walked:0,wait:0,flag:0,log:null,ride:null,path:null,lane:0,pos:0,prev:0,mpm:0,stopped:false}
-  if(!this.starting[k]||!initial&&!this.freshSeed){
+  if(journey)p.journey=journey
+  else if(!this.starting[k]||!initial&&!this.freshSeed){
     p.log=[];this.traces.set(id,p);if(!initial&&!this.freshSeed)this.freshSeed=id;this.starting[k]??=id
   }
   if(initial&&['malik','prasad','chan','swamy','back','home'].includes(k))p.flag=1
@@ -279,7 +285,7 @@ class Simulation{
   let remain=n
   while(remain>0){
    const size=Math.min(remain,c.carLoad)
-   const cars=luck(this.total+1,c.seed+126)*100<c.parkShare
+   const cars=luck(this.nextPersonId,c.seed+126)*100<c.parkShare
    let car=null
    if(k==='road'||k==='nil'&&initial&&c.seedPark&&this.parked<c.parking){
      if(cars){car={left:size,parked:k==='nil'};if(car.parked)this.parked++}
@@ -324,6 +330,7 @@ class Simulation{
  }
  enter(p,k){
   p.path=null;p.stopped=false;p.at=k;p.since=this.t;p.part=0;let st=this.places[k];st.here++
+  p.journey?.arrive(k,st.here)
   this.write(p,'Arrived · '+names(k))
   if(k==='nil'&&p.needsSpot){
    p.needsSpot=false;this.spotQ.push(p);this.write(p,'Joined · Nilakkal spot booking');return
@@ -335,6 +342,7 @@ class Simulation{
   while(p.part<st.order.length){
    const t=st.order[p.part++]
    let chance=this.cfg.services[t].chance
+   if(p.journey&&t==='darshan')chance=100
    if(t==='rest'||t==='aid')chance*=Math.min(2,p.walk*(1+p.walked/900))
    if(t==='wc'&&st.id==='sabari')chance*=.11
    if(t==='wc'&&st.id==='road')chance*=.25
@@ -342,8 +350,10 @@ class Simulation{
    if(t==='rest'&&['neeli','appa','mar','swamy'].includes(st.id))chance*=.48
    if(t==='food'&&st.id==='malik'&&!admitHours('meal',this.minute,this.cfg))continue
    if(luck(p.id,this.cfg.seed+ids.indexOf(st.id)*19+p.part)*100>=chance)continue
+   p.journey?.join(t)
    p.since=this.t;st.stops[t].q.push(p);this.write(p,'Joined · '+facilityTitle(t));return
   }
+  p.journey?.join('gate')
   p.since=this.t;st.ready.push(p)
  }
  later(min,e){(this.events[this.t+min]??=[]).push(e)}
@@ -366,6 +376,7 @@ class Simulation{
    if(name==='darshan'&&!admitHours('darshan',this.minute,this.cfg))continue
    while(desk.q.n&&desk.using<cap){
     const p=desk.q.pop(this.t),wait=this.t-p.since
+    p.journey?.finishQueue(wait,svc.time)
     desk.wait+=wait;p.wait+=wait;desk.using++;desk.active.add(p)
     this.write(p,facilityTitle(name)+' · service')
     this.later(svc.time,{p,st,desk})
@@ -544,6 +555,7 @@ class Simulation{
     if(k==='steps')this.ageStats[p.age].step++
     st.ready.pop(this.t);st.here--;st.sent++;st.passed++;limit--
     st.wait+=this.t-p.since;st.waits++;p.wait+=this.t-p.since
+    p.journey?.depart(next,this.t-p.since)
     if(!next){
      if(p.vehicle&&p.vehicle.parked&&--p.vehicle.left===0)this.parked--
      const ag=this.ageStats[p.age];ag.done++;ag.total+=this.t-p.start;ag.wait+=p.wait
@@ -565,8 +577,9 @@ class Simulation{
   if(!st.ready.n)st.blocked=''
   st.stalled=st.sent===0&&this.waiters(st)>0?st.stalled+1:0
  }
- step(){
-  if(this.ended)return false
+ step(allowEmpty=false){
+  // A journey can be scheduled after the last background pilgrim exits.
+  if(this.t>=10080||(!allowEmpty&&this.complete))return false
   this.currentEvents=activeIncidents(this)
   this.releaseEvents();this.moveVehicles();this.moveWalkers();this.admit()
   for(const k of ids)this.serve(this.places[k])

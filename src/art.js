@@ -1,5 +1,6 @@
 const ink='#132e2a', green='#05644f', muted='#576961',rule='#e2e8e4',white='#ffffff',gold='#e87b10',sea='#018f89'
 const icons={
+ arrow:'M4 12h16m-6-6 6 6-6 6',
  warning:'M12 3 2 21H22ZM12 9V14M12 17V17.3',
  shield:'M12 2L21 6V12C21 17 17 20 12 22C7 20 3 17 3 12V6ZM9 12h6M12 9v6',
  play:'M6 4l13 8-13 8Z',pause:'M8 4v16M16 4v16',refresh:'M3 10a9 9 0 1 1 1 7M3 3v7h7',
