@@ -293,6 +293,7 @@ summary{cursor:pointer;color:var(--g);font-weight:600}details{margin-bottom:16px
 <dialog id="dialog" aria-labelledby="dt"><div class="dhead"><h2 id="dt"></h2><button data-do="close" aria-label="Close dialog" id="x"></button></div><div id="content"></div><div class="dfoot"><span id="problem" role="alert"></span><div id="accept" class="wrap"></div></div></dialog>
 <template id="references">
 <div class="inset caution">This is a scenario simulator with an illustrative reconstruction of the pilgrimage. It has no live feed or independent field validation. Never use its outputs to direct real crowds, deploy staff or plan safe capacity.</div>
+<p class="small">The public GitHub Pages site uses <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> to measure visits and whether a personal simulation finishes. Journey inputs and results stay in your browser. Offline copies do not load analytics.</p>
 <h2>Simulate my pilgrimage</h2>
 <p>Choose a starting place on the approach to Sannidhanam, the time you reach it in IST, your age and a walking speed. An earlier time means the next day. At 100%, the model uses the typical pace configured for your age group. This is one simulated journey. It assumes admission is already arranged and excludes travel to the starting place.</p>
 <p>The trial copies the current queues, holds and incidents. It adds one person who seeks darshan and returns through Pamba to Nilakkal. New background arrivals stop after the first 24 hours of the scenario. Select any stop to see individual queues, services and the next walk or ride. Path occupancy samples the sections you travel through. Return durations start when darshan service ends. Closing the dialog resumes the original run if it was playing before.</p>
@@ -3652,6 +3653,7 @@ function journeyResults(a){
  if(a.end>1440)body+='<p class="small">This trip extends beyond the scenario’s first 24 hours. No new arrivals are generated after that point.</p>'
  body+=tripNotice+journeyRoute(a)+'</div>'
  modal('Your simulated journey',body,but('reviseJourney','Change details','','settings')+but('close','Done','primary'))
+ if(a.exit!==null)countCompletedJourney?.()
 }
 
 
@@ -3900,5 +3902,43 @@ activeButtons();sideDraw();resize();draw()
 new ResizeObserver(resize).observe($('board'))
 setRun(true)
 requestAnimationFrame(loop)
+
+
+// Only the published simulator should contribute to TechNeram's statistics.
+// Keep offline copies, previews and other people's forks self-contained.
+function setupAnalytics(){
+ const url=window.location
+ if(url?.origin!=='https://techneram.github.io'||
+    !['/Sabarimala/','/Sabarimala/index.html'].includes(url.pathname))return
+
+ const script=document.createElement('script')
+ script.dataset.goatcounter='https://techneram.goatcounter.com/count'
+ script.dataset.goatcounterSettings=JSON.stringify({path:'/Sabarimala/'})
+ script.async=true
+ script.src='https://gc.zgo.at/count.js'
+ try{
+  document.head.append(script)
+ }catch{
+  return // An extension or browser policy can block third-party scripts.
+ }
+
+ // count.js records the page visit automatically. Record feature use once
+ // per page, with a fixed event name and no form fields or results.
+ let reported=false
+ function report(){
+  try{
+   window.goatcounter?.count?.({event:true,path:'personal-journey-completed',title:'Personal journey completed'})
+  }catch{
+   // A blocked or unavailable analytics service must never affect results.
+  }
+ }
+ return ()=>{
+  if(reported)return
+  reported=true
+  if(window.goatcounter?.count)report()
+  else script.addEventListener('load',report,{once:true})
+ }
+}
+const countCompletedJourney=setupAnalytics()
 
 </script></html>
